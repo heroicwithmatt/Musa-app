@@ -362,23 +362,38 @@ const plans = [
   {
     id: 'musa' as const,
     name: 'Musa',
+    tag: 'Start here',
+    line: 'Kickstart my Insta',
     price: '$29.99',
     per: ' / month',
-    points: ['Up to 2 posts a day', 'Brand builder and weekly plan', 'Edits, captions and trending audio', 'Auto posting and weekly report'],
+    points: ['Up to 2 posts a day', 'Your brand, built with you', 'A full week planned, written and edited for you', 'Hooks, captions and trending audio', 'Auto posting and a weekly report'],
   },
   {
     id: 'musaYear' as const,
     name: 'Musa yearly',
+    tag: 'Most value',
+    line: 'This year is my year',
     price: '$249',
     per: ' / year',
-    points: ['Everything in Musa', 'About $20.75 a month'],
+    points: ['Everything in Musa, all year round', 'Works out at $20.75 a month', 'Save $110 on paying monthly'],
   },
   {
     id: 'muse' as const,
     name: 'Musa Muse',
+    tag: 'All in',
+    line: 'Make me famous',
     price: '$59.99',
     per: ' / month',
-    points: ['Everything in Musa', 'Up to 4 posts a day', 'Trial reels to reach new people', 'Priority edits'],
+    points: [
+      'Everything in Musa, turned all the way up',
+      'Up to 4 posts a day',
+      'Trial reels that test new hooks on people who don\'t follow you yet',
+      'Unlimited Talk to Musa, by voice or text',
+      'Voice memos and notes turned into brand facts you confirm',
+      'Deeper follow-up questions on your values, story and how you think',
+      'A voice that keeps learning, so every post sounds more like you',
+      'Priority edits and first access to new features',
+    ],
   },
 ];
 
@@ -425,9 +440,10 @@ export function Plans({ navigation }: P<'Plans'>) {
               }}
             >
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <View style={{ gap: 6 }}>
-                  {top ? <Tag color={c.red}>Most loved</Tag> : null}
-                  <Text style={{ fontFamily: f.display, fontSize: 20, letterSpacing: -0.4, color: fg }}>{p.name}</Text>
+                <View style={{ gap: 6, flex: 1 }}>
+                  <Tag color={top ? c.red : c.ink}>{p.tag}</Tag>
+                  <Text style={{ fontFamily: f.display, fontSize: top ? 24 : 20, letterSpacing: -0.5, color: fg }}>{p.name}</Text>
+                  <Text style={{ fontFamily: f.sansSemi, fontSize: 15, color: top ? c.red : c.muted }}>{p.line}</Text>
                 </View>
                 <Text style={{ fontFamily: f.sans, fontSize: 15, color: fg }}>
                   {p.price}
