@@ -23,31 +23,39 @@ export function Welcome({ navigation }: P<'Welcome'>) {
       <View style={{ flex: 1, justifyContent: 'center', gap: 32 }}>
         <View style={{ alignItems: 'center', gap: 10 }}>
           <Wordmark size={56} />
-          <Text style={{ fontFamily: f.sansMedium, fontSize: 16, color: c.muted }}>Live slowly. Post beautifully.</Text>
+          <Text style={{ fontFamily: f.display, fontSize: 22, letterSpacing: -0.6, color: c.ink, textAlign: 'center' }}>The Instagram team you never hired.</Text>
         </View>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 1, backgroundColor: c.line, borderWidth: 1, borderColor: c.line, borderRadius: 18, overflow: 'hidden' }} accessibilityElementsHidden importantForAccessibility="no">
-          {FEED.map((t, i) => (
-            <View key={i} style={{ width: '33%', flexGrow: 1, aspectRatio: 0.8, backgroundColor: t.bg, padding: 10, justifyContent: 'flex-end' }}>
-              {t.text ? <Text style={{ fontFamily: f.display, fontSize: 13, letterSpacing: -0.4, lineHeight: 15, color: t.ink }}>{t.text}</Text> : null}
+        <View style={{ borderRadius: 18, backgroundColor: c.card, borderWidth: 1, borderColor: c.line, padding: 16, gap: 4 }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+            <Text style={s.eyebrow}>Your week, done for you</Text>
+            <Text style={[s.small, { fontFamily: f.sansSemi, color: c.ink }]}>14 posts</Text>
+          </View>
+          {FEED.map((x, i) => (
+            <View key={x.text} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderColor: c.line }}>
+              <View style={{ width: 44, height: 54, borderRadius: 8, backgroundColor: x.bg }} />
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text numberOfLines={1} style={{ fontFamily: f.sansSemi, fontSize: 14, color: c.ink }}>{x.text}</Text>
+                <Text style={s.small}>{x.when}</Text>
+              </View>
+              <View style={{ width: 24, height: 24, borderRadius: 12, backgroundColor: i < 2 ? c.ink : 'transparent', borderWidth: 1, borderColor: c.ink, alignItems: 'center', justifyContent: 'center' }}>
+                {i < 2 ? <Text style={{ color: c.cream, fontSize: 12, fontFamily: f.sansSemi }}>✓</Text> : null}
+              </View>
             </View>
           ))}
         </View>
         <Text style={[s.sub, { textAlign: 'center', fontSize: 15 }]}>
-          Film your life. Musa plans, edits and posts your week.
+          Musa plans, writes, edits and posts your week, in your voice. You just live and film.
         </Text>
       </View>
     </Screen>
   );
 }
 
-// A taste of a planned feed on the welcome screen.
+// A taste of a planned week on the welcome screen.
 const FEED = [
-  { bg: '#D6CEC1', ink: '#3A3632', text: '5 things I stopped doing' },
-  { bg: '#8FAAB3', ink: '#F6EFE3', text: '' },
-  { bg: '#F8F5EF', ink: '#3A3632', text: 'Sunday reset' },
-  { bg: '#4F5A3E', ink: '#F6EFE3', text: '' },
-  { bg: '#8B847A', ink: '#F8F5EF', text: 'Come with me' },
-  { bg: '#CDC4B6', ink: '#3A3632', text: '' },
+  { bg: '#D6CEC1', text: '5 things I stopped doing', when: 'Mon 7:00am · Carousel' },
+  { bg: '#8FAAB3', text: 'Sunday reset, start to finish', when: 'Mon 12:00pm · Reel' },
+  { bg: '#4F5A3E', text: 'Come with me to the coast', when: 'Tue 7:00am · Image with text' },
 ];
 
 const aesthetics = [
