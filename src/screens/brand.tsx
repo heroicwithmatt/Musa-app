@@ -1,6 +1,7 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Image, Pressable, Text, View } from 'react-native';
+import { SAMPLES } from '../samples';
 import type { Stack } from '../nav';
 import { useBrand } from '../state';
 import { c, f, palettes } from '../theme';
@@ -32,7 +33,7 @@ export function Welcome({ navigation }: P<'Welcome'>) {
           </View>
           {FEED.map((x, i) => (
             <View key={x.text} style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, borderTopWidth: i ? 1 : 0, borderColor: c.line }}>
-              <View style={{ width: 44, height: 54, borderRadius: 8, backgroundColor: x.bg }} />
+              <Image source={x.src} style={{ width: 44, height: 55, borderRadius: 8, backgroundColor: c.stone }} resizeMode="cover" />
               <View style={{ flex: 1, gap: 2 }}>
                 <Text numberOfLines={1} style={{ fontFamily: f.sansSemi, fontSize: 14, color: c.ink }}>{x.text}</Text>
                 <Text style={s.small}>{x.when}</Text>
@@ -53,10 +54,10 @@ export function Welcome({ navigation }: P<'Welcome'>) {
 
 // A taste of a planned week on the welcome screen.
 const FEED = [
-  { bg: '#D6CEC1', text: '5 things I stopped doing', when: 'Mon 7:00am · Carousel' },
-  { bg: '#8FAAB3', text: 'Sunday reset, start to finish', when: 'Mon 12:00pm · Reel' },
-  { bg: '#4F5A3E', text: 'Come with me to the coast', when: 'Tue 7:00am · Image with text' },
-];
+  { photo: 0, kind: 'Reel', when: 'Mon 7:00am' },
+  { photo: 1, kind: 'Carousel', when: 'Mon 6:00pm' },
+  { photo: 2, kind: 'Reel', when: 'Tue 7:00am' },
+].map((x) => ({ ...x, text: SAMPLES[x.photo].hook, src: SAMPLES[x.photo].src, when: `${x.when} · ${x.kind}` }));
 
 const aesthetics = [
   { name: 'Coastal calm', top: '#E4E6E0', bottom: '#8FAAB3', arch: '#F6EFE3' },
