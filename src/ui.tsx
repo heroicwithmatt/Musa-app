@@ -465,3 +465,36 @@ export const s = StyleSheet.create({
     color: c.ink,
   },
 });
+
+const FADE = [0, 0.04, 0.09, 0.15, 0.22, 0.3, 0.38, 0.46, 0.52];
+
+/** White Inter Tight hook over a soft dark fade, the way creators put text on a photo. */
+export function PostText({ text, size, family = f.display }: { text: string; size: number; family?: string }) {
+  return (
+    <>
+      <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '62%' }}>
+        {FADE.map((o, k) => (
+          <View key={k} style={{ flex: 1, backgroundColor: `rgba(0,0,0,${o})` }} />
+        ))}
+      </View>
+      <Text
+        numberOfLines={4}
+        style={{
+          position: 'absolute',
+          left: size * 0.9,
+          right: size * 0.9,
+          bottom: size * 1.1,
+          fontFamily: family,
+          fontSize: size,
+          lineHeight: size * 1.12,
+          letterSpacing: -size * 0.03,
+          color: '#FFFFFF',
+          textShadowColor: 'rgba(0,0,0,0.35)',
+          textShadowRadius: size * 0.4,
+        }}
+      >
+        {text}
+      </Text>
+    </>
+  );
+}

@@ -5,7 +5,7 @@
  */
 export const SAMPLES = [
   { src: require('../assets/samples/01.jpg'), hook: 'This is my 4 day gym split. No fluff, just what works', credit: 'unsplash.com/photos/1581009146145-b5ef050c2e1e' },
-  { src: require('../assets/samples/02.jpg'), hook: 'My 5 minute everyday makeup, step by step', credit: 'unsplash.com/photos/1487412947147-5cebf100ffc2' },
+  { src: require('../assets/samples/02.jpg'), hook: 'My 5 minute everyday makeup, step by step', credit: 'unsplash.com/photos/1516975080664-ed2fc6a32937' },
   { src: require('../assets/samples/03.jpg'), hook: 'How I started a community from zero', credit: 'unsplash.com/photos/1511632765486-a01980e01a18' },
   { src: require('../assets/samples/04.jpg'), hook: 'Things I wish I knew at 22', credit: 'unsplash.com/photos/1494790108377-be9c29b29330' },
   { src: require('../assets/samples/05.jpg'), hook: 'Golden hour reset, come with me', credit: 'unsplash.com/photos/1507525428034-b723cf961d3e' },
