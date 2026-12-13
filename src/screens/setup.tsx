@@ -5,6 +5,7 @@ import { Image, Pressable, Text, View } from 'react-native';
 import type { Stack } from '../nav';
 import { useBrand } from '../state';
 import { c, f } from '../theme';
+import { SLOTS } from '../plan';
 import { Arch, Button, Field, Option, Progress, Screen, Title, Toggle, s, tap } from '../ui';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
@@ -34,12 +35,8 @@ function Step({ n, title, body, done }: { n: number; title: string; body: string
   );
 }
 
-export function Connect({ navigation }: P<'Connect'>) {
-  const { brand, set } = useBrand();
-  const [creator, setCreator] = useState(brand.igConnected);
-  const [page, setPage] = useState(brand.igConnected);
-  const handle = brand.igHandle.replace(/^@/, '');
-  const Check = ({ on, flip, label }: { on: boolean; flip: () => void; label: string }) => (
+function Check({ on, flip, label }: { on: boolean; flip: () => void; label: string }) {
+  return (
     <Pressable
       accessibilityRole="checkbox"
       accessibilityState={{ checked: on }}
@@ -53,6 +50,13 @@ export function Connect({ navigation }: P<'Connect'>) {
       <Text style={[s.body, { fontSize: 14 }]}>{label}</Text>
     </Pressable>
   );
+}
+
+export function Connect({ navigation }: P<'Connect'>) {
+  const { brand, set } = useBrand();
+  const [creator, setCreator] = useState(brand.igConnected);
+  const [page, setPage] = useState(brand.igConnected);
+  const handle = brand.igHandle.replace(/^@/, '');
   return (
     <Screen
       footer={
@@ -194,20 +198,14 @@ export function Moments({ navigation }: P<'Moments'>) {
 
 const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-export const SLOTS = [
-  { time: '7:00am', kind: 'Carousel' },
-  { time: '12:00pm', kind: 'Reel' },
-  { time: '6:00pm', kind: 'Reel' },
-  { time: '8:30pm', kind: 'Carousel' },
-];
 
 export function Rhythm({ navigation }: P<'Rhythm'>) {
   const { brand, set } = useBrand();
   const perWeek = brand.days.filter(Boolean).length * brand.perDay;
   return (
-    <Screen footer={<Button label="Plan my first week" disabled={perWeek === 0} onPress={() => navigation.navigate('Plans')} />}>
+    <Screen footer={<Button label="Plan my first week" disabled={perWeek === 0} onPress={() => navigation.navigate('FirstPost')} />}>
       <Progress label="Set up" step={3} total={3} onBack={navigation.goBack} />
-      <Title sub={`${perWeek} posts a week. You approve every one before it goes out.`}>Your posting rhythm</Title>
+      <Title sub={`${perWeek} posts a week once you're up to speed. You approve every one before it goes out.`}>Your posting rhythm</Title>
       <View style={{ gap: 10 }}>
         <Text style={s.eyebrow}>Days</Text>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
@@ -275,7 +273,26 @@ export function Rhythm({ navigation }: P<'Rhythm'>) {
           label="Trial reels"
           sub="Test new hooks on people who don't follow you yet. Musa Muse plan."
         />
+        <Toggle
+          on={brand.rampUp}
+          onPress={() => set({ rampUp: !brand.rampUp })}
+          label="Ease in safely"
+          sub="Start with 1 post a day and build up over four weeks, so Instagram sees steady growth, not a sudden burst."
+        />
       </View>
+      {brand.rampUp && brand.perDay > 1 ? (
+        <View style={{ borderRadius: 16, backgroundColor: c.card, padding: 14, gap: 8 }}>
+          <Text style={s.eyebrow}>Your first month</Text>
+          {[1, 2, 3, 4].map((w) => (
+            <View key={w} style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+              <Text style={[s.body, { fontSize: 14 }]}>Week {w}</Text>
+              <Text style={s.small}>
+                {Math.min(brand.perDay, [1, 1, 2, 4][w - 1])} a day
+              </Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
     </Screen>
   );
 }
@@ -311,8 +328,9 @@ export function Plans({ navigation }: P<'Plans'>) {
       footer={
         <>
           <Button
-            label="Start free week"
+            label={brand.onboarded ? 'Save my plan' : 'Start free week'}
             onPress={() => {
+              if (brand.onboarded) return navigation.goBack();
               set({ onboarded: true });
               navigation.reset({ index: 0, routes: [{ name: 'Week' }] });
             }}

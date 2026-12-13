@@ -1,53 +1,18 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Svg, { Path } from 'react-native-svg';
 import { Animated, Image, PanResponder, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import type { Stack } from '../nav';
 import { Brand, useBrand } from '../state';
 import { c, f, palettes } from '../theme';
 import * as ImagePicker from 'expo-image-picker';
-import { Arch, BackIcon, Button, Screen, s, tap } from '../ui';
+import { Arch, BackIcon, Button, Screen, s, tap, useAnim } from '../ui';
 import { fonts } from './brand';
-import { SLOTS } from './setup';
+import { Post, clipIndex, resetPlan, usePlan } from '../plan';
 import { answeredCount } from './knowme';
 import { totalQuestions } from '../questions';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
-
-export type Post = {
-  id: string;
-  day: number;
-  time: string;
-  kind: string;
-  hook: string;
-  caption: string;
-  audio: string;
-  status: 'waiting' | 'approved' | 'redo';
-};
-
-// Sample hooks until the AI writer is connected.
-const HOOKS = [
-  '5 things I stopped doing to feel calmer',
-  'Slow mornings in my era of peace',
-  'Nobody tells you this about your 20s',
-  'Golden hour reset, come with me',
-  'What I eat in a soft week',
-  'The little rituals that changed my year',
-  'Romanticise your Tuesday with me',
-  'My 3 rules for a calmer phone',
-  'A day in my life, the slow version',
-  'Outfits that feel like a holiday',
-  'How I plan a week I actually like',
-  'Sunday reset, start to finish',
-  'Things that make my home feel like a hotel',
-  'If you need a sign to slow down',
-];
-const CAPTIONS = [
-  "You're allowed to slow down.\nSave this for the days you forget.",
-  'Small things, done slowly, add up.\nWhich one are you trying first?',
-  'Soft life is a choice you make daily.\nSend this to someone who needs it.',
-];
-const AUDIO = ['Trending audio · soft acoustic', 'Trending audio · lo-fi piano', 'Trending audio · summer house'];
 
 export function weekDates() {
   const now = new Date();
@@ -61,59 +26,14 @@ export function weekDates() {
   });
 }
 
-function buildWeek(b: Brand): Post[] {
-  const out: Post[] = [];
-  let n = 0;
-  b.days.forEach((on, day) => {
-    if (!on) return;
-    SLOTS.slice(0, b.perDay).forEach((sl, k) => {
-      const trial = b.trialReels && sl.kind === 'Reel' && k === 1 && day % 2 === 0;
-      out.push({
-        id: `${day}-${k}`,
-        day,
-        time: sl.time,
-        kind: trial ? 'Trial reel' : sl.kind,
-        hook: HOOKS[n % HOOKS.length],
-        caption: CAPTIONS[n % CAPTIONS.length],
-        audio: sl.kind === 'Carousel' ? 'Carousel · 6 slides' : AUDIO[n % AUDIO.length],
-        status: 'waiting',
-      });
-      n++;
-    });
-  });
-  return out;
-}
-
-// Shared between Week and Approve for this session.
-let weekStore: Post[] | null = null;
-function useWeek() {
-  const { brand } = useBrand();
-  if (!weekStore) weekStore = buildWeek(brand);
-  const [posts, setPosts] = useState<Post[]>(weekStore);
-  const update = (id: string, status: Post['status']) => {
-    const all = weekStore ?? [];
-    const hit = all.find((p) => p.id === id);
-    if (!hit) return;
-    // A redo goes to the back of the queue. The real app writes a fresh version first.
-    weekStore =
-      status === 'redo'
-        ? [...all.filter((p) => p.id !== id), { ...hit, status }]
-        : all.map((p) => (p.id === id ? { ...p, status } : p));
-    setPosts(weekStore);
-  };
-  const refresh = () => setPosts(weekStore ?? []);
-  return { posts, update, refresh };
-}
-
 const DOW = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 export function Week({ navigation }: P<'Week'>) {
-  const { brand, reset } = useBrand();
-  const { posts, refresh } = useWeek();
-  const dates = useMemo(weekDates, []);
+  const { brand, set, reset } = useBrand();
+  const { posts } = usePlan();
+  const dates = useMemo(() => weekDates(), []);
   const [day, setDay] = useState(posts[0]?.day ?? 0);
-  React.useEffect(() => navigation.addListener('focus', refresh), [navigation]);
 
   const approved = posts.filter((p) => p.status === 'approved').length;
   const waiting = posts.filter((p) => p.status !== 'approved').length;
@@ -129,7 +49,9 @@ export function Week({ navigation }: P<'Week'>) {
     <Screen
       bg={c.bg}
       footer={
-        waiting ? (
+        posts.length === 0 ? (
+          <Button label="Start posting again" onPress={() => set({ away: { mode: 'off', place: '' } })} />
+        ) : waiting ? (
           <Button label={`Review ${waiting} posts`} onPress={() => navigation.navigate('Approve')} />
         ) : (
           <View style={{ alignItems: 'center', gap: 4, paddingVertical: 8 }}>
@@ -140,16 +62,44 @@ export function Week({ navigation }: P<'Week'>) {
       }
     >
       <View style={{ gap: 4 }}>
-        <Text style={s.eyebrow}>{range}</Text>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Text style={s.eyebrow}>{range}</Text>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="You and settings"
+            onPress={() => {
+              tap();
+              navigation.navigate('Settings');
+            }}
+            style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.card, alignItems: 'center', justifyContent: 'center', marginRight: -4 }}
+          >
+            <Text style={{ fontFamily: f.serif, fontSize: 20, color: c.ink }}>{(brand.name.trim()[0] || 'M').toUpperCase()}</Text>
+          </Pressable>
+        </View>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
           <Text accessibilityRole="header" style={[s.h1, { fontSize: 40, lineHeight: 44 }]}>
             Your week
           </Text>
-          <Text style={s.small}>
-            {approved} of {posts.length} approved
-          </Text>
+          {posts.length ? (
+            <Text style={s.small}>
+              {approved} of {posts.length} approved
+            </Text>
+          ) : null}
         </View>
       </View>
+      {brand.away.mode !== 'off' ? (
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => navigation.navigate('Away')}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 16, backgroundColor: c.card, padding: 14 }}
+        >
+          <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: c.clay }} />
+          <Text style={[s.body, { flex: 1, fontSize: 14 }]}>
+            {brand.away.mode === 'pause' ? 'Posting is paused' : `Travel week: ${brand.away.place}`}
+          </Text>
+          <Text style={[s.small, { color: c.ink }]}>Change</Text>
+        </Pressable>
+      ) : null}
       <KnowMeHero onPress={() => navigation.navigate('KnowMe')} />
       <NewMoments />
       <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
@@ -174,18 +124,28 @@ export function Week({ navigation }: P<'Week'>) {
         })}
       </View>
       <View style={{ gap: 12 }}>
-        {today.length === 0 ? (
+        {posts.length === 0 ? (
+          <View style={{ alignItems: 'center', gap: 6, paddingVertical: 36 }}>
+            <Text style={{ fontFamily: f.serifItalic, fontSize: 28, color: c.ink }}>Enjoy the quiet.</Text>
+            <Text style={[s.sub, { textAlign: 'center' }]}>Nothing posts while you're paused. Your library and plan are saved.</Text>
+          </View>
+        ) : today.length === 0 ? (
           <Text style={[s.sub, { textAlign: 'center', paddingVertical: 40 }]}>A rest day. Nothing posts today.</Text>
         ) : (
           today.map((p) => <PostRow key={p.id} p={p} brand={brand} onPress={() => navigation.navigate('Approve')} />)
         )}
       </View>
       <Text style={[s.small, { textAlign: 'center' }]}>Sample posts. Your real week is written from your own photos and clips.</Text>
+      {brand.rampUp && brand.accountWeek < 4 && posts.length ? (
+        <Text style={[s.small, { textAlign: 'center' }]}>
+          Easing in: week {brand.accountWeek} of 4. Musa adds more posts as your account warms up.
+        </Text>
+      ) : null}
       <Button
         variant="text"
-        label="Start onboarding again"
+        label="Start the preview again"
         onPress={() => {
-          weekStore = null;
+          resetPlan();
           reset();
           navigation.reset({ index: 0, routes: [{ name: 'Welcome' }] });
         }}
@@ -194,7 +154,7 @@ export function Week({ navigation }: P<'Week'>) {
   );
 }
 
-function Thumb({ brand, i, w, h, r = 12 }: { brand: Brand; i: number; w: number | string; h: number | string; r?: number }) {
+export function Thumb({ brand, i, w, h, r = 12 }: { brand: Brand; i: number; w: number | string; h: number | string; r?: number }) {
   const pal = palettes.find((p) => p.id === brand.palette) ?? palettes[0];
   const m = brand.moments.filter((x) => x.type === 'image');
   if (m.length) {
@@ -208,7 +168,7 @@ function Thumb({ brand, i, w, h, r = 12 }: { brand: Brand; i: number; w: number 
 }
 
 function PostRow({ p, brand, onPress }: { p: Post; brand: Brand; onPress: () => void }) {
-  const i = Number(p.id.split('-')[0]) * 4 + Number(p.id.split('-')[1]);
+  const i = clipIndex(p);
   const label = p.status === 'approved' ? 'Approved' : p.status === 'redo' ? 'Redoing' : 'Waiting';
   return (
     <Pressable
@@ -239,12 +199,12 @@ function PostRow({ p, brand, onPress }: { p: Post; brand: Brand; onPress: () => 
 
 export function Approve({ navigation }: P<'Approve'>) {
   const { brand } = useBrand();
-  const { posts, update } = useWeek();
+  const { posts, update } = usePlan();
   const { width } = useWindowDimensions();
   const queue = posts.filter((p) => p.status !== 'approved');
   const current = queue[0];
   const done = posts.length - queue.length;
-  const x = useRef(new Animated.Value(0)).current;
+  const x = useAnim(0);
   const font = fonts.find((t) => t.id === brand.font) ?? fonts[0];
   const pal = palettes.find((p) => p.id === brand.palette) ?? palettes[0];
 
@@ -266,7 +226,13 @@ export function Approve({ navigation }: P<'Approve'>) {
     });
   };
 
-  const pan = useRef(
+  const decideRef = useRef(decide);
+  useEffect(() => {
+    decideRef.current = decide;
+  });
+  // The handlers read the ref later, on touch, not while rendering. The lint rule can't see that.
+  // eslint-disable-next-line react-hooks/refs
+  const [pan] = useState(() =>
     PanResponder.create({
       onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 8,
       onPanResponderMove: (_, g) => x.setValue(g.dx),
@@ -276,14 +242,12 @@ export function Approve({ navigation }: P<'Approve'>) {
         else Animated.spring(x, { toValue: 0, useNativeDriver: false }).start();
       },
     }),
-  ).current;
-  const decideRef = useRef(decide);
-  decideRef.current = decide;
+  );
 
   const tickOn = x.interpolate({ inputRange: [0, 110], outputRange: [0, 1], extrapolate: 'clamp' });
   const crossOn = x.interpolate({ inputRange: [-110, 0], outputRange: [1, 0], extrapolate: 'clamp' });
   const rotate = x.interpolate({ inputRange: [-300, 0, 300], outputRange: ['-8deg', '0deg', '8deg'] });
-  const i = current ? Number(current.id.split('-')[0]) * 4 + Number(current.id.split('-')[1]) : 0;
+  const i = current ? clipIndex(current) : 0;
 
   return (
     <Screen scroll={false} bg="#F3ECE2">
@@ -352,7 +316,17 @@ export function Approve({ navigation }: P<'Approve'>) {
                 <Button label="Approve" onPress={() => decide('approved')} />
               </View>
             </View>
-            <Text style={[s.small, { textAlign: 'center' }]}>Swipe right to approve, left to redo</Text>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => {
+                tap();
+                navigation.navigate('Edit', { id: current.id });
+              }}
+              style={{ alignSelf: 'center', paddingVertical: 10, paddingHorizontal: 20, minHeight: 44, justifyContent: 'center' }}
+            >
+              <Text style={{ fontFamily: f.sans, fontSize: 14, color: c.ink, textDecorationLine: 'underline' }}>Edit words, clip or song</Text>
+            </Pressable>
+            <Text style={[s.small, { textAlign: 'center', marginTop: -8 }]}>Swipe right to approve, left to redo</Text>
           </View>
         </>
       ) : (

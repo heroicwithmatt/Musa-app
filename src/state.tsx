@@ -27,6 +27,10 @@ export type Brand = {
   answers: Record<string, string[]>;
   notes: { text: string; at: string }[];
   talksUsed: number;
+  away: { mode: 'off' | 'pause' | 'travel'; place: string };
+  rampUp: boolean;
+  accountWeek: number;
+  ageOk: boolean;
 };
 
 export const initialBrand: Brand = {
@@ -53,6 +57,10 @@ export const initialBrand: Brand = {
   answers: {},
   notes: [],
   talksUsed: 0,
+  away: { mode: 'off', place: '' },
+  rampUp: true,
+  accountWeek: 1,
+  ageOk: false,
 };
 
 type Ctx = { brand: Brand; set: (patch: Partial<Brand>) => void; reset: () => void; ready: boolean };

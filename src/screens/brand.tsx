@@ -257,7 +257,7 @@ export function About({ navigation }: P<'About'>) {
   const { brand, set } = useBrand();
   return (
     <Screen
-      footer={<Button label="Show me my brand" disabled={!brand.name.trim()} onPress={() => navigation.navigate('Reveal')} />}
+      footer={<Button label="Show me my brand" disabled={!brand.name.trim() || !brand.ageOk} onPress={() => navigation.navigate('Reveal')} />}
     >
       <Progress label="Build your brand" step={6} total={TOTAL} onBack={navigation.goBack} />
       <Title sub="This goes on your covers and your bio.">Last bit, about you</Title>
@@ -271,6 +271,18 @@ export function About({ navigation }: P<'About'>) {
         </View>
       </View>
       <Field label="Where you're based" value={brand.city} onChangeText={(city) => set({ city })} placeholder="Gold Coast" />
+      <Pressable
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked: brand.ageOk }}
+        onPress={() => {
+          tap();
+          set({ ageOk: !brand.ageOk });
+        }}
+        style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 }}
+      >
+        <View style={{ width: 22, height: 22, borderRadius: 6, borderWidth: 1, borderColor: c.ink, backgroundColor: brand.ageOk ? c.ink : 'transparent' }} />
+        <Text style={[s.body, { flex: 1, fontSize: 14 }]}>I'm 18 or older</Text>
+      </Pressable>
     </Screen>
   );
 }

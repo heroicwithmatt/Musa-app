@@ -1,6 +1,7 @@
 import * as Haptics from 'expo-haptics';
-import React from 'react';
+import React, { useState } from 'react';
 import {
+  Animated,
   Platform,
   Pressable,
   ScrollView,
@@ -15,6 +16,12 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { c, f } from './theme';
+
+/** A stable Animated.Value. React Native Web has no useAnimatedValue yet. */
+export function useAnim(initial: number) {
+  const [v] = useState(() => new Animated.Value(initial));
+  return v;
+}
 
 export const tap = () => {
   if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});

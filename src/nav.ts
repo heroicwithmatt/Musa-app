@@ -16,4 +16,9 @@ export type Stack = {
   KnowMe: undefined;
   KnowPack: { id: string };
   Talk: undefined;
+  Edit: { id: string };
+  FirstPost: undefined;
+  Away: undefined;
+  Refer: undefined;
+  Settings: undefined;
 };

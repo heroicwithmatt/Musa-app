@@ -17,7 +17,9 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import type { Stack as S } from './src/nav';
 import { About, Aesthetic, Feel, Fonts, Palette, Picture, Reveal, Welcome } from './src/screens/brand';
 import { Connect, Moments, Plans, Rhythm } from './src/screens/setup';
+import { Edit } from './src/screens/edit';
 import { KnowMe, KnowPack, Talk } from './src/screens/knowme';
+import { Away, FirstPost, Refer, Settings } from './src/screens/more';
 import { Approve, Week } from './src/screens/week';
 import { BrandProvider, useBrand } from './src/state';
 import { c } from './src/theme';
@@ -45,12 +47,17 @@ function Root() {
         <Stack.Screen name="Connect" component={Connect} />
         <Stack.Screen name="Moments" component={Moments} />
         <Stack.Screen name="Rhythm" component={Rhythm} />
+        <Stack.Screen name="FirstPost" component={FirstPost} options={{ animation: 'fade' }} />
         <Stack.Screen name="Plans" component={Plans} options={{ animation: 'slide_from_bottom' }} />
         <Stack.Screen name="Week" component={Week} options={{ animation: 'fade' }} />
         <Stack.Screen name="Approve" component={Approve} options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="KnowMe" component={KnowMe} />
         <Stack.Screen name="KnowPack" component={KnowPack} />
         <Stack.Screen name="Talk" component={Talk} options={{ animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="Edit" component={Edit} options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="Away" component={Away} />
+        <Stack.Screen name="Refer" component={Refer} />
+        <Stack.Screen name="Settings" component={Settings} />
       </Stack.Navigator>
     </NavigationContainer>
   );
