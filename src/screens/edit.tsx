@@ -96,7 +96,7 @@ export function Edit({ navigation, route }: P<'Edit'>) {
                 tap();
                 setClip(n);
               }}
-              style={{ borderRadius: 14, borderWidth: 2, borderColor: clip === n ? c.ink : 'transparent', padding: 2 }}
+              style={{ borderRadius: 0, borderWidth: 2, borderColor: clip === n ? c.ink : 'transparent', padding: 2 }}
             >
               <Thumb brand={brand} i={n} w={64} h={84} r={10} />
             </Pressable>

@@ -5,7 +5,7 @@ import type { Stack } from '../nav';
 import { HOOKS, resetPlan } from '../plan';
 import { useBrand } from '../state';
 import { c, f, palettes } from '../theme';
-import { BackIcon, Button, Field, Option, Screen, Title, Toggle, s, tap, useAnim, Stripes } from '../ui';
+import { BackIcon, Button, Field, Option, Screen, Title, Toggle, s, tap, useAnim } from '../ui';
 import { fonts } from './brand';
 import { Thumb } from './week';
 
@@ -51,7 +51,7 @@ export function FirstPost({ navigation }: P<'FirstPost'>) {
         This is you on Musa
       </Title>
       <Animated.View style={{ opacity: fade, transform: [{ scale }] }}>
-        <View style={{ aspectRatio: 4 / 5, borderRadius: 24, overflow: 'hidden', backgroundColor: pal.colors[1] }}>
+        <View style={{ aspectRatio: 4 / 5, borderRadius: 0, overflow: 'hidden', backgroundColor: pal.colors[1] }}>
           <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
             <Thumb brand={brand} i={0} w="100%" h="100%" r={0} />
           </View>
@@ -74,7 +74,7 @@ export function FirstPost({ navigation }: P<'FirstPost'>) {
           </Text>
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingTop: 12 }}>
-          <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: pal.colors[3] }} />
+          <View style={{ width: 32, height: 32, borderRadius: 0, backgroundColor: pal.colors[3] }} />
           <View style={{ flex: 1 }}>
             <Text style={[s.body, { fontSize: 14 }]}>{brand.igHandle ? `@${brand.igHandle.replace(/^@/, '')}` : brand.name || 'you'}</Text>
             <Text style={s.small} numberOfLines={1}>
@@ -115,7 +115,7 @@ export function Away({ navigation }: P<'Away'>) {
       <View style={{ gap: 10 }}>
         {opts.map((o) => (
           <Option key={o.id} label={o.name} on={mode === o.id} onPress={() => setMode(o.id)} style={{ padding: 16, gap: 2 }}>
-            <Text style={{ fontFamily: f.display, fontSize: 18, color: c.ink }}>{o.name}</Text>
+            <Text style={{ fontFamily: f.display, fontSize: 18, letterSpacing: -0.4, color: c.ink }}>{o.name}</Text>
             <Text style={s.small}>{o.sub}</Text>
           </Option>
         ))}
@@ -152,8 +152,7 @@ export function Refer({ navigation }: P<'Refer'>) {
     <Screen footer={<Button label="Share my code" onPress={share} />}>
       <TopBar onBack={navigation.goBack} label="Invite a friend" />
       <Title sub="When a friend joins with your code, you both get a month free.">Share Musa, get a month free</Title>
-      <View style={{ borderRadius: 14, overflow: 'hidden', backgroundColor: c.stone }}>
-        <Stripes height={22} />
+      <View style={{ borderRadius: 0, backgroundColor: c.card }}>
         <View style={{ paddingVertical: 30, alignItems: 'center', gap: 8 }}>
           <Text style={s.eyebrow}>Your code</Text>
           <Text selectable style={{ fontFamily: f.display, fontSize: 32, letterSpacing: 6, color: c.red }}>

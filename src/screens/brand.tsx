@@ -4,7 +4,7 @@ import { Pressable, Text, View } from 'react-native';
 import type { Stack } from '../nav';
 import { useBrand } from '../state';
 import { c, f, palettes } from '../theme';
-import { Badge, Button, Chip, Field, Option, Progress, Rise, Scene, Screen, Stripes, Tag, Title, Wordmark, s, tap } from '../ui';
+import { Button, Chip, Field, Option, Progress, Rise, Scene, Screen, Title, Wordmark, s, tap } from '../ui';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
 const TOTAL = 6;
@@ -20,27 +20,35 @@ export function Welcome({ navigation }: P<'Welcome'>) {
         </>
       }
     >
-      <View style={{ flex: 1, justifyContent: 'center', gap: 28 }}>
-        <View style={{ borderRadius: 18, overflow: 'hidden', backgroundColor: c.stone }}>
-          <Stripes height={34} />
-          <View style={{ paddingVertical: 64, alignItems: 'center', gap: 14 }}>
-            <Badge size={52} />
-            <Wordmark size={64} />
-            <Tag center>Post club</Tag>
-          </View>
+      <View style={{ flex: 1, justifyContent: 'center', gap: 32 }}>
+        <View style={{ alignItems: 'center', gap: 10 }}>
+          <Wordmark size={56} />
+          <Text style={{ fontFamily: f.sansMedium, fontSize: 16, color: c.muted }}>Live slowly. Post beautifully.</Text>
         </View>
-        <View style={{ gap: 14, alignItems: 'center' }}>
-          <Text style={{ fontFamily: f.wideBold, fontSize: 13, lineHeight: 20, letterSpacing: 3, textTransform: 'uppercase', color: c.ink, textAlign: 'center' }}>
-            Live slowly.{'\n'}Post beautifully.
-          </Text>
-          <Text style={[s.sub, { textAlign: 'center', fontSize: 15 }]}>
-            Film your life. Musa plans, edits and posts your week.
-          </Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 1, backgroundColor: c.line, borderWidth: 1, borderColor: c.line }} accessibilityElementsHidden importantForAccessibility="no">
+          {FEED.map((t, i) => (
+            <View key={i} style={{ width: '33%', flexGrow: 1, aspectRatio: 0.8, backgroundColor: t.bg, padding: 10, justifyContent: 'flex-end' }}>
+              {t.text ? <Text style={{ fontFamily: f.display, fontSize: 13, letterSpacing: -0.4, lineHeight: 15, color: t.ink }}>{t.text}</Text> : null}
+            </View>
+          ))}
         </View>
+        <Text style={[s.sub, { textAlign: 'center', fontSize: 15 }]}>
+          Film your life. Musa plans, edits and posts your week.
+        </Text>
       </View>
     </Screen>
   );
 }
+
+// A taste of a planned feed on the welcome screen.
+const FEED = [
+  { bg: '#D6CEC1', ink: '#3A3632', text: '5 things I stopped doing' },
+  { bg: '#8FAAB3', ink: '#F6EFE3', text: '' },
+  { bg: '#F8F5EF', ink: '#3A3632', text: 'Sunday reset' },
+  { bg: '#4F5A3E', ink: '#F6EFE3', text: '' },
+  { bg: '#8B847A', ink: '#F8F5EF', text: 'Come with me' },
+  { bg: '#CDC4B6', ink: '#3A3632', text: '' },
+];
 
 const aesthetics = [
   { name: 'Coastal calm', top: '#E4E6E0', bottom: '#8FAAB3', arch: '#F6EFE3' },
@@ -66,8 +74,8 @@ export function Aesthetic({ navigation }: P<'Aesthetic'>) {
             onPress={() => set({ aesthetic: a.name })}
             style={{ width: '47%', flexGrow: 1, padding: 8, gap: 10 }}
           >
-            <Scene height={124} radius={14} top={a.top} bottom={a.bottom} arch={a.arch} inset={0.22} />
-            <Text style={{ fontFamily: f.display, fontSize: 16, color: c.ink, paddingHorizontal: 6, paddingBottom: 4 }}>
+            <Scene height={124} radius={0} top={a.top} bottom={a.bottom} arch={a.arch} inset={0.22} />
+            <Text style={{ fontFamily: f.display, fontSize: 16, letterSpacing: -0.4, color: c.ink, paddingHorizontal: 6, paddingBottom: 4 }}>
               {a.name}
             </Text>
           </Option>
@@ -140,7 +148,7 @@ export function Palette({ navigation }: P<'Palette'>) {
             onPress={() => set({ palette: p.id })}
             style={{ padding: 14, paddingHorizontal: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}
           >
-            <Text style={{ fontFamily: f.display, fontSize: 17, color: c.ink }}>{p.name}</Text>
+            <Text style={{ fontFamily: f.display, fontSize: 17, letterSpacing: -0.4, color: c.ink }}>{p.name}</Text>
             <Swatches colors={p.colors} />
           </Option>
         ))}
@@ -236,7 +244,7 @@ export function Picture({ navigation }: P<'Picture'>) {
               style={{
                 paddingVertical: 6,
                 paddingHorizontal: 12,
-                borderRadius: 999,
+                borderRadius: 0,
                 borderWidth: 1,
                 borderColor: n === i ? c.ink : c.line,
                 backgroundColor: brand.picture[qq.key] ? c.paper : 'transparent',
@@ -282,7 +290,7 @@ export function About({ navigation }: P<'About'>) {
         }}
         style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 }}
       >
-        <View style={{ width: 22, height: 22, borderRadius: 6, borderWidth: 1, borderColor: c.ink, backgroundColor: brand.ageOk ? c.ink : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ width: 22, height: 22, borderRadius: 0, borderWidth: 1, borderColor: c.ink, backgroundColor: brand.ageOk ? c.ink : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
           {brand.ageOk ? <Text style={{ color: c.cream, fontSize: 13, fontFamily: f.sansSemi }}>✓</Text> : null}
         </View>
         <Text style={[s.body, { flex: 1, fontSize: 14 }]}>I'm 18 or older</Text>
@@ -321,9 +329,9 @@ export function Reveal({ navigation }: P<'Reveal'>) {
     >
       <Text style={[s.eyebrow, { textAlign: 'center' }]}>Build your brand · done</Text>
       <Title center>Meet your brand</Title>
-      <View style={{ borderRadius: 24, backgroundColor: c.paper, padding: 20, gap: 4 }}>
+      <View style={{ borderRadius: 0, backgroundColor: c.paper, padding: 20, gap: 4 }}>
         <View
-          style={{ height: 130, borderRadius: 16, backgroundColor: pal.colors[1], alignItems: 'center', justifyContent: 'center', gap: 6, marginBottom: 10, paddingHorizontal: 12 }}
+          style={{ height: 130, borderRadius: 0, backgroundColor: pal.colors[1], alignItems: 'center', justifyContent: 'center', gap: 6, marginBottom: 10, paddingHorizontal: 12 }}
         >
           <Text
             numberOfLines={1}
@@ -345,9 +353,9 @@ export function Reveal({ navigation }: P<'Reveal'>) {
         {brand.message ? <Row k="Message">{val(brand.message)}</Row> : null}
         {world ? <Row k="Your world">{val(world)}</Row> : null}
       </View>
-      <View style={{ borderRadius: 20, borderWidth: 1.5, borderColor: c.ink, padding: 16, gap: 6 }}>
+      <View style={{ borderRadius: 0, borderWidth: 1.5, borderColor: c.ink, padding: 16, gap: 6 }}>
         <Text style={[s.eyebrow, { color: c.red }]}>Next, and it matters most</Text>
-        <Text style={{ fontFamily: f.display, fontSize: 20, lineHeight: 20, color: c.ink }}>This is just the surface.</Text>
+        <Text style={{ fontFamily: f.display, fontSize: 20, letterSpacing: -0.4, lineHeight: 20, color: c.ink }}>This is just the surface.</Text>
         <Text style={s.sub}>
           Inside the app, Get to know me goes deep: your story, what you believe, who you're talking to. The more you answer, the more your posts sound like you.
         </Text>

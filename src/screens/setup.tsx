@@ -28,7 +28,7 @@ function Step({ n, title, body, done }: { n: number; title: string; body: string
         <Text style={{ fontFamily: f.sans, fontSize: 13, color: done ? c.cream : c.ink }}>{done ? '✓' : n}</Text>
       </View>
       <View style={{ flex: 1, gap: 4 }}>
-        <Text style={{ fontFamily: f.display, fontSize: 16, color: c.ink }}>{title}</Text>
+        <Text style={{ fontFamily: f.display, fontSize: 16, letterSpacing: -0.4, color: c.ink }}>{title}</Text>
         <Text style={s.sub}>{body}</Text>
       </View>
     </View>
@@ -46,7 +46,7 @@ function Check({ on, flip, label }: { on: boolean; flip: () => void; label: stri
       }}
       style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingLeft: 44, paddingBottom: 14, minHeight: 44 }}
     >
-      <View style={{ width: 20, height: 20, borderRadius: 6, borderWidth: 1, borderColor: c.ink, backgroundColor: on ? c.ink : 'transparent' }} />
+      <View style={{ width: 20, height: 20, borderRadius: 0, borderWidth: 1, borderColor: c.ink, backgroundColor: on ? c.ink : 'transparent' }} />
       <Text style={[s.body, { fontSize: 14 }]}>{label}</Text>
     </Pressable>
   );
@@ -101,9 +101,9 @@ export function Connect({ navigation }: P<'Connect'>) {
         />
       </View>
       {brand.igConnected ? (
-        <View style={{ borderRadius: 18, backgroundColor: c.paper, padding: 16, gap: 4 }}>
+        <View style={{ borderRadius: 0, backgroundColor: c.paper, padding: 16, gap: 4 }}>
           <Text style={s.eyebrow}>Connected</Text>
-          <Text style={{ fontFamily: f.display, fontSize: 19, color: c.ink }}>@{handle}</Text>
+          <Text style={{ fontFamily: f.display, fontSize: 19, letterSpacing: -0.4, color: c.ink }}>@{handle}</Text>
           <Text style={s.small}>Preview only. The real login comes once Meta approves the app.</Text>
         </View>
       ) : (
@@ -166,7 +166,7 @@ export function Moments({ navigation }: P<'Moments'>) {
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
         {cells.map((m, i) =>
           m ? (
-            <View key={m.uri + i} style={{ width: '32%', aspectRatio: 0.8, borderRadius: 12, overflow: 'hidden', backgroundColor: c.sand }}>
+            <View key={m.uri + i} style={{ width: '32%', aspectRatio: 0.8, borderRadius: 0, overflow: 'hidden', backgroundColor: c.sand }}>
               <Image source={{ uri: m.uri }} style={{ width: '100%', height: '100%' }} resizeMode="cover" accessibilityLabel={m.type === 'video' ? 'Video' : 'Photo'} />
               {m.type === 'video' ? (
                 <Text style={{ position: 'absolute', right: 6, bottom: 6, fontFamily: f.sans, fontSize: 11, color: c.cream }}>
@@ -176,7 +176,7 @@ export function Moments({ navigation }: P<'Moments'>) {
             </View>
           ) : (
             <View key={i} style={{ width: '32%', aspectRatio: 0.8 }}>
-              <Scene radius={12} inset={0.26} top={i % 2 ? c.sand : c.card} bottom={i % 3 ? c.stone : c.sand} />
+              <Scene radius={0} inset={0.26} top={i % 2 ? c.sand : c.card} bottom={i % 3 ? c.stone : c.sand} />
             </View>
           ),
         )}
@@ -221,7 +221,7 @@ export function Rhythm({ navigation }: P<'Rhythm'>) {
                   tap();
                   set({ days: brand.days.map((x, j) => (j === i ? !x : x)) });
                 }}
-                style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.sand : c.card, borderWidth: 1.5, borderColor: on ? c.ink : 'transparent' }}
+                style={{ width: 44, height: 44, borderRadius: 0, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.sand : c.card, borderWidth: 1.5, borderColor: on ? c.ink : 'transparent' }}
               >
                 <Text style={{ fontFamily: on ? f.sansSemi : f.sans, fontSize: 14, color: c.ink }}>{d}</Text>
               </Pressable>
@@ -240,7 +240,7 @@ export function Rhythm({ navigation }: P<'Rhythm'>) {
               onPress={() => set({ perDay: n })}
               style={{ flex: 1, paddingVertical: 12, alignItems: 'center' }}
             >
-              <Text style={{ fontFamily: f.display, fontSize: 19, color: c.ink }}>{n}</Text>
+              <Text style={{ fontFamily: f.display, fontSize: 19, letterSpacing: -0.4, color: c.ink }}>{n}</Text>
               <Text style={s.small}>{n === 1 ? 'post' : 'posts'}</Text>
             </Option>
           ))}
@@ -281,7 +281,7 @@ export function Rhythm({ navigation }: P<'Rhythm'>) {
         />
       </View>
       {brand.rampUp && brand.perDay > 1 ? (
-        <View style={{ borderRadius: 16, backgroundColor: c.card, padding: 14, gap: 8 }}>
+        <View style={{ borderRadius: 0, backgroundColor: c.card, padding: 14, gap: 8 }}>
           <Text style={s.eyebrow}>Your first month</Text>
           {[1, 2, 3, 4].map((w) => (
             <View key={w} style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
@@ -358,7 +358,7 @@ export function Plans({ navigation }: P<'Plans'>) {
                 padding: 16,
                 paddingHorizontal: 18,
                 gap: 10,
-                borderRadius: 14,
+                borderRadius: 0,
                 backgroundColor: on ? c.stone : c.card,
                 borderColor: on ? c.ink : 'transparent',
               }}
@@ -366,7 +366,7 @@ export function Plans({ navigation }: P<'Plans'>) {
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
                 <View style={{ gap: 6 }}>
                   {top ? <Tag color={c.red}>Most loved</Tag> : null}
-                  <Text style={{ fontFamily: f.display, fontSize: 20, color: fg }}>{p.name}</Text>
+                  <Text style={{ fontFamily: f.display, fontSize: 20, letterSpacing: -0.4, color: fg }}>{p.name}</Text>
                 </View>
                 <Text style={{ fontFamily: f.sans, fontSize: 15, color: fg }}>
                   {p.price}

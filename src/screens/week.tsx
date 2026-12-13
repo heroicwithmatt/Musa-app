@@ -6,7 +6,7 @@ import type { Stack } from '../nav';
 import { Brand, useBrand } from '../state';
 import { c, f, palettes } from '../theme';
 import * as ImagePicker from 'expo-image-picker';
-import { Scene, BackIcon, Button, Rise, Screen, buzz, s, tap, useAnim, Stripes, Tag } from '../ui';
+import { Scene, BackIcon, Button, Rise, Screen, buzz, s, tap, useAnim, Tag } from '../ui';
 import { fonts } from './brand';
 import { Post, clipIndex, resetPlan, usePlan } from '../plan';
 import { answeredCount } from './knowme';
@@ -55,7 +55,7 @@ export function Week({ navigation }: P<'Week'>) {
           <Button label={`Review ${waiting} posts`} onPress={() => navigation.navigate('Approve')} />
         ) : (
           <View style={{ alignItems: 'center', gap: 4, paddingVertical: 8 }}>
-            <Text style={{ fontFamily: f.display, fontSize: 21, color: c.ink }}>Week scheduled.</Text>
+            <Text style={{ fontFamily: f.display, fontSize: 21, letterSpacing: -0.4, color: c.ink }}>Week scheduled.</Text>
             <Text style={s.sub}>Go live your life. Musa has it from here.</Text>
           </View>
         )
@@ -73,7 +73,7 @@ export function Week({ navigation }: P<'Week'>) {
             }}
             style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.card, alignItems: 'center', justifyContent: 'center', marginRight: -4 }}
           >
-            <Text style={{ fontFamily: f.display, fontSize: 16, color: c.ink }}>{(brand.name.trim()[0] || 'M').toUpperCase()}</Text>
+            <Text style={{ fontFamily: f.display, fontSize: 16, letterSpacing: -0.4, color: c.ink }}>{(brand.name.trim()[0] || 'M').toUpperCase()}</Text>
           </Pressable>
         </View>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
@@ -91,7 +91,7 @@ export function Week({ navigation }: P<'Week'>) {
         <Pressable
           accessibilityRole="button"
           onPress={() => navigation.navigate('Away')}
-          style={{ flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 16, backgroundColor: c.card, padding: 14 }}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 0, backgroundColor: c.card, padding: 14 }}
         >
           <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: c.clay }} />
           <Text style={[s.body, { flex: 1, fontSize: 14 }]}>
@@ -115,10 +115,10 @@ export function Week({ navigation }: P<'Week'>) {
                 tap();
                 setDay(i);
               }}
-              style={{ width: 44, paddingVertical: 10, borderRadius: 22, alignItems: 'center', gap: 4, backgroundColor: on ? c.sand : 'transparent', borderWidth: 1.5, borderColor: on ? c.ink : 'transparent', opacity: has ? 1 : 0.4 }}
+              style={{ width: 44, paddingVertical: 10, borderRadius: 0, alignItems: 'center', gap: 4, backgroundColor: on ? c.sand : 'transparent', borderWidth: 1.5, borderColor: on ? c.ink : 'transparent', opacity: has ? 1 : 0.4 }}
             >
               <Text style={{ fontFamily: f.sans, fontSize: 9, letterSpacing: 1, color: c.muted }}>{DOW[i]}</Text>
-              <Text style={{ fontFamily: f.display, fontSize: 16, color: c.ink }}>{d.getDate()}</Text>
+              <Text style={{ fontFamily: f.display, fontSize: 16, letterSpacing: -0.4, color: c.ink }}>{d.getDate()}</Text>
             </Pressable>
           );
         })}
@@ -126,7 +126,7 @@ export function Week({ navigation }: P<'Week'>) {
       <View style={{ gap: 12 }}>
         {posts.length === 0 ? (
           <View style={{ alignItems: 'center', gap: 6, paddingVertical: 36 }}>
-            <Text style={{ fontFamily: f.display, fontSize: 22, color: c.ink }}>Enjoy the quiet.</Text>
+            <Text style={{ fontFamily: f.display, fontSize: 22, letterSpacing: -0.4, color: c.ink }}>Enjoy the quiet.</Text>
             <Text style={[s.sub, { textAlign: 'center' }]}>Nothing posts while you're paused. Your library and plan are saved.</Text>
           </View>
         ) : today.length === 0 ? (
@@ -174,20 +174,20 @@ function PostRow({ p, brand, onPress }: { p: Post; brand: Brand; onPress: () => 
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
-      style={{ flexDirection: 'row', gap: 14, padding: 10, borderRadius: 18, backgroundColor: c.paper, alignItems: 'center' }}
+      style={{ flexDirection: 'row', gap: 14, padding: 10, borderRadius: 0, backgroundColor: c.paper, alignItems: 'center' }}
     >
       <Thumb brand={brand} i={i} w={64} h={80} />
       <View style={{ flex: 1, gap: 4 }}>
         <Text style={s.small}>
           {p.time} · {p.kind}
         </Text>
-        <Text style={{ fontFamily: f.display, fontSize: 14, lineHeight: 18, color: c.ink }}>{p.hook}</Text>
+        <Text style={{ fontFamily: f.display, fontSize: 14, letterSpacing: -0.4, lineHeight: 18, color: c.ink }}>{p.hook}</Text>
       </View>
       <View
         style={{
           paddingVertical: 4,
           paddingHorizontal: 10,
-          borderRadius: 999,
+          borderRadius: 0,
           backgroundColor: p.status === 'approved' ? c.ink : c.card,
         }}
       >
@@ -270,11 +270,11 @@ export function Approve({ navigation }: P<'Approve'>) {
             {...pan.panHandlers}
             style={{ flex: 1, minHeight: 0, transform: [{ translateX: x }, { rotate }] }}
           >
-            <View style={{ flex: 1, borderRadius: 28, overflow: 'hidden', backgroundColor: pal.colors[1] }}>
+            <View style={{ flex: 1, borderRadius: 0, overflow: 'hidden', backgroundColor: pal.colors[1] }}>
               <View style={{ position: 'absolute', inset: 0 } as any}>
                 <Thumb brand={brand} i={i} w="100%" h="100%" r={0} />
               </View>
-              <View style={{ position: 'absolute', top: 18, left: 18, paddingVertical: 5, paddingHorizontal: 11, borderRadius: 999, backgroundColor: 'rgba(247,242,234,0.9)' }}>
+              <View style={{ position: 'absolute', top: 18, left: 18, paddingVertical: 5, paddingHorizontal: 11, borderRadius: 0, backgroundColor: 'rgba(247,242,234,0.9)' }}>
                 <Text style={{ fontFamily: f.sans, fontSize: 11, color: c.ink }}>
                   {current.kind === 'Trial reel' ? 'Trial reel · non-followers' : current.kind}
                 </Text>
@@ -298,7 +298,7 @@ export function Approve({ navigation }: P<'Approve'>) {
               </Text>
               <Mark on={tickOn} kind="tick" />
               <Mark on={crossOn} kind="cross" />
-              <View style={{ position: 'absolute', left: 14, right: 14, bottom: 14, padding: 14, paddingHorizontal: 16, borderRadius: 18, backgroundColor: 'rgba(247,242,234,0.92)', gap: 8 }}>
+              <View style={{ position: 'absolute', left: 14, right: 14, bottom: 14, padding: 14, paddingHorizontal: 16, borderRadius: 0, backgroundColor: 'rgba(247,242,234,0.92)', gap: 8 }}>
                 <Text style={[s.body, { fontSize: 13, lineHeight: 19 }]}>{current.caption}</Text>
                 <Text style={s.small}>
                   {current.audio} · {DOW[current.day].charAt(0) + DOW[current.day].slice(1).toLowerCase()} {current.time}
@@ -355,9 +355,9 @@ function NewMoments() {
     }
   };
   return (
-    <View style={{ borderRadius: 20, backgroundColor: c.paper, borderWidth: 1, borderColor: c.line, padding: 16, gap: 10 }}>
+    <View style={{ borderRadius: 0, backgroundColor: c.paper, borderWidth: 1, borderColor: c.line, padding: 16, gap: 10 }}>
       <View style={{ gap: 2 }}>
-        <Text style={{ fontFamily: f.display, fontSize: 18, color: c.ink }}>New moments since last time</Text>
+        <Text style={{ fontFamily: f.display, fontSize: 18, letterSpacing: -0.4, color: c.ink }}>New moments since last time</Text>
         <Text style={s.small}>
           Add your favourite new photos and clips so next week has fresh content. {brand.moments.length} in your library.
         </Text>
@@ -410,7 +410,7 @@ function Mark({ on, kind }: { on: Animated.AnimatedInterpolation<number>; kind: 
           <Path d={tick ? 'M5 12.5l4.5 4.5L19 7.5' : 'M6.5 6.5l11 11M17.5 6.5l-11 11'} />
         </Svg>
       </Animated.View>
-      <Text style={{ marginTop: 14, fontFamily: f.wideBold, fontSize: 13, letterSpacing: 3, textTransform: 'uppercase', color: c.cream }}>
+      <Text style={{ marginTop: 14, fontFamily: f.wideBold, fontSize: 15, color: c.cream }}>
         {tick ? 'Approved' : 'Redo'}
       </Text>
     </Animated.View>
@@ -432,20 +432,18 @@ function KnowMeHero({ onPress }: { onPress: () => void }) {
         onPress();
       }}
       style={({ pressed }) => ({
-        borderRadius: 14,
-        overflow: 'hidden',
-        backgroundColor: c.stone,
+        borderRadius: 0,
+        backgroundColor: c.card,
         transform: [{ scale: pressed ? 0.98 : 1 }],
       })}
     >
-      <Stripes height={18} band={22} />
       <View style={{ padding: 20, gap: 14 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           <Tag color={c.red}>{pct >= 80 ? 'Keep it fresh' : 'Do this first'}</Tag>
           <Text style={[s.small, { color: c.muted }]}>{pct}% complete</Text>
         </View>
         <View style={{ gap: 6 }}>
-          <Text style={{ fontFamily: f.display, fontSize: 24, lineHeight: 28, color: c.ink }}>Get to know me</Text>
+          <Text style={{ fontFamily: f.display, fontSize: 24, letterSpacing: -0.4, lineHeight: 28, color: c.ink }}>Get to know me</Text>
           <Text style={[s.sub, { color: c.muted }]}>
             For the best results, this is a must. The more Musa knows about you, the more every post sounds like you wrote it.
           </Text>
@@ -453,8 +451,8 @@ function KnowMeHero({ onPress }: { onPress: () => void }) {
         <View style={{ height: 3, backgroundColor: c.sand, borderRadius: 2 }}>
           <View style={{ width: `${Math.max(pct, 3)}%`, height: 3, backgroundColor: c.red, borderRadius: 2 }} />
         </View>
-        <View style={{ borderRadius: 999, borderWidth: 1.5, borderColor: c.ink, paddingVertical: 14, alignItems: 'center' }}>
-          <Text style={{ fontFamily: f.wideBold, fontSize: 12, letterSpacing: 2.5, textTransform: 'uppercase', color: c.ink }}>
+        <View style={{ borderRadius: 0, borderWidth: 1.5, borderColor: c.ink, paddingVertical: 14, alignItems: 'center' }}>
+          <Text style={{ fontFamily: f.wideBold, fontSize: 15, color: c.ink }}>
             {started ? 'Keep building my brand' : 'Build my brand'}
           </Text>
         </View>
@@ -463,30 +461,26 @@ function KnowMeHero({ onPress }: { onPress: () => void }) {
   );
 }
 
-/** The payoff: a whole week handled. The sun comes up, the line lands, then they can go. */
+/** The payoff: a whole week handled. The tick lands, the line follows, then they can go. */
 function Scheduled({ count, onDone }: { count: number; onDone: () => void }) {
-  const { brand } = useBrand();
-  const pal = palettes.find((p) => p.id === brand.palette) ?? palettes[0];
   const grow = useAnim(0);
   useEffect(() => {
     buzz('success');
     Animated.spring(grow, { toValue: 1, friction: 8, tension: 30, useNativeDriver: Platform.OS !== 'web' }).start();
   }, [grow]);
-  const y = grow.interpolate({ inputRange: [0, 1], outputRange: [120, 0] });
   return (
     <View style={{ flex: 1, justifyContent: 'center', gap: 28 }}>
-      <View style={{ height: 240, borderRadius: 14, overflow: 'hidden', backgroundColor: c.stone }}>
+      <View style={{ alignItems: 'center' }}>
         <Animated.View
-          style={{ position: 'absolute', alignSelf: 'center', top: 40, width: 150, height: 150, borderRadius: 75, backgroundColor: c.red, alignItems: 'center', justifyContent: 'center', transform: [{ translateY: y }] }}
+          style={{ width: 120, height: 120, borderRadius: 60, backgroundColor: c.red, alignItems: 'center', justifyContent: 'center', opacity: grow, transform: [{ scale: grow }] }}
         >
-          <Svg width={56} height={56} viewBox="0 0 24 24" fill="none" stroke={c.cream} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+          <Svg width={52} height={52} viewBox="0 0 24 24" fill="none" stroke={c.cream} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
             <Path d="M5 12.5l4.5 4.5L19 7.5" />
           </Svg>
         </Animated.View>
-        <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 70, backgroundColor: pal.colors[2] === c.stone ? c.sand : pal.colors[2] }} />
       </View>
       <Rise delay={500} style={{ alignItems: 'center', gap: 8 }}>
-        <Text accessibilityRole="header" style={{ fontFamily: f.display, fontSize: 32, color: c.ink }}>
+        <Text accessibilityRole="header" style={{ fontFamily: f.display, fontSize: 32, letterSpacing: -1, color: c.ink }}>
           Week scheduled.
         </Text>
         <Text style={[s.sub, { textAlign: 'center', fontSize: 15 }]}>

@@ -3,6 +3,11 @@ import { CormorantGaramond_300Light } from '@expo-google-fonts/cormorant-garamon
 import { CormorantGaramond_400Regular } from '@expo-google-fonts/cormorant-garamond/400Regular';
 import { CormorantGaramond_400Regular_Italic } from '@expo-google-fonts/cormorant-garamond/400Regular_Italic';
 import { CormorantGaramond_500Medium } from '@expo-google-fonts/cormorant-garamond/500Medium';
+import { InterTight_400Regular } from '@expo-google-fonts/inter-tight/400Regular';
+import { InterTight_500Medium } from '@expo-google-fonts/inter-tight/500Medium';
+import { InterTight_600SemiBold } from '@expo-google-fonts/inter-tight/600SemiBold';
+import { InterTight_700Bold } from '@expo-google-fonts/inter-tight/700Bold';
+import { InterTight_800ExtraBold } from '@expo-google-fonts/inter-tight/800ExtraBold';
 import { Italiana_400Regular } from '@expo-google-fonts/italiana/400Regular';
 import { DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -68,13 +73,11 @@ export default function App() {
     CormorantGaramond_500Medium,
     Italiana_400Regular,
     BodoniModa_400Regular,
-    'Advercase-Bold': require('./assets/fonts/Advercase-Bold.ttf'),
-    'Advercase-Regular': require('./assets/fonts/Advercase-Regular.ttf'),
-    Archivo_400Regular: require('./assets/fonts/Archivo_400Regular.ttf'),
-    Archivo_500Medium: require('./assets/fonts/Archivo_500Medium.ttf'),
-    Archivo_600SemiBold: require('./assets/fonts/Archivo_600SemiBold.ttf'),
-    ArchivoWide_600SemiBold: require('./assets/fonts/ArchivoWide_600SemiBold.ttf'),
-    ArchivoWide_700Bold: require('./assets/fonts/ArchivoWide_700Bold.ttf'),
+    InterTight_400Regular,
+    InterTight_500Medium,
+    InterTight_600SemiBold,
+    InterTight_700Bold,
+    InterTight_800ExtraBold,
   });
   if (!loaded) return <View style={{ flex: 1, backgroundColor: c.bg }} />;
   return (
