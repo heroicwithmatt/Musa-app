@@ -1,20 +1,80 @@
+import { BodoniModa_400Regular } from '@expo-google-fonts/bodoni-moda/400Regular';
+import { CormorantGaramond_300Light } from '@expo-google-fonts/cormorant-garamond/300Light';
+import { CormorantGaramond_400Regular } from '@expo-google-fonts/cormorant-garamond/400Regular';
+import { CormorantGaramond_400Regular_Italic } from '@expo-google-fonts/cormorant-garamond/400Regular_Italic';
+import { CormorantGaramond_500Medium } from '@expo-google-fonts/cormorant-garamond/500Medium';
+import { Italiana_400Regular } from '@expo-google-fonts/italiana/400Regular';
+import { Jost_300Light } from '@expo-google-fonts/jost/300Light';
+import { Jost_400Regular } from '@expo-google-fonts/jost/400Regular';
+import { Jost_500Medium } from '@expo-google-fonts/jost/500Medium';
+import { DefaultTheme, NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import type { Stack as S } from './src/nav';
+import { About, Aesthetic, Feel, Fonts, Palette, Picture, Reveal, Welcome } from './src/screens/brand';
+import { Connect, Moments, Plans, Rhythm } from './src/screens/setup';
+import { KnowMe, KnowPack, Talk } from './src/screens/knowme';
+import { Approve, Week } from './src/screens/week';
+import { BrandProvider, useBrand } from './src/state';
+import { c } from './src/theme';
 
-export default function App() {
+const Stack = createNativeStackNavigator<S>();
+const theme = { ...DefaultTheme, colors: { ...DefaultTheme.colors, background: c.bg } };
+
+function Root() {
+  const { brand, ready } = useBrand();
+  if (!ready) return <View style={{ flex: 1, backgroundColor: c.bg }} />;
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer theme={theme}>
+      <Stack.Navigator
+        initialRouteName={brand.onboarded ? 'Week' : 'Welcome'}
+        screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg }, animation: 'slide_from_right' }}
+      >
+        <Stack.Screen name="Welcome" component={Welcome} options={{ animation: 'fade' }} />
+        <Stack.Screen name="Aesthetic" component={Aesthetic} />
+        <Stack.Screen name="Fonts" component={Fonts} />
+        <Stack.Screen name="Palette" component={Palette} />
+        <Stack.Screen name="Feel" component={Feel} />
+        <Stack.Screen name="Picture" component={Picture} />
+        <Stack.Screen name="About" component={About} />
+        <Stack.Screen name="Reveal" component={Reveal} options={{ animation: 'fade' }} />
+        <Stack.Screen name="Connect" component={Connect} />
+        <Stack.Screen name="Moments" component={Moments} />
+        <Stack.Screen name="Rhythm" component={Rhythm} />
+        <Stack.Screen name="Plans" component={Plans} options={{ animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="Week" component={Week} options={{ animation: 'fade' }} />
+        <Stack.Screen name="Approve" component={Approve} options={{ presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="KnowMe" component={KnowMe} />
+        <Stack.Screen name="KnowPack" component={KnowPack} />
+        <Stack.Screen name="Talk" component={Talk} options={{ animation: 'slide_from_bottom' }} />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default function App() {
+  const [loaded] = useFonts({
+    CormorantGaramond_300Light,
+    CormorantGaramond_400Regular,
+    CormorantGaramond_400Regular_Italic,
+    CormorantGaramond_500Medium,
+    Jost_300Light,
+    Jost_400Regular,
+    Jost_500Medium,
+    Italiana_400Regular,
+    BodoniModa_400Regular,
+  });
+  if (!loaded) return <View style={{ flex: 1, backgroundColor: c.bg }} />;
+  return (
+    <SafeAreaProvider>
+      <BrandProvider>
+        <StatusBar style="dark" />
+        <Root />
+      </BrandProvider>
+    </SafeAreaProvider>
+  );
+}

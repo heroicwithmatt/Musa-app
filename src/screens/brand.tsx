@@ -1,0 +1,337 @@
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import React, { useState } from 'react';
+import { Pressable, Text, View } from 'react-native';
+import type { Stack } from '../nav';
+import { useBrand } from '../state';
+import { c, f, palettes } from '../theme';
+import { Arch, Button, Chip, Field, Option, Progress, Screen, Title, Wordmark, s, tap } from '../ui';
+
+type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
+const TOTAL = 6;
+
+export function Welcome({ navigation }: P<'Welcome'>) {
+  return (
+    <Screen
+      scroll={false}
+      footer={
+        <>
+          <Button label="Begin" onPress={() => navigation.navigate('Aesthetic')} />
+          <Button variant="text" label="I already have an account" onPress={() => navigation.navigate('Week')} />
+        </>
+      }
+    >
+      <View style={{ flex: 1, justifyContent: 'center', gap: 28 }}>
+        <Arch height={340} radius={28} inset={0.18}>
+          <View style={{ position: 'absolute', left: 0, right: 0, top: '42%', alignItems: 'center', gap: 6 }}>
+            <Wordmark size={52} color={c.emboss} emboss />
+            <Text style={[s.eyebrow, { fontSize: 10, letterSpacing: 5 }]}>Creator studio</Text>
+          </View>
+        </Arch>
+        <View style={{ gap: 12, alignItems: 'center' }}>
+          <Text style={{ fontFamily: f.serifItalic, fontSize: 30, lineHeight: 34, color: c.ink, textAlign: 'center' }}>
+            Live slowly.{'\n'}Post beautifully.
+          </Text>
+          <Text style={[s.sub, { textAlign: 'center', fontSize: 15 }]}>
+            Film your life. Musa plans, edits and posts your week.
+          </Text>
+        </View>
+      </View>
+    </Screen>
+  );
+}
+
+const aesthetics = [
+  { name: 'Coastal calm', top: '#D8CAB6', bottom: '#B9C3C2', arch: '#EFE7DB' },
+  { name: 'Old money', top: '#C9C6A8', bottom: '#5E6146', arch: '#F2EFE6' },
+  { name: 'Clean girl', top: '#EED7D1', bottom: '#F4F5F2', arch: '#FAF3F0' },
+  { name: 'Earthy minimal', top: '#C98B67', bottom: '#9A5B3E', arch: '#F7EEE6' },
+  { name: 'City chic', top: '#A9BCC0', bottom: '#2C3A40', arch: '#D6DEDD' },
+  { name: 'Golden hour', top: '#E8C9B0', bottom: '#A8836A', arch: '#F7F2EA' },
+];
+
+export function Aesthetic({ navigation }: P<'Aesthetic'>) {
+  const { brand, set } = useBrand();
+  return (
+    <Screen footer={<Button label="Continue" onPress={() => navigation.navigate('Fonts')} />}>
+      <Progress label="Build your brand" step={1} total={TOTAL} onBack={navigation.goBack} />
+      <Title sub="Pick the one that feels most like you. You can change it any time.">What's your aesthetic?</Title>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14 }}>
+        {aesthetics.map((a) => (
+          <Option
+            key={a.name}
+            label={a.name}
+            on={brand.aesthetic === a.name}
+            onPress={() => set({ aesthetic: a.name })}
+            style={{ width: '47%', flexGrow: 1, padding: 8, gap: 10 }}
+          >
+            <Arch height={124} radius={14} top={a.top} bottom={a.bottom} arch={a.arch} inset={0.22} />
+            <Text style={{ fontFamily: f.serif, fontSize: 19, color: c.ink, paddingHorizontal: 6, paddingBottom: 4 }}>
+              {a.name}
+            </Text>
+          </Option>
+        ))}
+      </View>
+    </Screen>
+  );
+}
+
+export const fonts = [
+  { id: 'editorial', name: 'Editorial', family: f.serif, size: 30, spacing: 0 },
+  { id: 'airy', name: 'Thin and airy', family: 'Italiana_400Regular', size: 28, spacing: 1 },
+  { id: 'fashion', name: 'High fashion', family: 'BodoniModa_400Regular', size: 26, spacing: 0 },
+  { id: 'modern', name: 'Clean and modern', family: f.sansLight, size: 26, spacing: 0 },
+];
+
+export function Fonts({ navigation }: P<'Fonts'>) {
+  const { brand, set } = useBrand();
+  return (
+    <Screen footer={<Button label="Continue" onPress={() => navigation.navigate('Palette')} />}>
+      <Progress label="Build your brand" step={2} total={TOTAL} onBack={navigation.goBack} />
+      <Title sub="This sets the words on every post, so choose the one that sounds like you.">Pick your type</Title>
+      <View style={{ gap: 10 }}>
+        {fonts.map((t) => (
+          <Option
+            key={t.id}
+            label={t.name}
+            on={brand.font === t.id}
+            onPress={() => set({ font: t.id })}
+            style={{ paddingVertical: 18, paddingHorizontal: 18, gap: 4 }}
+          >
+            <Text style={{ fontFamily: t.family, fontSize: t.size, letterSpacing: t.spacing, color: c.ink }}>
+              Somewhere, slower.
+            </Text>
+            <Text style={s.small}>{t.name}</Text>
+          </Option>
+        ))}
+      </View>
+    </Screen>
+  );
+}
+
+export function Swatches({ colors, size = 30 }: { colors: string[]; size?: number }) {
+  return (
+    <View style={{ flexDirection: 'row', gap: 4 }} accessibilityElementsHidden importantForAccessibility="no">
+      {colors.map((col) => (
+        <View
+          key={col}
+          style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: col, borderWidth: 1, borderColor: 'rgba(59,49,41,0.12)' }}
+        />
+      ))}
+    </View>
+  );
+}
+
+export function Palette({ navigation }: P<'Palette'>) {
+  const { brand, set } = useBrand();
+  return (
+    <Screen footer={<Button label="Continue" onPress={() => navigation.navigate('Feel')} />}>
+      <Progress label="Build your brand" step={3} total={TOTAL} onBack={navigation.goBack} />
+      <Title sub="Musa uses these colours for text, borders and covers, and picks photos that match.">
+        Choose your palette
+      </Title>
+      <View style={{ gap: 10 }}>
+        {palettes.map((p) => (
+          <Option
+            key={p.id}
+            label={p.name}
+            on={brand.palette === p.id}
+            onPress={() => set({ palette: p.id })}
+            style={{ padding: 14, paddingHorizontal: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}
+          >
+            <Text style={{ fontFamily: f.serif, fontSize: 21, color: c.ink }}>{p.name}</Text>
+            <Swatches colors={p.colors} />
+          </Option>
+        ))}
+      </View>
+    </Screen>
+  );
+}
+
+const feels = ['Calm', 'Confident', 'Dreamy', 'Playful', 'Luxe', 'Warm', 'Bold', 'Honest', 'Soft'];
+
+export function Feel({ navigation }: P<'Feel'>) {
+  const { brand, set } = useBrand();
+  const toggle = (w: string) => {
+    const has = brand.feel.includes(w);
+    if (has) set({ feel: brand.feel.filter((x) => x !== w) });
+    else set({ feel: [...brand.feel, w].slice(-3) });
+  };
+  return (
+    <Screen
+      footer={
+        <Button label="Continue" disabled={brand.feel.length === 0} onPress={() => navigation.navigate('Picture')} />
+      }
+    >
+      <Progress label="Build your brand" step={4} total={TOTAL} onBack={navigation.goBack} />
+      <Title sub="Pick three words.">How should your page feel?</Title>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        {feels.map((w) => (
+          <Chip key={w} label={w} on={brand.feel.includes(w)} onPress={() => toggle(w)} />
+        ))}
+      </View>
+      <Field
+        label="What do you want people to feel or learn from you?"
+        multiline
+        value={brand.message}
+        onChangeText={(message) => set({ message })}
+        placeholder="That a slow, soft life is a choice, and how to make it yours."
+      />
+      <Text style={[s.small, { marginTop: -12 }]}>Musa turns this into your message and the hooks on your posts.</Text>
+    </Screen>
+  );
+}
+
+const questions: { key: string; q: string; options: string[] }[] = [
+  { key: 'escape', q: 'Your dream escape', options: ['Amalfi coast', 'Mykonos', 'Tulum', 'Byron Bay', 'Paris', 'Kyoto', 'Bali', 'Santorini', 'New York', 'Lake Como'] },
+  { key: 'drink', q: 'Your drink', options: ['Iced oat latte', 'Matcha', 'Aperol spritz', 'Natural wine', 'Green juice', 'Espresso', 'Chai', 'Espresso martini', 'Sparkling water'] },
+  { key: 'dress', q: 'Your go-to outfit', options: ['Linen dress', 'Tailored set', 'Gym set', 'Vintage denim', 'Slip skirt', 'Oversized knit', 'Sundress', 'Blazer and jeans', 'Matching set'] },
+  { key: 'home', q: 'Your dream home', options: ['White villa', 'City loft', 'Beach shack', 'Country cottage', 'Paris apartment', 'Desert retreat', 'Queenslander'] },
+  { key: 'car', q: 'Your car', options: ['Vintage convertible', 'Range Rover', 'Old Mini', 'Bike and a basket', 'Jeep', 'Tesla', 'Vespa'] },
+  { key: 'sunday', q: 'Your Sunday', options: ['Farmers market', 'Pilates then brunch', 'Beach all day', 'Gallery and wine', 'Bed and a book', 'Long lunch', 'Hike', 'Reset and meal prep'] },
+];
+
+export function Picture({ navigation }: P<'Picture'>) {
+  const { brand, set } = useBrand();
+  const [i, setI] = useState(0);
+  const q = questions[i];
+  const pick = (o: string) => set({ picture: { ...brand.picture, [q.key]: o } });
+  const next = () => (i < questions.length - 1 ? setI(i + 1) : navigation.navigate('About'));
+  const back = () => (i > 0 ? setI(i - 1) : navigation.goBack());
+  return (
+    <Screen
+      footer={
+        <Button
+          label={i < questions.length - 1 ? 'Next question' : 'Continue'}
+          disabled={!brand.picture[q.key]}
+          onPress={next}
+        />
+      }
+    >
+      <Progress label="Build your brand" step={5} total={TOTAL} onBack={back} />
+      <Title sub="A few fun ones. They shape the world your posts live in.">Paint your picture</Title>
+      <View style={{ gap: 12 }}>
+        <Text style={s.label}>{q.q}</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          {q.options.map((o) => (
+            <Chip key={o} label={o} on={brand.picture[q.key] === o} onPress={() => pick(o)} />
+          ))}
+        </View>
+      </View>
+      <View style={{ gap: 10 }}>
+        <Text style={s.eyebrow}>
+          Question {i + 1} of {questions.length}
+        </Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+          {questions.map((qq, n) => (
+            <Pressable
+              key={qq.key}
+              accessibilityRole="button"
+              accessibilityLabel={qq.q}
+              onPress={() => {
+                tap();
+                setI(n);
+              }}
+              style={{
+                paddingVertical: 6,
+                paddingHorizontal: 12,
+                borderRadius: 999,
+                borderWidth: 1,
+                borderColor: n === i ? c.ink : c.line,
+                backgroundColor: brand.picture[qq.key] ? c.paper : 'transparent',
+              }}
+            >
+              <Text style={{ fontFamily: f.sans, fontSize: 12, color: c.muted }}>
+                {qq.q.replace('Your ', '').replace('go-to ', '')}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
+      </View>
+    </Screen>
+  );
+}
+
+const niches = ['Slow living', 'Fashion', 'Beauty', 'Fitness', 'Travel', 'Food', 'Day in the life'];
+
+export function About({ navigation }: P<'About'>) {
+  const { brand, set } = useBrand();
+  return (
+    <Screen
+      footer={<Button label="Show me my brand" disabled={!brand.name.trim()} onPress={() => navigation.navigate('Reveal')} />}
+    >
+      <Progress label="Build your brand" step={6} total={TOTAL} onBack={navigation.goBack} />
+      <Title sub="This goes on your covers and your bio.">Last bit, about you</Title>
+      <Field label="Your name" value={brand.name} onChangeText={(name) => set({ name })} placeholder="Sofia Rae" autoCapitalize="words" />
+      <View style={{ gap: 10 }}>
+        <Text style={s.label}>What do you post about?</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          {niches.map((n) => (
+            <Chip key={n} label={n} on={brand.niche === n} onPress={() => set({ niche: n })} />
+          ))}
+        </View>
+      </View>
+      <Field label="Where you're based" value={brand.city} onChangeText={(city) => set({ city })} placeholder="Gold Coast" />
+    </Screen>
+  );
+}
+
+function Row({ k, children }: { k: string; children: React.ReactNode }) {
+  return (
+    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 16, paddingVertical: 10, borderTopWidth: 1, borderColor: c.line }}>
+      <Text style={[s.eyebrow, { letterSpacing: 2 }]}>{k}</Text>
+      <View style={{ flex: 1, alignItems: 'flex-end' }}>{children}</View>
+    </View>
+  );
+}
+
+export function Reveal({ navigation }: P<'Reveal'>) {
+  const { brand } = useBrand();
+  const pal = palettes.find((p) => p.id === brand.palette) ?? palettes[0];
+  const font = fonts.find((t) => t.id === brand.font) ?? fonts[0];
+  const world = Object.values(brand.picture).join(', ');
+  const val = (t: string) => <Text style={[s.body, { fontSize: 14, textAlign: 'right' }]}>{t}</Text>;
+  return (
+    <Screen
+      footer={
+        <>
+          <Button label="This is me" onPress={() => navigation.navigate('Connect')} />
+          <Button variant="text" label="Tweak something" onPress={() => navigation.navigate('Aesthetic')} />
+        </>
+      }
+    >
+      <Text style={[s.eyebrow, { textAlign: 'center' }]}>Build your brand · done</Text>
+      <Title center>Meet your brand</Title>
+      <View style={{ borderRadius: 24, backgroundColor: c.paper, padding: 20, gap: 4 }}>
+        <View
+          style={{ height: 130, borderRadius: 16, backgroundColor: pal.colors[1], alignItems: 'center', justifyContent: 'center', gap: 6, marginBottom: 10, paddingHorizontal: 12 }}
+        >
+          <Text
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            style={{ fontFamily: font.family, fontSize: 32, letterSpacing: 6, color: pal.colors[4], textTransform: 'uppercase' }}
+          >
+            {brand.name || 'Your name'}
+          </Text>
+          <Text style={{ fontFamily: f.sans, fontSize: 10, letterSpacing: 4, textTransform: 'uppercase', color: pal.colors[4] }}>
+            {[brand.niche, brand.city].filter(Boolean).join(' · ')}
+          </Text>
+        </View>
+        <Row k="Aesthetic">{val(brand.aesthetic)}</Row>
+        <Row k="Type">{val(font.name)}</Row>
+        <Row k="Palette">
+          <Swatches colors={pal.colors} size={24} />
+        </Row>
+        <Row k="Feel">{val(brand.feel.join(', ').toLowerCase().replace(/^./, (m) => m.toUpperCase()))}</Row>
+        {brand.message ? <Row k="Message">{val(brand.message)}</Row> : null}
+        {world ? <Row k="Your world">{val(world)}</Row> : null}
+      </View>
+      <View style={{ borderRadius: 20, borderWidth: 1.5, borderColor: c.ink, padding: 16, gap: 6 }}>
+        <Text style={[s.eyebrow, { color: c.clay }]}>Next, and it matters most</Text>
+        <Text style={{ fontFamily: f.serif, fontSize: 22, lineHeight: 26, color: c.ink }}>This is just the surface.</Text>
+        <Text style={s.sub}>
+          Inside the app, Get to know me goes deep: your story, what you believe, who you're talking to. The more you answer, the more your posts sound like you.
+        </Text>
+      </View>
+    </Screen>
+  );
+}

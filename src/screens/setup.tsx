@@ -1,0 +1,369 @@
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import * as ImagePicker from 'expo-image-picker';
+import React, { useState } from 'react';
+import { Image, Pressable, Text, View } from 'react-native';
+import type { Stack } from '../nav';
+import { useBrand } from '../state';
+import { c, f } from '../theme';
+import { Arch, Button, Field, Option, Progress, Screen, Title, Toggle, s, tap } from '../ui';
+
+type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
+
+function Step({ n, title, body, done }: { n: number; title: string; body: string; done?: boolean }) {
+  return (
+    <View style={{ flexDirection: 'row', gap: 14, paddingVertical: 14, borderTopWidth: 1, borderColor: c.line }}>
+      <View
+        style={{
+          width: 30,
+          height: 30,
+          borderRadius: 15,
+          borderWidth: 1,
+          borderColor: c.ink,
+          backgroundColor: done ? c.ink : 'transparent',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <Text style={{ fontFamily: f.sans, fontSize: 13, color: done ? c.cream : c.ink }}>{done ? '✓' : n}</Text>
+      </View>
+      <View style={{ flex: 1, gap: 4 }}>
+        <Text style={{ fontFamily: f.serif, fontSize: 20, color: c.ink }}>{title}</Text>
+        <Text style={s.sub}>{body}</Text>
+      </View>
+    </View>
+  );
+}
+
+export function Connect({ navigation }: P<'Connect'>) {
+  const { brand, set } = useBrand();
+  const [creator, setCreator] = useState(brand.igConnected);
+  const [page, setPage] = useState(brand.igConnected);
+  const handle = brand.igHandle.replace(/^@/, '');
+  const Check = ({ on, flip, label }: { on: boolean; flip: () => void; label: string }) => (
+    <Pressable
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked: on }}
+      onPress={() => {
+        tap();
+        flip();
+      }}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingLeft: 44, paddingBottom: 14, minHeight: 44 }}
+    >
+      <View style={{ width: 20, height: 20, borderRadius: 6, borderWidth: 1, borderColor: c.ink, backgroundColor: on ? c.ink : 'transparent' }} />
+      <Text style={[s.body, { fontSize: 14 }]}>{label}</Text>
+    </Pressable>
+  );
+  return (
+    <Screen
+      footer={
+        brand.igConnected ? (
+          <Button label="Continue" onPress={() => navigation.navigate('Moments')} />
+        ) : (
+          <>
+            <Button
+              label="Continue with Facebook"
+              disabled={!creator || !page || !handle}
+              onPress={() => set({ igConnected: true })}
+            />
+            <Button variant="text" label="I'll do this later" onPress={() => navigation.navigate('Moments')} />
+          </>
+        )
+      }
+    >
+      <Progress label="Set up" step={1} total={3} onBack={navigation.goBack} />
+      <Title sub="Musa posts for you, so it needs to be linked to your Instagram. It takes about five minutes, once.">
+        Connect Instagram
+      </Title>
+      <View>
+        <Step
+          n={1}
+          done={creator}
+          title="Switch to a Creator account"
+          body="In Instagram, go to Settings, then Account type and tools, then Switch to professional account. Pick Creator. It's free and you can switch back."
+        />
+        <Check on={creator} flip={() => setCreator(!creator)} label="Done, I'm on a Creator account" />
+        <Step
+          n={2}
+          done={page}
+          title="Link a Facebook Page"
+          body="Instagram's posting tools work through a Facebook Page. In Instagram, tap Edit profile, then Page, then Connect or Create. A brand new Page is fine, nobody needs to see it."
+        />
+        <Check on={page} flip={() => setPage(!page)} label="Done, my Page is linked" />
+        <Step
+          n={3}
+          done={brand.igConnected}
+          title="Log in with Facebook once"
+          body="This is how Musa gets permission to post and add music to your reels. Musa never sees your password, and you can disconnect any time."
+        />
+      </View>
+      {brand.igConnected ? (
+        <View style={{ borderRadius: 18, backgroundColor: c.paper, padding: 16, gap: 4 }}>
+          <Text style={s.eyebrow}>Connected</Text>
+          <Text style={{ fontFamily: f.serif, fontSize: 24, color: c.ink }}>@{handle}</Text>
+          <Text style={s.small}>Preview only. The real login comes once Meta approves the app.</Text>
+        </View>
+      ) : (
+        <Field
+          label="Your Instagram handle"
+          value={brand.igHandle}
+          onChangeText={(igHandle) => set({ igHandle })}
+          placeholder="@sofiarae"
+          autoCapitalize="none"
+          autoCorrect={false}
+        />
+      )}
+    </Screen>
+  );
+}
+
+export function Moments({ navigation }: P<'Moments'>) {
+  const { brand, set } = useBrand();
+  const [busy, setBusy] = useState(false);
+
+  const pick = async () => {
+    setBusy(true);
+    try {
+      const res = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ['images', 'videos'],
+        allowsMultipleSelection: true,
+        selectionLimit: 60,
+        quality: 0.8,
+      });
+      if (!res.canceled) {
+        const added = res.assets.map((a) => ({
+          uri: a.uri,
+          type: (a.type === 'video' ? 'video' : 'image') as 'image' | 'video',
+          duration: a.duration,
+        }));
+        set({ moments: [...brand.moments, ...added] });
+      }
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const n = brand.moments.length;
+  const cells = n ? brand.moments : Array.from({ length: 9 }, () => null);
+  return (
+    <Screen
+      footer={
+        n ? (
+          <Button label={`Add ${n} to my library`} onPress={() => navigation.navigate('Rhythm')} />
+        ) : (
+          <>
+            <Button label={busy ? 'Opening...' : 'Choose from camera roll'} disabled={busy} onPress={pick} />
+            <Button variant="text" label="Skip for now" onPress={() => navigation.navigate('Rhythm')} />
+          </>
+        )
+      }
+    >
+      <Progress label="Set up" step={2} total={3} onBack={navigation.goBack} />
+      <Title sub="Straight from your phone. Musa sorts them by scene, outfit and light.">Add your moments</Title>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+        {cells.map((m, i) =>
+          m ? (
+            <View key={m.uri + i} style={{ width: '32%', aspectRatio: 0.8, borderRadius: 12, overflow: 'hidden', backgroundColor: c.sand }}>
+              <Image source={{ uri: m.uri }} style={{ width: '100%', height: '100%' }} resizeMode="cover" accessibilityLabel={m.type === 'video' ? 'Video' : 'Photo'} />
+              {m.type === 'video' ? (
+                <Text style={{ position: 'absolute', right: 6, bottom: 6, fontFamily: f.sans, fontSize: 11, color: c.cream }}>
+                  {m.duration ? `0:${String(Math.round(m.duration / 1000)).padStart(2, '0')}` : 'Video'}
+                </Text>
+              ) : null}
+            </View>
+          ) : (
+            <View key={i} style={{ width: '32%', aspectRatio: 0.8 }}>
+              <Arch radius={12} inset={0.26} top={i % 2 ? c.sand : c.card} bottom={i % 3 ? c.stone : c.sand} />
+            </View>
+          ),
+        )}
+      </View>
+      {n ? (
+        <Button variant="outline" label="Add more" onPress={pick} />
+      ) : (
+        <Text style={[s.small, { textAlign: 'center' }]}>Aim for 20 or more photos and clips for a full first week.</Text>
+      )}
+      <Toggle
+        on={brand.autoAdd}
+        onPress={() => set({ autoAdd: !brand.autoAdd })}
+        label="Auto-add new photos and videos each week"
+        sub="Only the ones you pick from new uploads, never your whole roll."
+      />
+    </Screen>
+  );
+}
+
+const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const DAY_NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+export const SLOTS = [
+  { time: '7:00am', kind: 'Carousel' },
+  { time: '12:00pm', kind: 'Reel' },
+  { time: '6:00pm', kind: 'Reel' },
+  { time: '8:30pm', kind: 'Carousel' },
+];
+
+export function Rhythm({ navigation }: P<'Rhythm'>) {
+  const { brand, set } = useBrand();
+  const perWeek = brand.days.filter(Boolean).length * brand.perDay;
+  return (
+    <Screen footer={<Button label="Plan my first week" disabled={perWeek === 0} onPress={() => navigation.navigate('Plans')} />}>
+      <Progress label="Set up" step={3} total={3} onBack={navigation.goBack} />
+      <Title sub={`${perWeek} posts a week. You approve every one before it goes out.`}>Your posting rhythm</Title>
+      <View style={{ gap: 10 }}>
+        <Text style={s.eyebrow}>Days</Text>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          {DAYS.map((d, i) => {
+            const on = brand.days[i];
+            return (
+              <Pressable
+                key={i}
+                accessibilityRole="checkbox"
+                accessibilityLabel={DAY_NAMES[i]}
+                accessibilityState={{ checked: on }}
+                onPress={() => {
+                  tap();
+                  set({ days: brand.days.map((x, j) => (j === i ? !x : x)) });
+                }}
+                style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.ink : c.card }}
+              >
+                <Text style={{ fontFamily: f.sans, fontSize: 14, color: on ? c.cream : c.ink }}>{d}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
+      <View style={{ gap: 10 }}>
+        <Text style={s.eyebrow}>Each day</Text>
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          {[1, 2, 3, 4].map((n) => (
+            <Option
+              key={n}
+              label={`${n} a day`}
+              on={brand.perDay === n}
+              onPress={() => set({ perDay: n })}
+              style={{ flex: 1, paddingVertical: 12, alignItems: 'center' }}
+            >
+              <Text style={{ fontFamily: f.serif, fontSize: 24, color: c.ink }}>{n}</Text>
+              <Text style={s.small}>{n === 1 ? 'post' : 'posts'}</Text>
+            </Option>
+          ))}
+        </View>
+        <View style={{ gap: 6, paddingTop: 4 }}>
+          {SLOTS.slice(0, brand.perDay).map((sl) => (
+            <View key={sl.time} style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+              <Text style={[s.body, { fontSize: 14 }]}>{sl.time}</Text>
+              <Text style={s.small}>{sl.kind}</Text>
+            </View>
+          ))}
+        </View>
+      </View>
+      <View>
+        <Toggle
+          on={brand.bestTimes}
+          onPress={() => set({ bestTimes: !brand.bestTimes })}
+          label="Best times for me"
+          sub="Musa moves posts to when your followers are online"
+        />
+        <Toggle
+          on={brand.autoPost}
+          onPress={() => set({ autoPost: !brand.autoPost })}
+          label="Post once I approve"
+          sub="No more reminders to hit share"
+        />
+        <Toggle
+          on={brand.trialReels}
+          onPress={() => set({ trialReels: !brand.trialReels })}
+          label="Trial reels"
+          sub="Test new hooks on people who don't follow you yet. Musa Muse plan."
+        />
+      </View>
+    </Screen>
+  );
+}
+
+const plans = [
+  {
+    id: 'musa' as const,
+    name: 'Musa',
+    price: '$29.99',
+    per: ' / month',
+    points: ['Brand builder and weekly plan', 'Edits, captions and trending audio', 'Auto posting and weekly report'],
+  },
+  {
+    id: 'musaYear' as const,
+    name: 'Musa yearly',
+    price: '$249',
+    per: ' / year',
+    points: ['Everything in Musa', 'About $20.75 a month'],
+  },
+  {
+    id: 'muse' as const,
+    name: 'Musa Muse',
+    price: '$59.99',
+    per: ' / month',
+    points: ['Everything in Musa', 'More posts a day', 'Trial reels to reach new people', 'Priority edits'],
+  },
+];
+
+export function Plans({ navigation }: P<'Plans'>) {
+  const { brand, set } = useBrand();
+  return (
+    <Screen
+      footer={
+        <>
+          <Button
+            label="Start free week"
+            onPress={() => {
+              set({ onboarded: true });
+              navigation.reset({ index: 0, routes: [{ name: 'Week' }] });
+            }}
+          />
+          <Text style={[s.small, { textAlign: 'center' }]}>Prices in AUD. You won't be charged until day 8. Cancel any time.</Text>
+        </>
+      }
+    >
+      <View style={{ alignItems: 'center' }}>
+        <Text style={{ fontFamily: f.serifLight, fontSize: 28, letterSpacing: 7, paddingLeft: 7, color: c.ink }}>MUSA</Text>
+      </View>
+      <Title center sub="7 days free, then pick what suits you.">Your first week is on us</Title>
+      <View style={{ gap: 12 }}>
+        {plans.map((p) => {
+          const on = brand.plan === p.id;
+          const dark = p.id === 'muse';
+          const fg = dark ? c.cream : c.ink;
+          return (
+            <Option
+              key={p.id}
+              label={p.name}
+              on={on}
+              onPress={() => set({ plan: p.id })}
+              style={{
+                padding: 16,
+                paddingHorizontal: 18,
+                gap: 10,
+                borderRadius: 20,
+                backgroundColor: dark ? c.ink : c.card,
+                borderColor: on ? (dark ? c.clay : c.ink) : 'transparent',
+              }}
+            >
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
+                <Text style={{ fontFamily: dark ? f.serifItalic : f.serif, fontSize: 25, color: fg }}>{p.name}</Text>
+                <Text style={{ fontFamily: f.sans, fontSize: 15, color: fg }}>
+                  {p.price}
+                  <Text style={{ fontSize: 12, color: dark ? c.sand : c.muted }}>{p.per}</Text>
+                </Text>
+              </View>
+              <View style={{ gap: 4 }}>
+                {p.points.map((pt) => (
+                  <View key={pt} style={{ flexDirection: 'row', gap: 10 }}>
+                    <Text style={{ color: c.clay }}>—</Text>
+                    <Text style={{ fontFamily: f.sans, fontSize: 13, lineHeight: 18, color: fg }}>{pt}</Text>
+                  </View>
+                ))}
+              </View>
+            </Option>
+          );
+        })}
+      </View>
+    </Screen>
+  );
+}
