@@ -1,4 +1,4 @@
-// "$picked" as the only option means: offer back what she chose in the question before.
+// "$picked" as the only option means: offer back what they chose in the question before.
 export type Q = { id: string; q: string; sub?: string; options: string[]; multi?: boolean; then?: Record<string, Q> };
 export type Pack = { id: string; name: string; blurb: string; deep?: boolean; questions: Q[] };
 
@@ -82,7 +82,7 @@ export const packs: Pack[] = [
         id: 'fired',
         q: 'What gets you fired up?',
         multi: true,
-        options: ['Women being underestimated', 'Fake people', 'Diet culture', 'Wasted potential', 'Hustle culture', 'Unkindness', 'People who don\'t try', 'Gatekeeping'],
+        options: ['People being underestimated', 'Fake people', 'Diet culture', 'Wasted potential', 'Hustle culture', 'Unkindness', 'People who don\'t try', 'Gatekeeping'],
       },
       {
         id: 'socialMedia',
@@ -146,30 +146,30 @@ export const packs: Pack[] = [
   {
     id: 'why',
     name: 'Your why',
-    blurb: 'Who you\'re talking to and what you give her',
+    blurb: 'Who you\'re talking to and what you give them',
     deep: true,
     questions: [
       {
         id: 'who',
         q: 'Who are you really talking to on your page?',
-        options: ['Girls a few years younger than me', 'Girls just like me', 'Busy women who need a breath', 'Someone starting over', 'Students', 'New mums', 'My younger self'],
+        options: ['People a few years younger than me', 'People just like me', 'Busy people who need a breath', 'Someone starting over', 'Students', 'New parents', 'My younger self'],
         then: {
           '*': {
             id: 'struggle',
-            q: 'What is she struggling with most?',
+            q: 'What are they struggling with most?',
             multi: true,
-            options: ['Feeling behind', 'Burnout', 'Confidence', 'Loneliness', 'Money stress', 'Body image', 'Not knowing what she wants', 'Comparison'],
+            options: ['Feeling behind', 'Burnout', 'Confidence', 'Loneliness', 'Money stress', 'Body image', 'Not knowing what they want', 'Comparison'],
           },
         },
       },
       {
         id: 'feel',
-        q: 'After seeing your post, she should feel',
-        options: ['Calmer', 'Inspired', 'Understood', 'Like laughing', 'Ready to take action', 'Pretty', 'Less alone'],
+        q: 'After seeing your post, they should feel',
+        options: ['Calmer', 'Inspired', 'Understood', 'Like laughing', 'Ready to take action', 'Good about themselves', 'Less alone'],
       },
       {
         id: 'teach',
-        q: 'What could you teach her without even thinking?',
+        q: 'What could you teach them without even thinking?',
         multi: true,
         options: ['Styling outfits', 'Skincare', 'Easy healthy meals', 'Saving money', 'Workouts', 'Making a home cosy', 'Travel on a budget', 'Getting your life together', 'Dating', 'Career moves'],
         then: { '*': { id: 'how', q: 'How do you know this stuff?', options: ['I lived it', 'I studied it', 'It\'s my job', 'I\'m learning it out loud'] } },
@@ -198,7 +198,7 @@ export const packs: Pack[] = [
     questions: [
       { id: 'tone', q: 'Your captions should sound', options: ['Soft and poetic', 'Funny', 'Straight to the point', 'Like a best friend', 'Confident', 'Dreamy'] },
       { id: 'excited', q: 'When you love something, you say it\'s', options: ['Obsessed', 'Beautiful', 'Insane', 'So good', 'Perfect', 'Iconic', 'A ten'] },
-      { id: 'slang', q: 'Words you actually say', multi: true, options: ['Babe', 'Literally', 'Lowkey', 'Romanticise', 'Main character', 'Ugh', 'Honestly', 'Vibe', 'Girlies'] },
+      { id: 'slang', q: 'Words you actually say', multi: true, options: ['Mate', 'Literally', 'Lowkey', 'Romanticise', 'Main character', 'Ugh', 'Honestly', 'Vibe', 'It\'s giving'] },
       { id: 'length', q: 'Caption length', options: ['One line', 'A few lines', 'Mini story', 'Mix it up'] },
       { id: 'emojis', q: 'Emojis in captions', options: ['Lots', 'A couple', 'Never'] },
       { id: 'swear', q: 'Swearing', options: ['Never', 'Sometimes', 'Freely'] },
@@ -215,7 +215,7 @@ export const packs: Pack[] = [
       { id: 'formats', q: 'Formats you like making', multi: true, options: ['Talking to camera', 'Voiceover', 'Text on screen', 'Photo carousels', 'Get ready with me', 'Vlogs', 'Tutorials'] },
       { id: 'face', q: 'How much of your face?', options: ['All the time', 'Sometimes', 'Rarely', 'Never'] },
       { id: 'avoid', q: 'Never post about', multi: true, options: ['My family', 'My partner', 'My job', 'Where I live', 'My body', 'Money'] },
-      { id: 'mix', q: 'Your ideal mix', options: ['Mostly pretty', 'Mostly helpful', 'Mostly funny', 'Half pretty, half helpful', 'Real and raw'] },
+      { id: 'mix', q: 'Your ideal mix', options: ['Mostly aesthetic', 'Mostly helpful', 'Mostly funny', 'Half aesthetic, half helpful', 'Real and raw'] },
     ],
   },
   {
@@ -237,8 +237,8 @@ export const packs: Pack[] = [
     blurb: 'Your look and your favourite things',
     questions: [
       { id: 'wardrobe', q: 'Your wardrobe is mostly', options: ['Neutrals', 'Black', 'Pastels', 'Bold colour', 'Prints', 'Denim', 'Activewear'] },
-      { id: 'icon', q: 'Your style energy', options: ['French girl', 'Scandi', 'Coastal', 'Y2K', 'Old money', 'Streetwear', 'Boho'] },
-      { id: 'makeup', q: 'Makeup', options: ['Bare skin', 'Clean girl', 'Full glam', 'Just lashes and lip', 'Depends on the day'] },
+      { id: 'icon', q: 'Your style energy', options: ['Parisian', 'Scandi', 'Coastal', 'Y2K', 'Old money', 'Streetwear', 'Boho'] },
+      { id: 'makeup', q: 'Your grooming routine', options: ['Bare minimum', 'Clean and simple', 'Skincare obsessed', 'Full glam', 'Hair is everything', 'Depends on the day'] },
       { id: 'hobbies', q: 'Things you could talk about for hours', multi: true, options: ['Cooking', 'Books', 'Interiors', 'Travel', 'Fitness', 'Fashion', 'Skincare', 'Music', 'Art', 'Plants', 'Coffee', 'Wine'] },
       { id: 'treat', q: 'Your little treat', options: ['Fresh flowers', 'Iced latte', 'A new candle', 'Pastries', 'Massage', 'Online cart'] },
       { id: 'place', q: 'Where you feel most like you', options: ['By the ocean', 'In the city', 'In nature', 'At home', 'Travelling', 'In a cafe'] },

@@ -145,7 +145,7 @@ export function Refer({ navigation }: P<'Refer'>) {
     try {
       await Share.share({ message: `I've been using Musa to plan my Instagram. Use my code ${code} and we both get a month free.` });
     } catch {
-      setNote('Sharing works in the iPhone app. For now, tell her your code.');
+      setNote('Sharing works in the iPhone app. For now, just tell them your code.');
     }
   };
   return (
@@ -160,8 +160,8 @@ export function Refer({ navigation }: P<'Refer'>) {
       </View>
       <View style={{ gap: 6 }}>
         <Text style={s.body}>How it works</Text>
-        <Text style={s.sub}>1. She downloads Musa and enters your code.</Text>
-        <Text style={s.sub}>2. When her free week ends and she stays, you both get a month free.</Text>
+        <Text style={s.sub}>1. They download Musa and enters your code.</Text>
+        <Text style={s.sub}>2. When their free week ends and they stay, you both get a month free.</Text>
         <Text style={s.sub}>3. No limit. Five friends is five free months.</Text>
       </View>
       {note ? <Text style={[s.small, { textAlign: 'center' }]}>{note}</Text> : null}

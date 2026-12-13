@@ -43,7 +43,7 @@ export function Welcome({ navigation }: P<'Welcome'>) {
 const aesthetics = [
   { name: 'Coastal calm', top: '#D8CAB6', bottom: '#B9C3C2', arch: '#EFE7DB' },
   { name: 'Old money', top: '#C9C6A8', bottom: '#5E6146', arch: '#F2EFE6' },
-  { name: 'Clean girl', top: '#EED7D1', bottom: '#F4F5F2', arch: '#FAF3F0' },
+  { name: 'Clean and minimal', top: '#EED7D1', bottom: '#F4F5F2', arch: '#FAF3F0' },
   { name: 'Earthy minimal', top: '#C98B67', bottom: '#9A5B3E', arch: '#F7EEE6' },
   { name: 'City chic', top: '#A9BCC0', bottom: '#2C3A40', arch: '#D6DEDD' },
   { name: 'Golden hour', top: '#E8C9B0', bottom: '#A8836A', arch: '#F7F2EA' },
@@ -184,10 +184,10 @@ export function Feel({ navigation }: P<'Feel'>) {
 const questions: { key: string; q: string; options: string[] }[] = [
   { key: 'escape', q: 'Your dream escape', options: ['Amalfi coast', 'Mykonos', 'Tulum', 'Byron Bay', 'Paris', 'Kyoto', 'Bali', 'Santorini', 'New York', 'Lake Como'] },
   { key: 'drink', q: 'Your drink', options: ['Iced oat latte', 'Matcha', 'Aperol spritz', 'Natural wine', 'Green juice', 'Espresso', 'Chai', 'Espresso martini', 'Sparkling water'] },
-  { key: 'dress', q: 'Your go-to outfit', options: ['Linen dress', 'Tailored set', 'Gym set', 'Vintage denim', 'Slip skirt', 'Oversized knit', 'Sundress', 'Blazer and jeans', 'Matching set'] },
+  { key: 'dress', q: 'Your go-to outfit', options: ['Linen everything', 'Tailored', 'Gym fit', 'Vintage denim', 'Streetwear', 'Oversized knit', 'Blazer and jeans', 'Matching set', 'Whatever is clean'] },
   { key: 'home', q: 'Your dream home', options: ['White villa', 'City loft', 'Beach shack', 'Country cottage', 'Paris apartment', 'Desert retreat', 'Queenslander'] },
   { key: 'car', q: 'Your car', options: ['Vintage convertible', 'Range Rover', 'Old Mini', 'Bike and a basket', 'Jeep', 'Tesla', 'Vespa'] },
-  { key: 'sunday', q: 'Your Sunday', options: ['Farmers market', 'Pilates then brunch', 'Beach all day', 'Gallery and wine', 'Bed and a book', 'Long lunch', 'Hike', 'Reset and meal prep'] },
+  { key: 'sunday', q: 'Your Sunday', options: ['Farmers market', 'Workout then brunch', 'Beach all day', 'Gallery and wine', 'Bed and a book', 'Long lunch', 'Hike', 'Reset and meal prep'] },
 ];
 
 export function Picture({ navigation }: P<'Picture'>) {
