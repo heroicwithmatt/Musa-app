@@ -72,7 +72,7 @@ export function KnowMe({ navigation }: P<'KnowMe'>) {
           tap();
           navigation.navigate('Talk');
         }}
-        style={{ borderRadius: 0, backgroundColor: c.stone, padding: 18, gap: 10 }}
+        style={{ borderRadius: 18, backgroundColor: c.stone, padding: 18, gap: 10 }}
       >
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
           <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.red, alignItems: 'center', justifyContent: 'center' }}>
@@ -102,7 +102,7 @@ export function KnowMe({ navigation }: P<'KnowMe'>) {
                 tap();
                 navigation.navigate('KnowPack', { id: p.id });
               }}
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderRadius: 0, backgroundColor: c.card }}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderRadius: 18, backgroundColor: c.card }}
             >
               <View style={{ flex: 1, gap: 2 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -218,7 +218,7 @@ export function Talk({ navigation }: P<'Talk'>) {
         <Title sub="You've used your 3 free talks. Musa Muse lets you talk or type to Musa as often as you like, so your posts keep getting closer to you.">
           Go deeper with Muse
         </Title>
-        <View style={{ borderRadius: 0, backgroundColor: c.card, padding: 18, gap: 6 }}>
+        <View style={{ borderRadius: 18, backgroundColor: c.card, padding: 18, gap: 6 }}>
           <Text style={{ fontFamily: f.display, fontSize: 19, letterSpacing: -0.4, color: c.ink }}>Musa Muse</Text>
           <Text style={s.body}>$59.99 a month</Text>
           <Text style={s.small}>Unlimited talks, more posts a day, trial reels and priority edits.</Text>
@@ -262,9 +262,9 @@ export function Talk({ navigation }: P<'Talk'>) {
                     tap();
                     setKeep({ ...keep, [n]: !on });
                   }}
-                  style={{ flexDirection: 'row', gap: 12, alignItems: 'center', padding: 14, borderRadius: 0, backgroundColor: on ? c.paper : 'transparent', borderWidth: 1, borderColor: on ? c.line : c.line }}
+                  style={{ flexDirection: 'row', gap: 12, alignItems: 'center', padding: 14, borderRadius: 18, backgroundColor: on ? c.paper : 'transparent', borderWidth: 1, borderColor: on ? c.line : c.line }}
                 >
-                  <View style={{ width: 20, height: 20, borderRadius: 0, borderWidth: 1, borderColor: c.ink, backgroundColor: on ? c.ink : 'transparent' }} />
+                  <View style={{ width: 20, height: 20, borderRadius: 6, borderWidth: 1, borderColor: c.ink, backgroundColor: on ? c.ink : 'transparent' }} />
                   <Text style={[s.body, { flex: 1, opacity: on ? 1 : 0.45 }]}>{t}</Text>
                 </Pressable>
               );

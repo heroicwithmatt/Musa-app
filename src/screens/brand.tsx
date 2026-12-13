@@ -25,7 +25,7 @@ export function Welcome({ navigation }: P<'Welcome'>) {
           <Wordmark size={56} />
           <Text style={{ fontFamily: f.sansMedium, fontSize: 16, color: c.muted }}>Live slowly. Post beautifully.</Text>
         </View>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 1, backgroundColor: c.line, borderWidth: 1, borderColor: c.line }} accessibilityElementsHidden importantForAccessibility="no">
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 1, backgroundColor: c.line, borderWidth: 1, borderColor: c.line, borderRadius: 18, overflow: 'hidden' }} accessibilityElementsHidden importantForAccessibility="no">
           {FEED.map((t, i) => (
             <View key={i} style={{ width: '33%', flexGrow: 1, aspectRatio: 0.8, backgroundColor: t.bg, padding: 10, justifyContent: 'flex-end' }}>
               {t.text ? <Text style={{ fontFamily: f.display, fontSize: 13, letterSpacing: -0.4, lineHeight: 15, color: t.ink }}>{t.text}</Text> : null}
@@ -57,6 +57,15 @@ const aesthetics = [
   { name: 'Earthy', top: '#E8C9B0', bottom: '#9A5B3E', arch: '#C98B67' },
   { name: 'City night', top: '#A9B4BC', bottom: '#1F2A30', arch: '#E9DCC4' },
   { name: 'Golden hour', top: '#EFD9B8', bottom: '#8A7660', arch: '#C23B22' },
+  { name: 'Soft and pretty', top: '#F6E3E1', bottom: '#E3B7B5', arch: '#FFFFFF' },
+  { name: 'Clean girl', top: '#F4ECE6', bottom: '#E5D3C6', arch: '#FFFFFF' },
+  { name: 'Romantic', top: '#EFD8D4', bottom: '#8E3B46', arch: '#F8F5EF' },
+  { name: 'Dark and moody', top: '#4A4642', bottom: '#1F1D1B', arch: '#8B847A' },
+  { name: 'Streetwear', top: '#D9D9D6', bottom: '#2B2B2B', arch: '#A3161D' },
+  { name: 'Quiet luxury', top: '#E9E2D6', bottom: '#6B5B4B', arch: '#F8F5EF' },
+  { name: 'Gym and grind', top: '#C9CCCF', bottom: '#30343A', arch: '#F8F5EF' },
+  { name: 'Outdoors', top: '#CBD3C1', bottom: '#4E5B3E', arch: '#F8F5EF' },
+  { name: 'Surf', top: '#E8E2D4', bottom: '#5E8FA3', arch: '#F8F5EF' },
 ];
 
 export function Aesthetic({ navigation }: P<'Aesthetic'>) {
@@ -74,7 +83,7 @@ export function Aesthetic({ navigation }: P<'Aesthetic'>) {
             onPress={() => set({ aesthetic: a.name })}
             style={{ width: '47%', flexGrow: 1, padding: 8, gap: 10 }}
           >
-            <Scene height={124} radius={0} top={a.top} bottom={a.bottom} arch={a.arch} inset={0.22} />
+            <Scene height={124} radius={12} top={a.top} bottom={a.bottom} arch={a.arch} inset={0.22} />
             <Text style={{ fontFamily: f.display, fontSize: 16, letterSpacing: -0.4, color: c.ink, paddingHorizontal: 6, paddingBottom: 4 }}>
               {a.name}
             </Text>
@@ -90,6 +99,9 @@ export const fonts = [
   { id: 'airy', name: 'Thin and airy', family: 'Italiana_400Regular', size: 28, spacing: 1 },
   { id: 'fashion', name: 'High fashion', family: 'BodoniModa_400Regular', size: 26, spacing: 0 },
   { id: 'modern', name: 'Clean and modern', family: f.sansLight, size: 26, spacing: 0 },
+  { id: 'bold', name: 'Bold and tight', family: 'InterTight_800ExtraBold', size: 26, spacing: -1 },
+  { id: 'strong', name: 'Strong and condensed', family: 'Oswald_500Medium', size: 28, spacing: 0 },
+  { id: 'romantic', name: 'Romantic italic', family: 'PlayfairDisplay_400Regular_Italic', size: 28, spacing: 0 },
 ];
 
 export function Fonts({ navigation }: P<'Fonts'>) {
@@ -157,7 +169,7 @@ export function Palette({ navigation }: P<'Palette'>) {
   );
 }
 
-const feels = ['Calm', 'Confident', 'Dreamy', 'Playful', 'Luxe', 'Warm', 'Bold', 'Honest', 'Soft'];
+const feels = ['Calm', 'Confident', 'Dreamy', 'Playful', 'Luxe', 'Warm', 'Bold', 'Honest', 'Soft', 'Feminine', 'Masculine', 'Romantic', 'Gritty', 'Elegant', 'Edgy', 'Sporty', 'Classic', 'Raw', 'Sweet', 'Moody'];
 
 export function Feel({ navigation }: P<'Feel'>) {
   const { brand, set } = useBrand();
@@ -192,12 +204,12 @@ export function Feel({ navigation }: P<'Feel'>) {
 }
 
 const questions: { key: string; q: string; options: string[] }[] = [
-  { key: 'escape', q: 'Your dream escape', options: ['Amalfi coast', 'Mykonos', 'Tulum', 'Byron Bay', 'Paris', 'Kyoto', 'Bali', 'Santorini', 'New York', 'Lake Como'] },
-  { key: 'drink', q: 'Your drink', options: ['Iced oat latte', 'Matcha', 'Aperol spritz', 'Natural wine', 'Green juice', 'Espresso', 'Chai', 'Espresso martini', 'Sparkling water'] },
-  { key: 'dress', q: 'Your go-to outfit', options: ['Linen everything', 'Tailored', 'Gym fit', 'Vintage denim', 'Streetwear', 'Oversized knit', 'Blazer and jeans', 'Matching set', 'Whatever is clean'] },
-  { key: 'home', q: 'Your dream home', options: ['White villa', 'City loft', 'Beach shack', 'Country cottage', 'Paris apartment', 'Desert retreat', 'Queenslander'] },
-  { key: 'car', q: 'Your car', options: ['Vintage convertible', 'Range Rover', 'Old Mini', 'Bike and a basket', 'Jeep', 'Tesla', 'Vespa'] },
-  { key: 'sunday', q: 'Your Sunday', options: ['Farmers market', 'Workout then brunch', 'Beach all day', 'Gallery and wine', 'Bed and a book', 'Long lunch', 'Hike', 'Reset and meal prep'] },
+  { key: 'escape', q: 'Your dream escape', options: ['Amalfi coast', 'Mykonos', 'Tulum', 'Byron Bay', 'Paris', 'Kyoto', 'Bali', 'Santorini', 'New York', 'Lake Como', 'Tokyo', 'Ibiza', 'Queenstown', 'Patagonia', 'Monaco', 'Mexico City', 'Sri Lanka'] },
+  { key: 'drink', q: 'Your drink', options: ['Iced oat latte', 'Matcha', 'Aperol spritz', 'Natural wine', 'Green juice', 'Espresso', 'Chai', 'Espresso martini', 'Sparkling water', 'Cold beer', 'Negroni', 'Protein shake', 'Long black', 'Whisky', 'Pink lemonade', 'Kombucha'] },
+  { key: 'dress', q: 'Your go-to outfit', options: ['Linen everything', 'Tailored', 'Gym fit', 'Vintage denim', 'Streetwear', 'Oversized knit', 'Blazer and jeans', 'Matching set', 'Whatever is clean', 'Linen dress', 'Slip skirt', 'Sundress', 'Little black dress', 'Boardshorts and tee', 'Suit', 'Workwear', 'Hoodie and trackies', 'Polo and chinos', 'Cargo and boots'] },
+  { key: 'home', q: 'Your dream home', options: ['White villa', 'City loft', 'Beach shack', 'Country cottage', 'Paris apartment', 'Desert retreat', 'Queenslander', 'Penthouse', 'Cabin in the woods', 'Warehouse conversion', 'Surf shack'] },
+  { key: 'car', q: 'Your car', options: ['Vintage convertible', 'Range Rover', 'Old Mini', 'Bike and a basket', 'Jeep', 'Tesla', 'Vespa', 'Ute', 'Vintage 4x4', 'Porsche', 'Motorbike', 'Pastel Fiat', 'Muscle car'] },
+  { key: 'sunday', q: 'Your Sunday', options: ['Farmers market', 'Workout then brunch', 'Beach all day', 'Gallery and wine', 'Bed and a book', 'Long lunch', 'Hike', 'Reset and meal prep', 'Pilates then brunch', 'Footy and a pub', 'Surf then brekkie', 'Golf', 'Gaming', 'Nails and lunch', 'Gym then a big feed'] },
 ];
 
 export function Picture({ navigation }: P<'Picture'>) {
@@ -244,7 +256,7 @@ export function Picture({ navigation }: P<'Picture'>) {
               style={{
                 paddingVertical: 6,
                 paddingHorizontal: 12,
-                borderRadius: 0,
+                borderRadius: 18,
                 borderWidth: 1,
                 borderColor: n === i ? c.ink : c.line,
                 backgroundColor: brand.picture[qq.key] ? c.paper : 'transparent',
@@ -290,7 +302,7 @@ export function About({ navigation }: P<'About'>) {
         }}
         style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 }}
       >
-        <View style={{ width: 22, height: 22, borderRadius: 0, borderWidth: 1, borderColor: c.ink, backgroundColor: brand.ageOk ? c.ink : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ width: 22, height: 22, borderRadius: 6, borderWidth: 1, borderColor: c.ink, backgroundColor: brand.ageOk ? c.ink : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
           {brand.ageOk ? <Text style={{ color: c.cream, fontSize: 13, fontFamily: f.sansSemi }}>✓</Text> : null}
         </View>
         <Text style={[s.body, { flex: 1, fontSize: 14 }]}>I'm 18 or older</Text>
@@ -329,9 +341,9 @@ export function Reveal({ navigation }: P<'Reveal'>) {
     >
       <Text style={[s.eyebrow, { textAlign: 'center' }]}>Build your brand · done</Text>
       <Title center>Meet your brand</Title>
-      <View style={{ borderRadius: 0, backgroundColor: c.paper, padding: 20, gap: 4 }}>
+      <View style={{ borderRadius: 18, backgroundColor: c.paper, padding: 20, gap: 4 }}>
         <View
-          style={{ height: 130, borderRadius: 0, backgroundColor: pal.colors[1], alignItems: 'center', justifyContent: 'center', gap: 6, marginBottom: 10, paddingHorizontal: 12 }}
+          style={{ height: 130, borderRadius: 18, backgroundColor: pal.colors[1], alignItems: 'center', justifyContent: 'center', gap: 6, marginBottom: 10, paddingHorizontal: 12 }}
         >
           <Text
             numberOfLines={1}
@@ -353,7 +365,7 @@ export function Reveal({ navigation }: P<'Reveal'>) {
         {brand.message ? <Row k="Message">{val(brand.message)}</Row> : null}
         {world ? <Row k="Your world">{val(world)}</Row> : null}
       </View>
-      <View style={{ borderRadius: 0, borderWidth: 1.5, borderColor: c.ink, padding: 16, gap: 6 }}>
+      <View style={{ borderRadius: 18, borderWidth: 1.5, borderColor: c.ink, padding: 16, gap: 6 }}>
         <Text style={[s.eyebrow, { color: c.red }]}>Next, and it matters most</Text>
         <Text style={{ fontFamily: f.display, fontSize: 20, letterSpacing: -0.4, lineHeight: 20, color: c.ink }}>This is just the surface.</Text>
         <Text style={s.sub}>

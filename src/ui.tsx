@@ -128,7 +128,7 @@ export function Progress({
         </View>
         {step && total ? (
           <View style={{ height: 2, backgroundColor: c.line }}>
-            <Animated.View style={{ width, height: 2, backgroundColor: c.red }} />
+            <Animated.View style={{ width, height: 2, backgroundColor: c.red, borderRadius: 2 }} />
           </View>
         ) : null}
       </View>
@@ -174,7 +174,7 @@ export function Button({
         onPress();
       }}
       style={({ pressed }) => [
-        { borderRadius: 0, paddingVertical: 17, alignItems: 'center', justifyContent: 'center' },
+        { borderRadius: 999, paddingVertical: 17, alignItems: 'center', justifyContent: 'center' },
         base,
         { opacity: disabled ? 0.4 : pressed ? 0.85 : 1, transform: [{ scale: pressed && !disabled ? 0.98 : 1 }] },
       ]}
@@ -206,7 +206,7 @@ export function Chip({ label, on, onPress }: { label: string; on: boolean; onPre
         paddingHorizontal: 16,
         minHeight: 44,
         justifyContent: 'center',
-        borderRadius: 0,
+        borderRadius: 999,
         borderWidth: 1,
         borderColor: on ? c.ink : c.line,
         backgroundColor: on ? c.sand : c.card,
@@ -241,7 +241,7 @@ export function Option({
         onPress();
       }}
       style={({ pressed }) => [
-        { borderRadius: 0, backgroundColor: on ? c.sand : c.card, borderWidth: 1, borderColor: on ? c.ink : c.line },
+        { borderRadius: 18, backgroundColor: on ? c.sand : c.card, borderWidth: 1, borderColor: on ? c.ink : c.line },
         style,
         { transform: [{ scale: pressed ? 0.985 : 1 }] },
       ]}
@@ -301,7 +301,7 @@ export function Scene({
   height,
   top = c.stone,
   bottom = c.sand,
-  radius = 0,
+  radius = 14,
   children,
 }: {
   height?: number;
@@ -327,7 +327,7 @@ export function Stripes({
   band = 26,
   a = c.red,
   b = c.cream,
-  radius = 0,
+  radius = 14,
 }: {
   height?: number;
   band?: number;
@@ -364,7 +364,7 @@ export function Badge({ size = 44, color = c.red, ink = c.cream }: { size?: numb
 /** Small espresso caps tag, like POST CLUB. */
 export function Tag({ children, color = c.ink, ink = c.cream, center }: { children: string; color?: string; ink?: string; center?: boolean }) {
   return (
-    <View style={{ alignSelf: center ? 'center' : 'flex-start', backgroundColor: color, paddingHorizontal: 8, paddingVertical: 4 }}>
+    <View style={{ alignSelf: center ? 'center' : 'flex-start', backgroundColor: color, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 }}>
       <Text style={{ fontFamily: f.wideBold, fontSize: 10, letterSpacing: 0.8, textTransform: 'uppercase', color: ink }}>
         {children}
       </Text>
@@ -396,7 +396,7 @@ export const s = StyleSheet.create({
   small: { fontFamily: f.sans, fontSize: 12, lineHeight: 17, color: c.muted },
   label: { fontFamily: f.display, fontSize: 19, lineHeight: 24, letterSpacing: -0.4, color: c.ink },
   input: {
-    borderRadius: 0,
+    borderRadius: 14,
     borderWidth: 1,
     borderColor: c.line,
     backgroundColor: c.card,

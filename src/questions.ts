@@ -152,7 +152,7 @@ export const packs: Pack[] = [
       {
         id: 'who',
         q: 'Who are you really talking to on your page?',
-        options: ['People a few years younger than me', 'People just like me', 'Busy people who need a breath', 'Someone starting over', 'Students', 'New parents', 'My younger self'],
+        options: ['People a few years younger than me', 'People just like me', 'Busy people who need a breath', 'Someone starting over', 'Students', 'New parents', 'My younger self', 'Guys a few years younger than me', 'Girls a few years younger than me', 'Guys just like me', 'Girls just like me', 'Young dads', 'Young mums', 'Gym beginners'],
         then: {
           '*': {
             id: 'struggle',
@@ -171,7 +171,7 @@ export const packs: Pack[] = [
         id: 'teach',
         q: 'What could you teach them without even thinking?',
         multi: true,
-        options: ['Styling outfits', 'Skincare', 'Easy healthy meals', 'Saving money', 'Workouts', 'Making a home cosy', 'Travel on a budget', 'Getting your life together', 'Dating', 'Career moves'],
+        options: ['Styling outfits', 'Skincare', 'Easy healthy meals', 'Saving money', 'Workouts', 'Making a home cosy', 'Travel on a budget', 'Getting your life together', 'Dating', 'Career moves', 'Grooming', 'Makeup', 'Lifting', 'Cooking for one', 'Style basics for guys', 'Hair', 'Side hustles'],
         then: { '*': { id: 'how', q: 'How do you know this stuff?', options: ['I lived it', 'I studied it', 'It\'s my job', 'I\'m learning it out loud'] } },
       },
       { id: 'growWhy', q: 'Why do you want to grow?', options: ['Brand deals', 'Build a business', 'Creative outlet', 'Inspire people', 'Find my people', 'Quit my job'] },
@@ -184,11 +184,11 @@ export const packs: Pack[] = [
     blurb: 'What\'s on your mind lately',
     deep: true,
     questions: [
-      { id: 'mind', q: 'What\'s been on your mind lately?', options: ['Where my life is going', 'A relationship', 'My health', 'Money', 'My friendships', 'Creative ideas', 'Moving somewhere', 'Honestly, not much'] },
+      { id: 'mind', q: 'What\'s been on your mind lately?', options: ['Where my life is going', 'A relationship', 'My health', 'Money', 'My friendships', 'Creative ideas', 'Moving somewhere', 'Honestly, not much', 'My training', 'My career', 'Starting a family'] },
       { id: 'daydream', q: 'What do you daydream about?', options: ['Living overseas', 'My own business', 'A slower life', 'A big love', 'A house of my own', 'Financial freedom', 'Being on stage', 'Travelling forever'] },
-      { id: 'badDay', q: 'On a bad day you', options: ['Go for a walk', 'Call my best friend', 'Clean everything', 'Cry it out', 'Hit the gym', 'Shut off and watch TV', 'Write it down'] },
+      { id: 'badDay', q: 'On a bad day you', options: ['Go for a walk', 'Call my best friend', 'Clean everything', 'Cry it out', 'Hit the gym', 'Shut off and watch TV', 'Write it down', 'Lift something heavy', 'Go for a surf', 'Play video games', 'Get my nails done', 'Cook a big meal'] },
       { id: 'scared', q: 'Something that scares you a little', options: ['Being judged', 'Wasting my potential', 'Ending up alone', 'Losing my freedom', 'Not being enough', 'Being seen trying'], then: { '*': { id: 'scaredShare', q: 'How much of that would you share?', options: ['Openly', 'A little', 'Not at all'] } } },
-      { id: 'ritual', q: 'A small ritual that keeps you sane', options: ['Morning coffee alone', 'Evening walk', 'Journal', 'Skincare', 'A long shower', 'Cooking', 'Reading before bed', 'Stretching'] },
+      { id: 'ritual', q: 'A small ritual that keeps you sane', options: ['Morning coffee alone', 'Evening walk', 'Journal', 'Skincare', 'A long shower', 'Cooking', 'Reading before bed', 'Stretching', 'Cold plunge', 'Gym session', 'Fresh haircut', 'Nails done', 'Playlist on the drive', 'Fragrance before I leave'] },
     ],
   },
   {
@@ -197,8 +197,8 @@ export const packs: Pack[] = [
     blurb: 'So captions sound like you',
     questions: [
       { id: 'tone', q: 'Your captions should sound', options: ['Soft and poetic', 'Funny', 'Straight to the point', 'Like a best friend', 'Confident', 'Dreamy'] },
-      { id: 'excited', q: 'When you love something, you say it\'s', options: ['Obsessed', 'Beautiful', 'Insane', 'So good', 'Perfect', 'Iconic', 'A ten'] },
-      { id: 'slang', q: 'Words you actually say', multi: true, options: ['Mate', 'Literally', 'Lowkey', 'Romanticise', 'Main character', 'Ugh', 'Honestly', 'Vibe', 'It\'s giving'] },
+      { id: 'excited', q: 'When you love something, you say it\'s', options: ['Obsessed', 'Beautiful', 'Insane', 'So good', 'Perfect', 'Iconic', 'A ten', 'Unreal', 'Sick', 'Elite', 'Gorgeous', 'Cooked (in a good way)'] },
+      { id: 'slang', q: 'Words you actually say', multi: true, options: ['Mate', 'Literally', 'Lowkey', 'Romanticise', 'Main character', 'Ugh', 'Honestly', 'Vibe', 'It\'s giving', 'Bro', 'Babe', 'Bestie', 'Girlies', 'Boys', 'No cap', 'Deadset', 'Slay', 'Bet', 'Fully', 'Obsessed'] },
       { id: 'length', q: 'Caption length', options: ['One line', 'A few lines', 'Mini story', 'Mix it up'] },
       { id: 'emojis', q: 'Emojis in captions', options: ['Lots', 'A couple', 'Never'] },
       { id: 'swear', q: 'Swearing', options: ['Never', 'Sometimes', 'Freely'] },
@@ -211,8 +211,8 @@ export const packs: Pack[] = [
     name: 'Your content',
     blurb: 'What you want to post',
     questions: [
-      { id: 'topics', q: 'Topics you want to post about', multi: true, options: ['Routines', 'Outfits', 'Food', 'Fitness', 'Travel', 'Home', 'Skincare', 'Mindset', 'Career', 'Relationships', 'Budget living', 'Day in the life'] },
-      { id: 'formats', q: 'Formats you like making', multi: true, options: ['Talking to camera', 'Voiceover', 'Text on screen', 'Photo carousels', 'Get ready with me', 'Vlogs', 'Tutorials'] },
+      { id: 'topics', q: 'Topics you want to post about', multi: true, options: ['Routines', 'Outfits', 'Food', 'Fitness', 'Travel', 'Home', 'Skincare', 'Mindset', 'Career', 'Relationships', 'Budget living', 'Day in the life', 'Grooming', 'Makeup', 'Hair', 'Cars', 'Sneakers', 'Gaming', 'Sport', 'Style tips', 'Nails', 'Fragrance', 'Parenting'] },
+      { id: 'formats', q: 'Formats you like making', multi: true, options: ['Talking to camera', 'Voiceover', 'Text on screen', 'Photo carousels', 'Get ready with me', 'Vlogs', 'Tutorials', 'Fit checks', 'Workout clips', 'Reviews', 'Before and after', 'Challenges'] },
       { id: 'face', q: 'How much of your face?', options: ['All the time', 'Sometimes', 'Rarely', 'Never'] },
       { id: 'avoid', q: 'Never post about', multi: true, options: ['My family', 'My partner', 'My job', 'Where I live', 'My body', 'Money'] },
       { id: 'mix', q: 'Your ideal mix', options: ['Mostly aesthetic', 'Mostly helpful', 'Mostly funny', 'Half aesthetic, half helpful', 'Real and raw'] },
@@ -224,9 +224,9 @@ export const packs: Pack[] = [
     blurb: 'What a normal week looks like',
     questions: [
       { id: 'work', q: 'What do you do most days?', options: ['Study', 'Office job', 'Work from home', 'Shift work', 'Run my own thing', 'Creative work', 'Hospitality', 'Healthcare', 'Between things'] },
-      { id: 'morning', q: 'Your mornings are', options: ['Slow and sacred', 'Gym first', 'Coffee and go', 'Snooze, then panic', 'Walk outside', 'Journal and stretch'] },
-      { id: 'evening', q: 'Your perfect night in', options: ['Cook something nice', 'Bath and skincare', 'Book in bed', 'Reality TV', 'Friends over', 'Early night'] },
-      { id: 'move', q: 'How do you move your body?', multi: true, options: ['Pilates', 'Gym', 'Running', 'Yoga', 'Walking', 'Dance', 'Swimming', 'Not much, honestly'] },
+      { id: 'morning', q: 'Your mornings are', options: ['Slow and sacred', 'Gym first', 'Coffee and go', 'Snooze, then panic', 'Walk outside', 'Journal and stretch', 'Cold plunge first', 'Surf first', 'Skincare and matcha', 'Straight to work'] },
+      { id: 'evening', q: 'Your perfect night in', options: ['Cook something nice', 'Bath and skincare', 'Book in bed', 'Reality TV', 'Friends over', 'Early night', 'Gaming', 'Watch the footy', 'Late gym', 'Date night', 'Pamper night', 'Nails and a movie'] },
+      { id: 'move', q: 'How do you move your body?', multi: true, options: ['Pilates', 'Gym', 'Running', 'Yoga', 'Walking', 'Dance', 'Swimming', 'Not much, honestly', 'Weights', 'Boxing', 'Surfing', 'Footy', 'Cycling', 'Climbing', 'Barre', 'Hiking', 'CrossFit', 'Tennis', 'Golf', 'Reformer'] },
       { id: 'home', q: 'Who do you live with?', options: ['Alone', 'Partner', 'Housemates', 'Family', 'My pet', 'Partner and kids'] },
       { id: 'pace', q: 'Your life right now feels', options: ['Calm', 'Busy but good', 'A bit chaotic', 'In transition', 'Just getting started', 'Thriving'] },
     ],
@@ -236,12 +236,12 @@ export const packs: Pack[] = [
     name: 'Your style and loves',
     blurb: 'Your look and your favourite things',
     questions: [
-      { id: 'wardrobe', q: 'Your wardrobe is mostly', options: ['Neutrals', 'Black', 'Pastels', 'Bold colour', 'Prints', 'Denim', 'Activewear'] },
-      { id: 'icon', q: 'Your style energy', options: ['Parisian', 'Scandi', 'Coastal', 'Y2K', 'Old money', 'Streetwear', 'Boho'] },
-      { id: 'makeup', q: 'Your grooming routine', options: ['Bare minimum', 'Clean and simple', 'Skincare obsessed', 'Full glam', 'Hair is everything', 'Depends on the day'] },
-      { id: 'hobbies', q: 'Things you could talk about for hours', multi: true, options: ['Cooking', 'Books', 'Interiors', 'Travel', 'Fitness', 'Fashion', 'Skincare', 'Music', 'Art', 'Plants', 'Coffee', 'Wine'] },
-      { id: 'treat', q: 'Your little treat', options: ['Fresh flowers', 'Iced latte', 'A new candle', 'Pastries', 'Massage', 'Online cart'] },
-      { id: 'place', q: 'Where you feel most like you', options: ['By the ocean', 'In the city', 'In nature', 'At home', 'Travelling', 'In a cafe'] },
+      { id: 'wardrobe', q: 'Your wardrobe is mostly', options: ['Neutrals', 'Black', 'Pastels', 'Bold colour', 'Prints', 'Denim', 'Activewear', 'Earth tones', 'Workwear', 'Tailoring', 'Streetwear', 'Vintage', 'Florals', 'Pinks and reds', 'Sportswear'] },
+      { id: 'icon', q: 'Your style energy', options: ['Parisian', 'Scandi', 'Coastal', 'Y2K', 'Old money', 'Streetwear', 'Boho', 'Clean girl', 'Soft girl', 'Coquette', 'Quiet luxury', 'Gorpcore', 'Skater', 'Preppy', 'Workwear', 'Dark academia', 'Surf', 'Minimalist', 'Techwear', 'Gym fit', 'Western'] },
+      { id: 'makeup', q: 'Your grooming routine', options: ['Bare minimum', 'Clean and simple', 'Skincare obsessed', 'Full glam', 'Hair is everything', 'Depends on the day', 'Lashes and lip', 'Natural glow', 'Beard care', 'Fresh fade every fortnight', 'Nails always done', 'Fragrance collector', 'Hair care obsessed'] },
+      { id: 'hobbies', q: 'Things you could talk about for hours', multi: true, options: ['Cooking', 'Books', 'Interiors', 'Travel', 'Fitness', 'Fashion', 'Skincare', 'Music', 'Art', 'Plants', 'Coffee', 'Wine', 'Cars', 'Sneakers', 'Gaming', 'Sport', 'Watches', 'Fishing', 'Tech', 'Makeup', 'Nails', 'Jewellery', 'Fragrance', 'Surfing', 'Golf'] },
+      { id: 'treat', q: 'Your little treat', options: ['Fresh flowers', 'Iced latte', 'A new candle', 'Pastries', 'Massage', 'Online cart', 'New sneakers', 'A good steak', 'Round of golf', 'Nail appointment', 'Sushi', 'A new fragrance', 'Cold beer', 'Blowout'] },
+      { id: 'place', q: 'Where you feel most like you', options: ['By the ocean', 'In the city', 'In nature', 'At home', 'Travelling', 'In a cafe', 'At the gym', 'On the water', 'On the road', 'At the footy'] },
     ],
   },
   {
@@ -250,7 +250,7 @@ export const packs: Pack[] = [
     blurb: 'Where this is going',
     questions: [
       { id: 'goal', q: 'In a year you want', options: ['A feed I love', 'My first brand deal', 'A steady audience', 'To post without stress', 'To launch something', 'To quit my job'] },
-      { id: 'brands', q: 'Dream brands to work with', multi: true, options: ['Fashion', 'Beauty', 'Fitness', 'Travel', 'Food and drink', 'Home', 'Tech'] },
+      { id: 'brands', q: 'Dream brands to work with', multi: true, options: ['Fashion', 'Beauty', 'Fitness', 'Travel', 'Food and drink', 'Home', 'Tech', 'Grooming', 'Sportswear', 'Cars', 'Jewellery', 'Gaming', 'Watches', 'Haircare', 'Fragrance', 'Supplements'] },
       { id: 'time', q: 'Time you can give each week', options: ['Under 1 hour', '1 to 3 hours', '3 to 5 hours', 'As much as it takes'] },
       { id: 'film', q: 'How often can you film?', options: ['Every day', 'A few times a week', 'Weekends only', 'Whenever it happens'] },
     ],

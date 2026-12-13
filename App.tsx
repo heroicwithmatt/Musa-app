@@ -8,6 +8,8 @@ import { InterTight_500Medium } from '@expo-google-fonts/inter-tight/500Medium';
 import { InterTight_600SemiBold } from '@expo-google-fonts/inter-tight/600SemiBold';
 import { InterTight_700Bold } from '@expo-google-fonts/inter-tight/700Bold';
 import { InterTight_800ExtraBold } from '@expo-google-fonts/inter-tight/800ExtraBold';
+import { Oswald_500Medium } from '@expo-google-fonts/oswald/500Medium';
+import { PlayfairDisplay_400Regular_Italic } from '@expo-google-fonts/playfair-display/400Regular_Italic';
 import { Italiana_400Regular } from '@expo-google-fonts/italiana/400Regular';
 import { DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -73,6 +75,8 @@ export default function App() {
     CormorantGaramond_500Medium,
     Italiana_400Regular,
     BodoniModa_400Regular,
+    Oswald_500Medium,
+    PlayfairDisplay_400Regular_Italic,
     InterTight_400Regular,
     InterTight_500Medium,
     InterTight_600SemiBold,

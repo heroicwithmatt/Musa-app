@@ -37,4 +37,9 @@ export const palettes = [
   { id: 'sea', name: 'Sea salt', colors: ['#F4F5F2', '#D6DEDD', '#A9BCC0', '#2F5D73', '#1F2A30'] },
   { id: 'terracotta', name: 'Terracotta', colors: ['#F7EEE6', '#E8C9B0', '#C98B67', '#9A5B3E', '#3E2A22'] },
   { id: 'blush', name: 'Ink and paper', colors: ['#F7F5F0', '#E2DED6', '#B8B2A7', '#5A554D', '#1E1C19'] },
+  { id: 'rose', name: 'Blush', colors: ['#FBF3F1', '#F2D9D5', '#E2B1AA', '#B56F6A', '#4A2E2C'] },
+  { id: 'cherry', name: 'Cherry', colors: ['#FAF4F0', '#EFD8D4', '#C98E8E', '#A3161D', '#3A1C1E'] },
+  { id: 'midnight', name: 'Midnight', colors: ['#EEF0F2', '#C7CDD3', '#7D8A96', '#2E3B4A', '#14191F'] },
+  { id: 'forest', name: 'Forest and leather', colors: ['#F1EEE6', '#CBD3C1', '#7C6A4E', '#4E5B3E', '#23261E'] },
+  { id: 'concrete', name: 'Concrete', colors: ['#F2F2F0', '#D9D9D6', '#A5A5A0', '#5C5C58', '#232323'] },
 ];

@@ -91,7 +91,7 @@ export function Week({ navigation }: P<'Week'>) {
         <Pressable
           accessibilityRole="button"
           onPress={() => navigation.navigate('Away')}
-          style={{ flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 0, backgroundColor: c.card, padding: 14 }}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 18, backgroundColor: c.card, padding: 14 }}
         >
           <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: c.clay }} />
           <Text style={[s.body, { flex: 1, fontSize: 14 }]}>
@@ -115,7 +115,7 @@ export function Week({ navigation }: P<'Week'>) {
                 tap();
                 setDay(i);
               }}
-              style={{ width: 44, paddingVertical: 10, borderRadius: 0, alignItems: 'center', gap: 4, backgroundColor: on ? c.sand : 'transparent', borderWidth: 1.5, borderColor: on ? c.ink : 'transparent', opacity: has ? 1 : 0.4 }}
+              style={{ width: 44, paddingVertical: 10, borderRadius: 18, alignItems: 'center', gap: 4, backgroundColor: on ? c.sand : 'transparent', borderWidth: 1.5, borderColor: on ? c.ink : 'transparent', opacity: has ? 1 : 0.4 }}
             >
               <Text style={{ fontFamily: f.sans, fontSize: 9, letterSpacing: 1, color: c.muted }}>{DOW[i]}</Text>
               <Text style={{ fontFamily: f.display, fontSize: 16, letterSpacing: -0.4, color: c.ink }}>{d.getDate()}</Text>
@@ -174,7 +174,7 @@ function PostRow({ p, brand, onPress }: { p: Post; brand: Brand; onPress: () => 
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
-      style={{ flexDirection: 'row', gap: 14, padding: 10, borderRadius: 0, backgroundColor: c.paper, alignItems: 'center' }}
+      style={{ flexDirection: 'row', gap: 14, padding: 10, borderRadius: 18, backgroundColor: c.paper, alignItems: 'center' }}
     >
       <Thumb brand={brand} i={i} w={64} h={80} />
       <View style={{ flex: 1, gap: 4 }}>
@@ -187,7 +187,7 @@ function PostRow({ p, brand, onPress }: { p: Post; brand: Brand; onPress: () => 
         style={{
           paddingVertical: 4,
           paddingHorizontal: 10,
-          borderRadius: 0,
+          borderRadius: 18,
           backgroundColor: p.status === 'approved' ? c.ink : c.card,
         }}
       >
@@ -270,11 +270,11 @@ export function Approve({ navigation }: P<'Approve'>) {
             {...pan.panHandlers}
             style={{ flex: 1, minHeight: 0, transform: [{ translateX: x }, { rotate }] }}
           >
-            <View style={{ flex: 1, borderRadius: 0, overflow: 'hidden', backgroundColor: pal.colors[1] }}>
+            <View style={{ flex: 1, borderRadius: 18, overflow: 'hidden', backgroundColor: pal.colors[1] }}>
               <View style={{ position: 'absolute', inset: 0 } as any}>
                 <Thumb brand={brand} i={i} w="100%" h="100%" r={0} />
               </View>
-              <View style={{ position: 'absolute', top: 18, left: 18, paddingVertical: 5, paddingHorizontal: 11, borderRadius: 0, backgroundColor: 'rgba(247,242,234,0.9)' }}>
+              <View style={{ position: 'absolute', top: 18, left: 18, paddingVertical: 5, paddingHorizontal: 11, borderRadius: 18, backgroundColor: 'rgba(247,242,234,0.9)' }}>
                 <Text style={{ fontFamily: f.sans, fontSize: 11, color: c.ink }}>
                   {current.kind === 'Trial reel' ? 'Trial reel · non-followers' : current.kind}
                 </Text>
@@ -298,7 +298,7 @@ export function Approve({ navigation }: P<'Approve'>) {
               </Text>
               <Mark on={tickOn} kind="tick" />
               <Mark on={crossOn} kind="cross" />
-              <View style={{ position: 'absolute', left: 14, right: 14, bottom: 14, padding: 14, paddingHorizontal: 16, borderRadius: 0, backgroundColor: 'rgba(247,242,234,0.92)', gap: 8 }}>
+              <View style={{ position: 'absolute', left: 14, right: 14, bottom: 14, padding: 14, paddingHorizontal: 16, borderRadius: 18, backgroundColor: 'rgba(247,242,234,0.92)', gap: 8 }}>
                 <Text style={[s.body, { fontSize: 13, lineHeight: 19 }]}>{current.caption}</Text>
                 <Text style={s.small}>
                   {current.audio} · {DOW[current.day].charAt(0) + DOW[current.day].slice(1).toLowerCase()} {current.time}
@@ -355,7 +355,7 @@ function NewMoments() {
     }
   };
   return (
-    <View style={{ borderRadius: 0, backgroundColor: c.paper, borderWidth: 1, borderColor: c.line, padding: 16, gap: 10 }}>
+    <View style={{ borderRadius: 18, backgroundColor: c.paper, borderWidth: 1, borderColor: c.line, padding: 16, gap: 10 }}>
       <View style={{ gap: 2 }}>
         <Text style={{ fontFamily: f.display, fontSize: 18, letterSpacing: -0.4, color: c.ink }}>New moments since last time</Text>
         <Text style={s.small}>
@@ -432,7 +432,7 @@ function KnowMeHero({ onPress }: { onPress: () => void }) {
         onPress();
       }}
       style={({ pressed }) => ({
-        borderRadius: 0,
+        borderRadius: 18,
         backgroundColor: c.card,
         transform: [{ scale: pressed ? 0.98 : 1 }],
       })}
@@ -451,7 +451,7 @@ function KnowMeHero({ onPress }: { onPress: () => void }) {
         <View style={{ height: 3, backgroundColor: c.sand, borderRadius: 2 }}>
           <View style={{ width: `${Math.max(pct, 3)}%`, height: 3, backgroundColor: c.red, borderRadius: 2 }} />
         </View>
-        <View style={{ borderRadius: 0, borderWidth: 1.5, borderColor: c.ink, paddingVertical: 14, alignItems: 'center' }}>
+        <View style={{ borderRadius: 18, borderWidth: 1.5, borderColor: c.ink, paddingVertical: 14, alignItems: 'center' }}>
           <Text style={{ fontFamily: f.wideBold, fontSize: 15, color: c.ink }}>
             {started ? 'Keep building my brand' : 'Build my brand'}
           </Text>
