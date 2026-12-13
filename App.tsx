@@ -84,6 +84,7 @@ export default function App() {
     InterTight_600SemiBold,
     InterTight_700Bold,
     InterTight_800ExtraBold,
+    'Advercase-Regular': require('./assets/fonts/Advercase-Regular.ttf'),
   });
   if (!loaded) return <View style={{ flex: 1, backgroundColor: c.bg }} />;
   return (

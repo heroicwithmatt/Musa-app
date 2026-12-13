@@ -37,7 +37,7 @@ export type Brand = {
 
 export const initialBrand: Brand = {
   aesthetic: 'Coastal calm',
-  font: 'editorial',
+  font: 'cover',
   palette: 'sand',
   feel: ['Calm', 'Dreamy', 'Luxe'],
   message: '',

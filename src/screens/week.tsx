@@ -194,7 +194,7 @@ function PostRow({ p, brand, onPress }: { p: Post; brand: Brand; onPress: () => 
       onPress={onPress}
       style={{ flexDirection: 'row', gap: 14, padding: 10, borderRadius: 18, backgroundColor: c.paper, alignItems: 'center' }}
     >
-      <Thumb brand={brand} i={i} w={72} h={90} text={p.hook} size={10} />
+      <Thumb brand={brand} i={i} w={72} h={90} text={p.hook} size={7} />
       <View style={{ flex: 1, gap: 4 }}>
         <Text style={s.small}>
           {p.time} · {p.kind}
@@ -291,31 +291,13 @@ export function Approve({ navigation }: P<'Approve'>) {
             <View style={{ flex: 1, borderRadius: 18, overflow: 'hidden', backgroundColor: pal.colors[1] }}>
               <View style={{ position: 'absolute', inset: 0 } as any}>
                 <Thumb brand={brand} i={i} w="100%" h="100%" r={0} />
-                <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.22)' }} />
               </View>
               <View style={{ position: 'absolute', top: 18, left: 18, paddingVertical: 5, paddingHorizontal: 11, borderRadius: 18, backgroundColor: 'rgba(247,242,234,0.9)' }}>
                 <Text style={{ fontFamily: f.sans, fontSize: 11, color: c.ink }}>
                   {current.kind === 'Trial reel' ? 'Trial reel · non-followers' : current.kind}
                 </Text>
               </View>
-              <Text
-                style={{
-                  position: 'absolute',
-                  left: 24,
-                  right: 24,
-                  top: '24%',
-                  textAlign: 'center',
-                  fontFamily: font.family,
-                  fontSize: 30,
-                  lineHeight: 34,
-                  letterSpacing: -0.6,
-                  color: '#FFFFFF',
-                  textShadowColor: 'rgba(0,0,0,0.4)',
-                  textShadowRadius: 12,
-                }}
-              >
-                {current.hook}
-              </Text>
+              <PostText text={current.hook} size={Math.round((Math.min(width, 430) - 48) * 0.055)} family={font.family} y={0.4} />
               <Mark on={tickOn} kind="tick" />
               <Mark on={crossOn} kind="cross" />
               <View style={{ position: 'absolute', left: 14, right: 14, bottom: 14, padding: 14, paddingHorizontal: 16, borderRadius: 18, backgroundColor: 'rgba(247,242,234,0.92)', gap: 8 }}>

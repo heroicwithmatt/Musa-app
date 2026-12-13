@@ -55,7 +55,7 @@ export function FirstPost({ navigation }: P<'FirstPost'>) {
           <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
             <Thumb brand={brand} i={0} w="100%" h="100%" r={0} />
           </View>
-          <PostText text={hook} size={28} family={font.family} />
+          <PostText text={hook} size={19} family={font.family} />
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingTop: 12 }}>
           <View style={{ width: 32, height: 32, borderRadius: 18, backgroundColor: pal.colors[3] }} />

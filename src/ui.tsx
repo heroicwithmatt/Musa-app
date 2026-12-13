@@ -466,35 +466,50 @@ export const s = StyleSheet.create({
   },
 });
 
-const FADE = [0, 0.04, 0.09, 0.15, 0.22, 0.3, 0.38, 0.46, 0.52];
+/** The house cover font, as on Matt's own covers. */
+export const COVER_FONT = 'Advercase-Regular';
 
-/** White Inter Tight hook over a soft dark fade, the way creators put text on a photo. */
-export function PostText({ text, size, family = f.display }: { text: string; size: number; family?: string }) {
+/**
+ * Cover text the way the content playbook sets it: the photo darkened so white text reads,
+ * one centred white block about 68% of the frame wide, soft blurred shadow, no band or box.
+ * size is the font size; about 5% of the tile width matches a 54px line on a 1080 frame.
+ */
+export function PostText({
+  text,
+  size,
+  family = COVER_FONT,
+  y = 0.62,
+}: {
+  text: string;
+  size: number;
+  family?: string;
+  /** Where the middle of the block sits, from the top (0 to 1). */
+  y?: number;
+}) {
   return (
     <>
-      <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '62%' }}>
-        {FADE.map((o, k) => (
-          <View key={k} style={{ flex: 1, backgroundColor: `rgba(0,0,0,${o})` }} />
-        ))}
-      </View>
-      <Text
-        numberOfLines={4}
-        style={{
-          position: 'absolute',
-          left: size * 0.9,
-          right: size * 0.9,
-          bottom: size * 1.1,
-          fontFamily: family,
-          fontSize: size,
-          lineHeight: size * 1.12,
-          letterSpacing: -size * 0.03,
-          color: '#FFFFFF',
-          textShadowColor: 'rgba(0,0,0,0.35)',
-          textShadowRadius: size * 0.4,
-        }}
+      <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.28)' }} />
+      <View
+        pointerEvents="none"
+        style={{ position: 'absolute', left: 0, right: 0, top: `${y * 100}%` as any, alignItems: 'center', transform: [{ translateY: -size * 1.6 }] }}
       >
-        {text}
-      </Text>
+        <Text
+          numberOfLines={5}
+          style={{
+            width: '72%',
+            textAlign: 'center',
+            fontFamily: family,
+            fontSize: size,
+            lineHeight: size * 1.31,
+            color: '#FFFFFF',
+            textShadowColor: 'rgba(0,0,0,0.55)',
+            textShadowRadius: Math.max(4, size * 0.35),
+            textShadowOffset: { width: 0, height: 0 },
+          }}
+        >
+          {text}
+        </Text>
+      </View>
     </>
   );
 }

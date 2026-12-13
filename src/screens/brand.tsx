@@ -36,7 +36,7 @@ export function Welcome({ navigation }: P<'Welcome'>) {
               <View key={x.text} style={{ flex: 1, gap: 6 }}>
                 <View style={{ aspectRatio: 4 / 5, borderRadius: 12, overflow: 'hidden', backgroundColor: c.stone }}>
                   <Image source={x.src} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
-                  <PostText text={x.text} size={12} />
+                  <PostText text={x.text} size={9} y={0.55} />
                   <View style={{ position: 'absolute', top: 6, right: 6, width: 20, height: 20, borderRadius: 10, backgroundColor: i < 2 ? c.ink : 'rgba(248,245,239,0.85)', alignItems: 'center', justifyContent: 'center' }}>
                     {i < 2 ? <Text style={{ color: c.cream, fontSize: 10, fontFamily: f.sansSemi }}>✓</Text> : null}
                   </View>
@@ -112,6 +112,7 @@ export function Aesthetic({ navigation }: P<'Aesthetic'>) {
 }
 
 export const fonts = [
+  { id: 'cover', name: 'Cover', family: 'Advercase-Regular', size: 26, spacing: 0 },
   { id: 'editorial', name: 'Editorial', family: 'CormorantGaramond_400Regular', size: 30, spacing: 0 },
   { id: 'airy', name: 'Thin and airy', family: 'Italiana_400Regular', size: 28, spacing: 1 },
   { id: 'fashion', name: 'High fashion', family: 'BodoniModa_400Regular', size: 26, spacing: 0 },
