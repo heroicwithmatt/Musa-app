@@ -4,7 +4,7 @@ import { Pressable, Text, View } from 'react-native';
 import type { Stack } from '../nav';
 import { useBrand } from '../state';
 import { c, f, palettes } from '../theme';
-import { Arch, Button, Chip, Field, Option, Progress, Rise, Screen, Title, Wordmark, s, tap } from '../ui';
+import { Badge, Button, Chip, Field, Option, Progress, Rise, Scene, Screen, Stripes, Tag, Title, Wordmark, s, tap } from '../ui';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
 const TOTAL = 6;
@@ -21,14 +21,16 @@ export function Welcome({ navigation }: P<'Welcome'>) {
       }
     >
       <View style={{ flex: 1, justifyContent: 'center', gap: 28 }}>
-        <Arch height={340} radius={28} inset={0.18}>
-          <View style={{ position: 'absolute', left: 0, right: 0, top: '42%', alignItems: 'center', gap: 6 }}>
-            <Wordmark size={52} color={c.emboss} emboss />
-            <Text style={[s.eyebrow, { fontSize: 10, letterSpacing: 5 }]}>Creator studio</Text>
+        <View style={{ borderRadius: 18, overflow: 'hidden', backgroundColor: c.stone }}>
+          <Stripes height={34} />
+          <View style={{ paddingVertical: 64, alignItems: 'center', gap: 14 }}>
+            <Badge size={52} />
+            <Wordmark size={64} />
+            <Tag center>Post club</Tag>
           </View>
-        </Arch>
-        <View style={{ gap: 12, alignItems: 'center' }}>
-          <Text style={{ fontFamily: f.serifItalic, fontSize: 30, lineHeight: 34, color: c.ink, textAlign: 'center' }}>
+        </View>
+        <View style={{ gap: 14, alignItems: 'center' }}>
+          <Text style={{ fontFamily: f.wideBold, fontSize: 13, lineHeight: 20, letterSpacing: 3, textTransform: 'uppercase', color: c.ink, textAlign: 'center' }}>
             Live slowly.{'\n'}Post beautifully.
           </Text>
           <Text style={[s.sub, { textAlign: 'center', fontSize: 15 }]}>
@@ -41,12 +43,12 @@ export function Welcome({ navigation }: P<'Welcome'>) {
 }
 
 const aesthetics = [
-  { name: 'Coastal calm', top: '#D8CAB6', bottom: '#B9C3C2', arch: '#EFE7DB' },
-  { name: 'Old money', top: '#C9C6A8', bottom: '#5E6146', arch: '#F2EFE6' },
-  { name: 'Clean and minimal', top: '#EED7D1', bottom: '#F4F5F2', arch: '#FAF3F0' },
-  { name: 'Earthy minimal', top: '#C98B67', bottom: '#9A5B3E', arch: '#F7EEE6' },
-  { name: 'City chic', top: '#A9BCC0', bottom: '#2C3A40', arch: '#D6DEDD' },
-  { name: 'Golden hour', top: '#E8C9B0', bottom: '#A8836A', arch: '#F7F2EA' },
+  { name: 'Coastal calm', top: '#E4E6E0', bottom: '#8FAAB3', arch: '#F6EFE3' },
+  { name: 'Old money', top: '#E6E1CF', bottom: '#4F5A3E', arch: '#C9A86A' },
+  { name: 'Clean and minimal', top: '#F4F2EE', bottom: '#DEDAD2', arch: '#FFFFFF' },
+  { name: 'Earthy', top: '#E8C9B0', bottom: '#9A5B3E', arch: '#C98B67' },
+  { name: 'City night', top: '#A9B4BC', bottom: '#1F2A30', arch: '#E9DCC4' },
+  { name: 'Golden hour', top: '#EFD9B8', bottom: '#8A7660', arch: '#C23B22' },
 ];
 
 export function Aesthetic({ navigation }: P<'Aesthetic'>) {
@@ -64,8 +66,8 @@ export function Aesthetic({ navigation }: P<'Aesthetic'>) {
             onPress={() => set({ aesthetic: a.name })}
             style={{ width: '47%', flexGrow: 1, padding: 8, gap: 10 }}
           >
-            <Arch height={124} radius={14} top={a.top} bottom={a.bottom} arch={a.arch} inset={0.22} />
-            <Text style={{ fontFamily: f.serif, fontSize: 19, color: c.ink, paddingHorizontal: 6, paddingBottom: 4 }}>
+            <Scene height={124} radius={14} top={a.top} bottom={a.bottom} arch={a.arch} inset={0.22} />
+            <Text style={{ fontFamily: f.display, fontSize: 16, color: c.ink, paddingHorizontal: 6, paddingBottom: 4 }}>
               {a.name}
             </Text>
           </Option>
@@ -76,7 +78,7 @@ export function Aesthetic({ navigation }: P<'Aesthetic'>) {
 }
 
 export const fonts = [
-  { id: 'editorial', name: 'Editorial', family: f.serif, size: 30, spacing: 0 },
+  { id: 'editorial', name: 'Editorial', family: 'CormorantGaramond_400Regular', size: 30, spacing: 0 },
   { id: 'airy', name: 'Thin and airy', family: 'Italiana_400Regular', size: 28, spacing: 1 },
   { id: 'fashion', name: 'High fashion', family: 'BodoniModa_400Regular', size: 26, spacing: 0 },
   { id: 'modern', name: 'Clean and modern', family: f.sansLight, size: 26, spacing: 0 },
@@ -138,7 +140,7 @@ export function Palette({ navigation }: P<'Palette'>) {
             onPress={() => set({ palette: p.id })}
             style={{ padding: 14, paddingHorizontal: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}
           >
-            <Text style={{ fontFamily: f.serif, fontSize: 21, color: c.ink }}>{p.name}</Text>
+            <Text style={{ fontFamily: f.display, fontSize: 17, color: c.ink }}>{p.name}</Text>
             <Swatches colors={p.colors} />
           </Option>
         ))}
@@ -280,7 +282,9 @@ export function About({ navigation }: P<'About'>) {
         }}
         style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 44 }}
       >
-        <View style={{ width: 22, height: 22, borderRadius: 6, borderWidth: 1, borderColor: c.ink, backgroundColor: brand.ageOk ? c.ink : 'transparent' }} />
+        <View style={{ width: 22, height: 22, borderRadius: 6, borderWidth: 1, borderColor: c.ink, backgroundColor: brand.ageOk ? c.ink : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+          {brand.ageOk ? <Text style={{ color: c.cream, fontSize: 13, fontFamily: f.sansSemi }}>✓</Text> : null}
+        </View>
         <Text style={[s.body, { flex: 1, fontSize: 14 }]}>I'm 18 or older</Text>
       </Pressable>
     </Screen>
@@ -342,8 +346,8 @@ export function Reveal({ navigation }: P<'Reveal'>) {
         {world ? <Row k="Your world">{val(world)}</Row> : null}
       </View>
       <View style={{ borderRadius: 20, borderWidth: 1.5, borderColor: c.ink, padding: 16, gap: 6 }}>
-        <Text style={[s.eyebrow, { color: c.clay }]}>Next, and it matters most</Text>
-        <Text style={{ fontFamily: f.serif, fontSize: 22, lineHeight: 26, color: c.ink }}>This is just the surface.</Text>
+        <Text style={[s.eyebrow, { color: c.red }]}>Next, and it matters most</Text>
+        <Text style={{ fontFamily: f.display, fontSize: 20, lineHeight: 20, color: c.ink }}>This is just the surface.</Text>
         <Text style={s.sub}>
           Inside the app, Get to know me goes deep: your story, what you believe, who you're talking to. The more you answer, the more your posts sound like you.
         </Text>

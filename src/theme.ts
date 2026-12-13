@@ -1,31 +1,41 @@
+// Riviera Club: sand-beige ground, cream cards, espresso type, one tomato red thing per screen.
 export const c = {
-  bg: '#F6F1EA',
-  card: '#EFE7DB',
-  paper: '#FBF8F3',
-  sand: '#D8CAB6',
-  stone: '#B9C3C2',
-  clay: '#A8836A',
-  ink: '#3B3129',
-  muted: '#6E5E50',
-  line: '#E4D9CA',
-  cream: '#F7F2EA',
-  emboss: '#E9DFD1',
+  bg: '#E8DCC8',
+  card: '#F6EFE3',
+  paper: '#FBF7EF',
+  sand: '#CFBFA5',
+  stone: '#DCCBAE',
+  clay: '#8A7660',
+  ink: '#3B2E24',
+  muted: '#4F4237',
+  soft: '#8A7660',
+  line: '#CFBFA5',
+  cream: '#F6EFE3',
+  emboss: '#DCCBAE',
+  red: '#C23B22',
 };
 
 export const f = {
-  serifLight: 'CormorantGaramond_300Light',
-  serif: 'CormorantGaramond_400Regular',
-  serifMedium: 'CormorantGaramond_500Medium',
-  serifItalic: 'CormorantGaramond_400Regular_Italic',
-  sansLight: 'Jost_300Light',
-  sans: 'Jost_400Regular',
-  sansMedium: 'Jost_500Medium',
+  // Advercase for the wordmark, headlines and post titles
+  serifLight: 'Advercase-Regular',
+  serif: 'Advercase-Bold',
+  serifMedium: 'Advercase-Bold',
+  serifItalic: 'Advercase-Regular',
+  display: 'Advercase-Bold',
+  // Archivo for the UI. Wide caps for labels, eyebrows and buttons.
+  sansLight: 'Archivo_400Regular',
+  sans: 'Archivo_400Regular',
+  sansMedium: 'Archivo_500Medium',
+  sansSemi: 'Archivo_600SemiBold',
+  wide: 'ArchivoWide_600SemiBold',
+  wideBold: 'ArchivoWide_700Bold',
 };
 
+// Colour sets a creator can pick for their own posts.
 export const palettes = [
-  { id: 'sand', name: 'Sand and stone', colors: ['#F6F1EA', '#D8CAB6', '#B9C3C2', '#A8836A', '#3B3129'] },
+  { id: 'sand', name: 'Riviera', colors: ['#F6EFE3', '#E8DCC8', '#DCCBAE', '#C23B22', '#3B2E24'] },
   { id: 'olive', name: 'Olive grove', colors: ['#F2EFE6', '#C9C6A8', '#8C8F6A', '#5E6146', '#2F2E25'] },
-  { id: 'sea', name: 'Sea salt', colors: ['#F4F5F2', '#D6DEDD', '#A9BCC0', '#6F8A93', '#2C3A40'] },
+  { id: 'sea', name: 'Sea salt', colors: ['#F4F5F2', '#D6DEDD', '#A9BCC0', '#2F5D73', '#1F2A30'] },
   { id: 'terracotta', name: 'Terracotta', colors: ['#F7EEE6', '#E8C9B0', '#C98B67', '#9A5B3E', '#3E2A22'] },
-  { id: 'blush', name: 'Blush', colors: ['#FAF3F0', '#EED7D1', '#D9AFA6', '#A87A72', '#3D2C2A'] },
+  { id: 'blush', name: 'Ink and paper', colors: ['#F7F5F0', '#E2DED6', '#B8B2A7', '#5A554D', '#1E1C19'] },
 ];

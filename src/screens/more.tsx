@@ -5,7 +5,7 @@ import type { Stack } from '../nav';
 import { HOOKS, resetPlan } from '../plan';
 import { useBrand } from '../state';
 import { c, f, palettes } from '../theme';
-import { BackIcon, Button, Field, Option, Screen, Title, Toggle, s, tap, useAnim } from '../ui';
+import { BackIcon, Button, Field, Option, Screen, Title, Toggle, s, tap, useAnim, Stripes } from '../ui';
 import { fonts } from './brand';
 import { Thumb } from './week';
 
@@ -115,7 +115,7 @@ export function Away({ navigation }: P<'Away'>) {
       <View style={{ gap: 10 }}>
         {opts.map((o) => (
           <Option key={o.id} label={o.name} on={mode === o.id} onPress={() => setMode(o.id)} style={{ padding: 16, gap: 2 }}>
-            <Text style={{ fontFamily: f.serif, fontSize: 22, color: c.ink }}>{o.name}</Text>
+            <Text style={{ fontFamily: f.display, fontSize: 18, color: c.ink }}>{o.name}</Text>
             <Text style={s.small}>{o.sub}</Text>
           </Option>
         ))}
@@ -152,15 +152,18 @@ export function Refer({ navigation }: P<'Refer'>) {
     <Screen footer={<Button label="Share my code" onPress={share} />}>
       <TopBar onBack={navigation.goBack} label="Invite a friend" />
       <Title sub="When a friend joins with your code, you both get a month free.">Share Musa, get a month free</Title>
-      <View style={{ borderRadius: 24, backgroundColor: c.ink, paddingVertical: 34, alignItems: 'center', gap: 8 }}>
-        <Text style={{ fontFamily: f.sans, fontSize: 11, letterSpacing: 3, textTransform: 'uppercase', color: c.sand }}>Your code</Text>
-        <Text selectable style={{ fontFamily: f.serifLight, fontSize: 40, letterSpacing: 6, color: c.cream }}>
-          {code}
-        </Text>
+      <View style={{ borderRadius: 14, overflow: 'hidden', backgroundColor: c.stone }}>
+        <Stripes height={22} />
+        <View style={{ paddingVertical: 30, alignItems: 'center', gap: 8 }}>
+          <Text style={s.eyebrow}>Your code</Text>
+          <Text selectable style={{ fontFamily: f.display, fontSize: 32, letterSpacing: 6, color: c.red }}>
+            {code}
+          </Text>
+        </View>
       </View>
       <View style={{ gap: 6 }}>
         <Text style={s.body}>How it works</Text>
-        <Text style={s.sub}>1. They download Musa and enters your code.</Text>
+        <Text style={s.sub}>1. They download Musa and enter your code.</Text>
         <Text style={s.sub}>2. When their free week ends and they stay, you both get a month free.</Text>
         <Text style={s.sub}>3. No limit. Five friends is five free months.</Text>
       </View>

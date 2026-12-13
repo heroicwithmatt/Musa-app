@@ -6,7 +6,7 @@ import type { Stack } from '../nav';
 import { useBrand } from '../state';
 import { c, f } from '../theme';
 import { SLOTS } from '../plan';
-import { Arch, Button, Field, Option, Progress, Screen, Title, Toggle, s, tap } from '../ui';
+import { Scene, Button, Field, Option, Progress, Screen, Title, Toggle, s, tap, Tag, Wordmark } from '../ui';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
 
@@ -28,7 +28,7 @@ function Step({ n, title, body, done }: { n: number; title: string; body: string
         <Text style={{ fontFamily: f.sans, fontSize: 13, color: done ? c.cream : c.ink }}>{done ? '✓' : n}</Text>
       </View>
       <View style={{ flex: 1, gap: 4 }}>
-        <Text style={{ fontFamily: f.serif, fontSize: 20, color: c.ink }}>{title}</Text>
+        <Text style={{ fontFamily: f.display, fontSize: 16, color: c.ink }}>{title}</Text>
         <Text style={s.sub}>{body}</Text>
       </View>
     </View>
@@ -103,7 +103,7 @@ export function Connect({ navigation }: P<'Connect'>) {
       {brand.igConnected ? (
         <View style={{ borderRadius: 18, backgroundColor: c.paper, padding: 16, gap: 4 }}>
           <Text style={s.eyebrow}>Connected</Text>
-          <Text style={{ fontFamily: f.serif, fontSize: 24, color: c.ink }}>@{handle}</Text>
+          <Text style={{ fontFamily: f.display, fontSize: 19, color: c.ink }}>@{handle}</Text>
           <Text style={s.small}>Preview only. The real login comes once Meta approves the app.</Text>
         </View>
       ) : (
@@ -176,7 +176,7 @@ export function Moments({ navigation }: P<'Moments'>) {
             </View>
           ) : (
             <View key={i} style={{ width: '32%', aspectRatio: 0.8 }}>
-              <Arch radius={12} inset={0.26} top={i % 2 ? c.sand : c.card} bottom={i % 3 ? c.stone : c.sand} />
+              <Scene radius={12} inset={0.26} top={i % 2 ? c.sand : c.card} bottom={i % 3 ? c.stone : c.sand} />
             </View>
           ),
         )}
@@ -221,9 +221,9 @@ export function Rhythm({ navigation }: P<'Rhythm'>) {
                   tap();
                   set({ days: brand.days.map((x, j) => (j === i ? !x : x)) });
                 }}
-                style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.ink : c.card }}
+                style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.sand : c.card, borderWidth: 1.5, borderColor: on ? c.ink : 'transparent' }}
               >
-                <Text style={{ fontFamily: f.sans, fontSize: 14, color: on ? c.cream : c.ink }}>{d}</Text>
+                <Text style={{ fontFamily: on ? f.sansSemi : f.sans, fontSize: 14, color: c.ink }}>{d}</Text>
               </Pressable>
             );
           })}
@@ -240,7 +240,7 @@ export function Rhythm({ navigation }: P<'Rhythm'>) {
               onPress={() => set({ perDay: n })}
               style={{ flex: 1, paddingVertical: 12, alignItems: 'center' }}
             >
-              <Text style={{ fontFamily: f.serif, fontSize: 24, color: c.ink }}>{n}</Text>
+              <Text style={{ fontFamily: f.display, fontSize: 19, color: c.ink }}>{n}</Text>
               <Text style={s.small}>{n === 1 ? 'post' : 'posts'}</Text>
             </Option>
           ))}
@@ -340,14 +340,14 @@ export function Plans({ navigation }: P<'Plans'>) {
       }
     >
       <View style={{ alignItems: 'center' }}>
-        <Text style={{ fontFamily: f.serifLight, fontSize: 28, letterSpacing: 7, paddingLeft: 7, color: c.ink }}>MUSA</Text>
+        <Wordmark size={26} />
       </View>
       <Title center sub="7 days free, then pick what suits you.">Your first week is on us</Title>
       <View style={{ gap: 12 }}>
         {plans.map((p) => {
           const on = brand.plan === p.id;
-          const dark = p.id === 'muse';
-          const fg = dark ? c.cream : c.ink;
+          const fg = c.ink;
+          const top = p.id === 'muse';
           return (
             <Option
               key={p.id}
@@ -358,22 +358,25 @@ export function Plans({ navigation }: P<'Plans'>) {
                 padding: 16,
                 paddingHorizontal: 18,
                 gap: 10,
-                borderRadius: 20,
-                backgroundColor: dark ? c.ink : c.card,
-                borderColor: on ? (dark ? c.clay : c.ink) : 'transparent',
+                borderRadius: 14,
+                backgroundColor: on ? c.stone : c.card,
+                borderColor: on ? c.ink : 'transparent',
               }}
             >
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
-                <Text style={{ fontFamily: dark ? f.serifItalic : f.serif, fontSize: 25, color: fg }}>{p.name}</Text>
+                <View style={{ gap: 6 }}>
+                  {top ? <Tag color={c.red}>Most loved</Tag> : null}
+                  <Text style={{ fontFamily: f.display, fontSize: 20, color: fg }}>{p.name}</Text>
+                </View>
                 <Text style={{ fontFamily: f.sans, fontSize: 15, color: fg }}>
                   {p.price}
-                  <Text style={{ fontSize: 12, color: dark ? c.sand : c.muted }}>{p.per}</Text>
+                  <Text style={{ fontSize: 12, color: c.muted }}>{p.per}</Text>
                 </Text>
               </View>
               <View style={{ gap: 4 }}>
                 {p.points.map((pt) => (
                   <View key={pt} style={{ flexDirection: 'row', gap: 10 }}>
-                    <Text style={{ color: c.clay }}>—</Text>
+                    <Text style={{ color: c.red }}>—</Text>
                     <Text style={{ fontFamily: f.sans, fontSize: 13, lineHeight: 18, color: fg }}>{pt}</Text>
                   </View>
                 ))}

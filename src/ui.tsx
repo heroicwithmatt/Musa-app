@@ -124,8 +124,8 @@ export function Progress({
       <View style={{ flex: 1, gap: 8 }}>
         <Text style={s.eyebrow}>{step && total ? `${label} · ${step} of ${total}` : label}</Text>
         {step && total ? (
-          <View style={{ height: 2, backgroundColor: c.line, borderRadius: 2 }}>
-            <Animated.View style={{ width, height: 2, backgroundColor: c.ink, borderRadius: 2 }} />
+          <View style={{ height: 3, backgroundColor: c.line, borderRadius: 2 }}>
+            <Animated.View style={{ width, height: 3, backgroundColor: c.red, borderRadius: 2 }} />
           </View>
         ) : null}
       </View>
@@ -157,9 +157,9 @@ export function Button({
 }) {
   const base: ViewStyle =
     variant === 'solid'
-      ? { backgroundColor: c.ink }
+      ? { backgroundColor: c.red }
       : variant === 'outline'
-        ? { borderWidth: 1, borderColor: c.ink }
+        ? { borderWidth: 1.5, borderColor: c.ink }
         : { paddingVertical: 8 };
   const color = variant === 'solid' ? c.cream : variant === 'outline' ? c.ink : c.muted;
   return (
@@ -180,7 +180,7 @@ export function Button({
         style={
           variant === 'text'
             ? { fontFamily: f.sans, fontSize: 14, color }
-            : { fontFamily: f.sans, fontSize: 13, letterSpacing: 3, textTransform: 'uppercase', color }
+            : { fontFamily: f.wideBold, fontSize: 12, letterSpacing: 2.5, textTransform: 'uppercase', color }
         }
       >
         {label}
@@ -204,11 +204,13 @@ export function Chip({ label, on, onPress }: { label: string; on: boolean; onPre
         minHeight: 44,
         justifyContent: 'center',
         borderRadius: 999,
-        backgroundColor: on ? c.ink : c.card,
+        borderWidth: 1.5,
+        borderColor: on ? c.ink : 'transparent',
+        backgroundColor: on ? c.sand : c.card,
         transform: [{ scale: pressed ? 0.96 : 1 }],
       })}
     >
-      <Text style={{ fontFamily: f.sans, fontSize: 14, color: on ? c.cream : c.ink }}>{label}</Text>
+      <Text style={{ fontFamily: on ? f.sansSemi : f.sans, fontSize: 14, color: c.ink }}>{label}</Text>
     </Pressable>
   );
 }
@@ -236,7 +238,7 @@ export function Option({
         onPress();
       }}
       style={({ pressed }) => [
-        { borderRadius: 18, backgroundColor: c.card, borderWidth: 1.5, borderColor: on ? c.ink : 'transparent' },
+        { borderRadius: 14, backgroundColor: on ? c.stone : c.card, borderWidth: 1.5, borderColor: on ? c.ink : 'transparent' },
         style,
         { transform: [{ scale: pressed ? 0.985 : 1 }] },
       ]}
@@ -282,7 +284,7 @@ export function Field({ label, ...props }: TextInputProps & { label: string }) {
     <View style={{ gap: 8 }}>
       <Text style={s.label}>{label}</Text>
       <TextInput
-        placeholderTextColor="#9C8E80"
+        placeholderTextColor="#9A8771"
         {...props}
         accessibilityLabel={label}
         style={[s.input, props.multiline && { minHeight: 96, textAlignVertical: 'top' }]}
@@ -291,60 +293,96 @@ export function Field({ label, ...props }: TextInputProps & { label: string }) {
   );
 }
 
-/** The Mediterranean arch used across the app in place of stock photos. */
-export function Arch({
+/** A Riviera scene used in place of stock photos: sky, a low sun and a band of sea. */
+export function Scene({
   height,
-  top = c.sand,
-  bottom = c.stone,
-  arch = c.emboss,
-  radius = 24,
+  top = c.stone,
+  bottom = c.sand,
+  arch = c.red,
+  radius = 14,
   inset = 0.2,
   children,
 }: {
   height?: number;
   top?: string;
   bottom?: string;
+  /** The sun's colour. */
   arch?: string;
   radius?: number;
+  /** How far the sun sits in from each side, 0 to 0.5. */
   inset?: number;
   children?: React.ReactNode;
 }) {
+  const side = `${Math.min(0.45, inset + 0.12) * 100}%` as const;
   return (
     <View style={{ height: height ?? '100%', borderRadius: radius, overflow: 'hidden', backgroundColor: top }}>
+      <View style={{ position: 'absolute', left: side, right: side, top: '30%', aspectRatio: 1, borderRadius: 999, backgroundColor: arch }} />
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '42%', backgroundColor: bottom }} />
-      <View
-        style={{
-          position: 'absolute',
-          left: `${inset * 100}%`,
-          right: `${inset * 100}%`,
-          top: '16%',
-          bottom: 0,
-          borderTopLeftRadius: 999,
-          borderTopRightRadius: 999,
-          backgroundColor: arch,
-        }}
-      />
       {children}
     </View>
   );
 }
 
-export function Wordmark({ size = 30, color = c.ink, emboss }: { size?: number; color?: string; emboss?: boolean }) {
+/** Beach club awning: tomato and cream bands. */
+export function Stripes({
+  height = 26,
+  band = 26,
+  a = c.red,
+  b = c.cream,
+  radius = 0,
+}: {
+  height?: number;
+  band?: number;
+  a?: string;
+  b?: string;
+  radius?: number;
+}) {
+  return (
+    <View
+      accessibilityElementsHidden
+      importantForAccessibility="no"
+      style={{ height, flexDirection: 'row', overflow: 'hidden', borderRadius: radius }}
+    >
+      {Array.from({ length: 40 }, (_, i) => (
+        <View key={i} style={{ width: band, height, backgroundColor: i % 2 ? b : a }} />
+      ))}
+    </View>
+  );
+}
+
+/** Round tomato badge with a cream M. */
+export function Badge({ size = 44, color = c.red, ink = c.cream }: { size?: number; color?: string; ink?: string }) {
+  return (
+    <View
+      accessibilityElementsHidden
+      importantForAccessibility="no"
+      style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: color, alignItems: 'center', justifyContent: 'center' }}
+    >
+      <Text style={{ fontFamily: f.display, fontSize: size * 0.46, color: ink }}>M</Text>
+    </View>
+  );
+}
+
+/** Small espresso caps tag, like POST CLUB. */
+export function Tag({ children, color = c.ink, ink = c.cream, center }: { children: string; color?: string; ink?: string; center?: boolean }) {
+  return (
+    <View style={{ alignSelf: center ? 'center' : 'flex-start', backgroundColor: color, borderRadius: 4, paddingHorizontal: 8, paddingVertical: 4 }}>
+      <Text style={{ fontFamily: f.wideBold, fontSize: 9, letterSpacing: 2, textTransform: 'uppercase', color: ink }}>
+        {children}
+      </Text>
+    </View>
+  );
+}
+
+export function Wordmark({ size = 30, color = c.red }: { size?: number; color?: string }) {
   const t: TextStyle = {
-    fontFamily: f.serifLight,
+    fontFamily: f.display,
     fontSize: size,
-    letterSpacing: size * 0.25,
-    paddingLeft: size * 0.25,
+    letterSpacing: size * 0.14,
+    paddingLeft: size * 0.14,
     color,
     textAlign: 'center',
   };
-  if (emboss) {
-    Object.assign(t, {
-      textShadowColor: 'rgba(110,90,70,0.35)',
-      textShadowOffset: { width: -1, height: -1 },
-      textShadowRadius: 1,
-    });
-  }
   return (
     <Text accessibilityRole="header" accessibilityLabel="Musa" style={t}>
       MUSA
@@ -353,18 +391,18 @@ export function Wordmark({ size = 30, color = c.ink, emboss }: { size?: number; 
 }
 
 export const s = StyleSheet.create({
-  eyebrow: { fontFamily: f.sans, fontSize: 11, letterSpacing: 3, textTransform: 'uppercase', color: c.muted },
-  h1: { fontFamily: f.serif, fontSize: 36, lineHeight: 38, color: c.ink },
-  h2: { fontFamily: f.serif, fontSize: 24, lineHeight: 28, color: c.ink },
-  sub: { fontFamily: f.sansLight, fontSize: 14, lineHeight: 21, color: c.muted },
+  eyebrow: { fontFamily: f.wide, fontSize: 10, letterSpacing: 2.5, textTransform: 'uppercase', color: c.soft },
+  h1: { fontFamily: f.display, fontSize: 30, lineHeight: 36, color: c.ink },
+  h2: { fontFamily: f.display, fontSize: 22, lineHeight: 26, color: c.ink },
+  sub: { fontFamily: f.sans, fontSize: 14, lineHeight: 21, color: c.muted },
   body: { fontFamily: f.sans, fontSize: 15, lineHeight: 22, color: c.ink },
   small: { fontFamily: f.sans, fontSize: 12, lineHeight: 17, color: c.muted },
-  label: { fontFamily: f.serif, fontSize: 22, lineHeight: 26, color: c.ink },
+  label: { fontFamily: f.display, fontSize: 19, lineHeight: 24, color: c.ink },
   input: {
     borderRadius: 16,
     borderWidth: 1,
     borderColor: c.line,
-    backgroundColor: c.paper,
+    backgroundColor: c.card,
     paddingHorizontal: 16,
     paddingVertical: 14,
     fontFamily: f.sans,

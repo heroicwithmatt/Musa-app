@@ -61,8 +61,8 @@ export function KnowMe({ navigation }: P<'KnowMe'>) {
           </Text>
           <Text style={s.small}>{pct < 25 ? 'Just getting started' : pct < 60 ? 'Your voice is taking shape' : pct < 100 ? 'Musa knows you well' : 'All done'}</Text>
         </View>
-        <View style={{ height: 2, backgroundColor: c.line, borderRadius: 2 }}>
-          <View style={{ width: `${pct}%`, height: 2, backgroundColor: c.ink, borderRadius: 2 }} />
+        <View style={{ height: 3, backgroundColor: c.line, borderRadius: 2 }}>
+          <View style={{ width: `${pct}%`, height: 3, backgroundColor: c.red, borderRadius: 2 }} />
         </View>
       </View>
 
@@ -72,20 +72,20 @@ export function KnowMe({ navigation }: P<'KnowMe'>) {
           tap();
           navigation.navigate('Talk');
         }}
-        style={{ borderRadius: 22, backgroundColor: c.ink, padding: 18, gap: 10 }}
+        style={{ borderRadius: 14, backgroundColor: c.stone, padding: 18, gap: 10 }}
       >
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-          <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.cream, alignItems: 'center', justifyContent: 'center' }}>
-            <Mic />
+          <View style={{ width: 44, height: 44, borderRadius: 22, backgroundColor: c.red, alignItems: 'center', justifyContent: 'center' }}>
+            <Mic color={c.cream} />
           </View>
           <View style={{ flex: 1, gap: 2 }}>
-            <Text style={{ fontFamily: f.serifItalic, fontSize: 24, color: c.cream }}>Talk to Musa</Text>
-            <Text style={{ fontFamily: f.sansLight, fontSize: 13, color: c.sand }}>
+            <Text style={{ fontFamily: f.display, fontSize: 19, color: c.ink }}>Talk to Musa</Text>
+            <Text style={{ fontFamily: f.sansLight, fontSize: 13, color: c.muted }}>
               Say or type anything about you. Musa picks out what matters.
             </Text>
           </View>
         </View>
-        <Text style={{ fontFamily: f.sans, fontSize: 11, letterSpacing: 2, textTransform: 'uppercase', color: c.clay }}>
+        <Text style={[s.eyebrow, { color: c.clay }]}>
           {muse ? 'Musa Muse · unlimited' : left > 0 ? `${left} of ${FREE_TALKS} free talks left` : 'Unlimited with Musa Muse'}
         </Text>
       </Pressable>
@@ -106,7 +106,7 @@ export function KnowMe({ navigation }: P<'KnowMe'>) {
             >
               <View style={{ flex: 1, gap: 2 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                  <Text style={{ fontFamily: f.serif, fontSize: 22, color: c.ink }}>{p.name}</Text>
+                  <Text style={{ fontFamily: f.display, fontSize: 18, color: c.ink }}>{p.name}</Text>
                   {p.deep ? (
                     <Text style={{ fontFamily: f.sans, fontSize: 10, letterSpacing: 2, textTransform: 'uppercase', color: c.clay }}>Deep</Text>
                   ) : null}
@@ -219,7 +219,7 @@ export function Talk({ navigation }: P<'Talk'>) {
           Go deeper with Muse
         </Title>
         <View style={{ borderRadius: 20, backgroundColor: c.card, padding: 18, gap: 6 }}>
-          <Text style={{ fontFamily: f.serifItalic, fontSize: 24, color: c.ink }}>Musa Muse</Text>
+          <Text style={{ fontFamily: f.display, fontSize: 19, color: c.ink }}>Musa Muse</Text>
           <Text style={s.body}>$59.99 a month</Text>
           <Text style={s.small}>Unlimited talks, more posts a day, trial reels and priority edits.</Text>
         </View>
@@ -286,7 +286,7 @@ export function Talk({ navigation }: P<'Talk'>) {
         accessibilityRole="button"
         accessibilityLabel="Hold to talk"
         onPress={tap}
-        style={{ alignSelf: 'center', width: 96, height: 96, borderRadius: 48, backgroundColor: c.ink, alignItems: 'center', justifyContent: 'center' }}
+        style={{ alignSelf: 'center', width: 96, height: 96, borderRadius: 48, backgroundColor: c.red, alignItems: 'center', justifyContent: 'center' }}
       >
         <Mic color={c.cream} />
       </Pressable>
