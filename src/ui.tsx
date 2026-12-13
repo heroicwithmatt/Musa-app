@@ -414,7 +414,7 @@ export function Badge({ size = 44, color = c.red, ink = c.cream }: { size?: numb
       importantForAccessibility="no"
       style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: color, alignItems: 'center', justifyContent: 'center' }}
     >
-      <Text style={{ fontFamily: f.display, fontSize: size * 0.46, color: ink }}>M</Text>
+      <Text style={{ fontFamily: f.mark, fontSize: size * 0.46, color: ink }}>M</Text>
     </View>
   );
 }
@@ -432,7 +432,7 @@ export function Tag({ children, color = c.ink, ink = c.cream, center }: { childr
 
 export function Wordmark({ size = 30, color = c.ink }: { size?: number; color?: string }) {
   const t: TextStyle = {
-    fontFamily: f.display,
+    fontFamily: f.mark,
     fontSize: size,
     letterSpacing: size >= 40 ? -1.5 : -0.8,
     color,
@@ -447,8 +447,8 @@ export function Wordmark({ size = 30, color = c.ink }: { size?: number; color?: 
 
 export const s = StyleSheet.create({
   eyebrow: { fontFamily: f.wide, fontSize: 11, letterSpacing: 1, textTransform: 'uppercase', color: c.soft },
-  h1: { fontFamily: f.display, fontSize: 32, lineHeight: 35, letterSpacing: -1, color: c.ink },
-  h2: { fontFamily: f.display, fontSize: 22, lineHeight: 26, letterSpacing: -0.5, color: c.ink },
+  h1: { fontFamily: f.display, fontSize: 32, lineHeight: 36, letterSpacing: -0.6, color: c.ink },
+  h2: { fontFamily: f.display, fontSize: 22, lineHeight: 27, letterSpacing: -0.3, color: c.ink },
   sub: { fontFamily: f.sans, fontSize: 14, lineHeight: 21, color: c.muted },
   body: { fontFamily: f.sans, fontSize: 15, lineHeight: 22, color: c.ink },
   small: { fontFamily: f.sans, fontSize: 12, lineHeight: 17, color: c.muted },

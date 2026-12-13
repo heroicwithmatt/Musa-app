@@ -297,7 +297,7 @@ export function Approve({ navigation }: P<'Approve'>) {
                   {current.kind === 'Trial reel' ? 'Trial reel · non-followers' : current.kind}
                 </Text>
               </View>
-              <PostText text={current.hook} size={Math.round((Math.min(width, 430) - 48) * 0.055)} family={font.family} y={0.4} />
+              <PostText text={current.hook} size={Math.round((Math.min(width, 430) - 48) * 0.055)} family={font.family} y={brand.moments.some((m) => m.type === 'image') ? 0.4 : (sample(i).y ?? 0.4)} />
               <Mark on={tickOn} kind="tick" />
               <Mark on={crossOn} kind="cross" />
               <View style={{ position: 'absolute', left: 14, right: 14, bottom: 14, padding: 14, paddingHorizontal: 16, borderRadius: 18, backgroundColor: 'rgba(247,242,234,0.92)', gap: 8 }}>

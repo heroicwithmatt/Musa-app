@@ -21,7 +21,9 @@ export const f = {
   serif: 'InterTight_800ExtraBold',
   serifMedium: 'InterTight_800ExtraBold',
   serifItalic: 'InterTight_800ExtraBold',
-  display: 'InterTight_800ExtraBold',
+  // Headlines in semibold, softer than the 800 wordmark (Matt: app read a tad too masculine).
+  display: 'InterTight_600SemiBold',
+  mark: 'InterTight_800ExtraBold',
   sansLight: 'InterTight_400Regular',
   sans: 'InterTight_400Regular',
   sansMedium: 'InterTight_500Medium',

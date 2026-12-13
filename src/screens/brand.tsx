@@ -24,7 +24,7 @@ export function Welcome({ navigation }: P<'Welcome'>) {
       <View style={{ flex: 1, justifyContent: 'center', gap: 32 }}>
         <View style={{ alignItems: 'center', gap: 10 }}>
           <Wordmark size={56} />
-          <Text style={{ fontFamily: f.display, fontSize: 22, letterSpacing: -0.6, color: c.ink, textAlign: 'center' }}>The Instagram team you never hired.</Text>
+          <Text style={{ fontFamily: f.display, fontSize: 22, letterSpacing: -0.3, color: c.ink, textAlign: 'center' }}>The Instagram team you never hired.</Text>
         </View>
         <View style={{ borderRadius: 18, backgroundColor: c.card, borderWidth: 1, borderColor: c.line, padding: 16, gap: 4 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
