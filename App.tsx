@@ -16,7 +16,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
 import React from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import type { Stack as S } from './src/nav';
 import { About, Aesthetic, Feel, Fonts, Palette, Picture, Reveal, Welcome } from './src/screens/brand';
@@ -91,7 +91,12 @@ export default function App() {
     <SafeAreaProvider>
       <BrandProvider>
         <StatusBar style="dark" />
-        <Root />
+        {/* On a wide browser window, keep the app at phone width in the middle. */}
+        <View style={{ flex: 1, backgroundColor: Platform.OS === 'web' ? c.stone : c.bg }}>
+          <View style={{ flex: 1, width: '100%', maxWidth: Platform.OS === 'web' ? 440 : undefined, alignSelf: 'center', overflow: 'hidden' }}>
+            <Root />
+          </View>
+        </View>
       </BrandProvider>
     </SafeAreaProvider>
   );
