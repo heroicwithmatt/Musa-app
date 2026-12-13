@@ -6,7 +6,7 @@ import type { Stack } from '../nav';
 import { Brand, useBrand } from '../state';
 import { c, f, palettes } from '../theme';
 import * as ImagePicker from 'expo-image-picker';
-import { Arch, BackIcon, Button, Screen, s, tap, useAnim } from '../ui';
+import { Arch, BackIcon, Button, Rise, Screen, buzz, s, tap, useAnim } from '../ui';
 import { fonts } from './brand';
 import { Post, clipIndex, resetPlan, usePlan } from '../plan';
 import { answeredCount } from './knowme';
@@ -212,7 +212,7 @@ export function Approve({ navigation }: P<'Approve'>) {
   const decide = (status: 'approved' | 'redo') => {
     if (!current || busy.current) return;
     busy.current = true;
-    tap();
+    buzz(status === 'approved' ? 'success' : 'soft');
     const dir = status === 'approved' ? 1 : -1;
     Animated.sequence([
       Animated.timing(x, { toValue: dir * 150, duration: 160, useNativeDriver: false }),
@@ -222,7 +222,6 @@ export function Approve({ navigation }: P<'Approve'>) {
       busy.current = false;
       x.setValue(0);
       update(current.id, status);
-      if (status === 'approved' && queue.length === 1) navigation.goBack();
     });
   };
 
@@ -261,7 +260,7 @@ export function Approve({ navigation }: P<'Approve'>) {
           <BackIcon />
         </Pressable>
         <Text style={s.eyebrow}>
-          Post {Math.min(done + 1, posts.length)} of {posts.length}
+          {current ? `Post ${Math.min(done + 1, posts.length)} of ${posts.length}` : "All approved"}
         </Text>
         <View style={{ width: 44 }} />
       </View>
@@ -330,10 +329,7 @@ export function Approve({ navigation }: P<'Approve'>) {
           </View>
         </>
       ) : (
-        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 }}>
-          <Text style={{ fontFamily: f.serifItalic, fontSize: 34, color: c.ink }}>All done.</Text>
-          <Button label="Back to my week" onPress={navigation.goBack} />
-        </View>
+        <Scheduled count={posts.length} onDone={navigation.goBack} />
       )}
     </Screen>
   );
@@ -471,5 +467,42 @@ function KnowMeHero({ onPress }: { onPress: () => void }) {
         </Text>
       </View>
     </Pressable>
+  );
+}
+
+/** The payoff: a whole week handled. An arch rises, the line lands, then she can go. */
+function Scheduled({ count, onDone }: { count: number; onDone: () => void }) {
+  const { brand } = useBrand();
+  const pal = palettes.find((p) => p.id === brand.palette) ?? palettes[0];
+  const grow = useAnim(0);
+  useEffect(() => {
+    buzz('success');
+    Animated.spring(grow, { toValue: 1, friction: 7, tension: 40, useNativeDriver: false }).start();
+  }, [grow]);
+  const h = grow.interpolate({ inputRange: [0, 1], outputRange: [0, 220] });
+  return (
+    <View style={{ flex: 1, justifyContent: 'center', gap: 28 }}>
+      <View style={{ height: 240, alignItems: 'center', justifyContent: 'flex-end' }}>
+        <Animated.View
+          style={{ width: 170, height: h, borderTopLeftRadius: 85, borderTopRightRadius: 85, backgroundColor: pal.colors[1], alignItems: 'center', justifyContent: 'center' }}
+        >
+          <Svg width={56} height={56} viewBox="0 0 24 24" fill="none" stroke={c.ink} strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+            <Path d="M5 12.5l4.5 4.5L19 7.5" />
+          </Svg>
+        </Animated.View>
+        <View style={{ width: 240, height: 1, backgroundColor: c.line }} />
+      </View>
+      <Rise delay={500} style={{ alignItems: 'center', gap: 8 }}>
+        <Text accessibilityRole="header" style={{ fontFamily: f.serifItalic, fontSize: 40, color: c.ink }}>
+          Week scheduled.
+        </Text>
+        <Text style={[s.sub, { textAlign: 'center', fontSize: 15 }]}>
+          {count} posts, ready to go out at the right times.{'\n'}Go live your life. Musa has it from here.
+        </Text>
+      </Rise>
+      <Rise delay={900}>
+        <Button label="Back to my week" onPress={onDone} />
+      </Rise>
+    </View>
   );
 }

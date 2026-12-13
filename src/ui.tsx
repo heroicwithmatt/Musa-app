@@ -1,6 +1,7 @@
 import * as Haptics from 'expo-haptics';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
+  AccessibilityInfo,
   Animated,
   Platform,
   Pressable,
@@ -27,6 +28,27 @@ export const tap = () => {
   if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
 };
 
+export const buzz = (kind: 'success' | 'soft') => {
+  if (Platform.OS === 'web') return;
+  if (kind === 'success') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+  else Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+};
+
+let reduceMotion = false;
+AccessibilityInfo.isReduceMotionEnabled?.()
+  .then((v) => (reduceMotion = v))
+  .catch(() => {});
+
+/** Content settles in: a short fade and lift, skipped when Reduce Motion is on. */
+export function Rise({ children, delay = 0, style }: { children: React.ReactNode; delay?: number; style?: ViewStyle }) {
+  const v = useAnim(reduceMotion ? 1 : 0);
+  useEffect(() => {
+    Animated.timing(v, { toValue: 1, duration: 420, delay, useNativeDriver: Platform.OS !== 'web' }).start();
+  }, [v, delay]);
+  const y = v.interpolate({ inputRange: [0, 1], outputRange: [10, 0] });
+  return <Animated.View style={[{ opacity: v, transform: [{ translateY: y }] }, style]}>{children}</Animated.View>;
+}
+
 export function Screen({
   children,
   footer,
@@ -43,14 +65,13 @@ export function Screen({
   return (
     <View style={{ flex: 1, backgroundColor: bg }}>
       {scroll ? (
-        <ScrollView
-          contentContainerStyle={[pad, { gap: 22, paddingBottom: 24 }]}
-          keyboardShouldPersistTaps="handled"
-        >
-          {children}
+        <ScrollView contentContainerStyle={[pad, { paddingBottom: 24 }]} keyboardShouldPersistTaps="handled">
+          <Rise style={{ gap: 22 }}>{children}</Rise>
         </ScrollView>
       ) : (
-        <View style={[pad, { flex: 1, gap: 22 }]}>{children}</View>
+        <View style={[pad, { flex: 1 }]}>
+          <Rise style={{ flex: 1, gap: 22 }}>{children}</Rise>
+        </View>
       )}
       {footer ? (
         <View style={{ paddingHorizontal: 24, paddingTop: 8, paddingBottom: inset.bottom + 20, gap: 12 }}>
@@ -80,7 +101,13 @@ export function Progress({
   total?: number;
   onBack?: () => void;
 }) {
-  const pct = step && total ? `${Math.round((step / total) * 100)}%` : '0%';
+  const to = step && total ? step / total : 0;
+  const from = step && total ? Math.max(0, (step - 1) / total) : 0;
+  const w = useAnim(reduceMotion ? to : from);
+  useEffect(() => {
+    Animated.timing(w, { toValue: to, duration: 500, useNativeDriver: false }).start();
+  }, [w, to]);
+  const width = w.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] });
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
       {onBack ? (
@@ -98,7 +125,7 @@ export function Progress({
         <Text style={s.eyebrow}>{step && total ? `${label} · ${step} of ${total}` : label}</Text>
         {step && total ? (
           <View style={{ height: 2, backgroundColor: c.line, borderRadius: 2 }}>
-            <View style={{ width: pct as any, height: 2, backgroundColor: c.ink, borderRadius: 2 }} />
+            <Animated.View style={{ width, height: 2, backgroundColor: c.ink, borderRadius: 2 }} />
           </View>
         ) : null}
       </View>
@@ -146,7 +173,7 @@ export function Button({
       style={({ pressed }) => [
         { borderRadius: 999, paddingVertical: 16, alignItems: 'center', justifyContent: 'center' },
         base,
-        { opacity: disabled ? 0.4 : pressed ? 0.8 : 1 },
+        { opacity: disabled ? 0.4 : pressed ? 0.85 : 1, transform: [{ scale: pressed && !disabled ? 0.98 : 1 }] },
       ]}
     >
       <Text
@@ -171,14 +198,15 @@ export function Chip({ label, on, onPress }: { label: string; on: boolean; onPre
         tap();
         onPress();
       }}
-      style={{
+      style={({ pressed }) => ({
         paddingVertical: 10,
         paddingHorizontal: 16,
         minHeight: 44,
         justifyContent: 'center',
         borderRadius: 999,
         backgroundColor: on ? c.ink : c.card,
-      }}
+        transform: [{ scale: pressed ? 0.96 : 1 }],
+      })}
     >
       <Text style={{ fontFamily: f.sans, fontSize: 14, color: on ? c.cream : c.ink }}>{label}</Text>
     </Pressable>
@@ -207,9 +235,10 @@ export function Option({
         tap();
         onPress();
       }}
-      style={[
+      style={({ pressed }) => [
         { borderRadius: 18, backgroundColor: c.card, borderWidth: 1.5, borderColor: on ? c.ink : 'transparent' },
         style,
+        { transform: [{ scale: pressed ? 0.985 : 1 }] },
       ]}
     >
       {children}

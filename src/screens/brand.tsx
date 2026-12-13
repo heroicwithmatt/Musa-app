@@ -4,7 +4,7 @@ import { Pressable, Text, View } from 'react-native';
 import type { Stack } from '../nav';
 import { useBrand } from '../state';
 import { c, f, palettes } from '../theme';
-import { Arch, Button, Chip, Field, Option, Progress, Screen, Title, Wordmark, s, tap } from '../ui';
+import { Arch, Button, Chip, Field, Option, Progress, Rise, Screen, Title, Wordmark, s, tap } from '../ui';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
 const TOTAL = 6;
@@ -287,12 +287,16 @@ export function About({ navigation }: P<'About'>) {
   );
 }
 
+let rowN = 0;
 function Row({ k, children }: { k: string; children: React.ReactNode }) {
+  const [delay] = useState(() => 250 + (rowN++ % 6) * 110);
   return (
+    <Rise delay={delay}>
     <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 16, paddingVertical: 10, borderTopWidth: 1, borderColor: c.line }}>
       <Text style={[s.eyebrow, { letterSpacing: 2 }]}>{k}</Text>
       <View style={{ flex: 1, alignItems: 'flex-end' }}>{children}</View>
     </View>
+    </Rise>
   );
 }
 
