@@ -218,6 +218,64 @@ export function Chip({ label, on, onPress }: { label: string; on: boolean; onPre
   );
 }
 
+/** "Add your own" chip: opens a small field so any question can take a custom answer. */
+export function AddOwn({ onAdd, placeholder = 'Type your answer' }: { onAdd: (v: string) => void; placeholder?: string }) {
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState('');
+  const done = () => {
+    const v = text.trim();
+    if (v) onAdd(v.charAt(0).toUpperCase() + v.slice(1));
+    setText('');
+    setOpen(false);
+  };
+  if (!open) {
+    return (
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => {
+          tap();
+          setOpen(true);
+        }}
+        style={({ pressed }) => ({
+          paddingVertical: 10,
+          paddingHorizontal: 16,
+          minHeight: 44,
+          justifyContent: 'center',
+          borderRadius: 999,
+          borderWidth: 1,
+          borderStyle: 'dashed',
+          borderColor: c.clay,
+          transform: [{ scale: pressed ? 0.96 : 1 }],
+        })}
+      >
+        <Text style={{ fontFamily: f.sansMedium, fontSize: 14, color: c.muted }}>+ Add your own</Text>
+      </Pressable>
+    );
+  }
+  return (
+    <View style={{ width: '100%', flexDirection: 'row', gap: 8, alignItems: 'center' }}>
+      <TextInput
+        autoFocus
+        value={text}
+        onChangeText={setText}
+        onSubmitEditing={done}
+        returnKeyType="done"
+        placeholder={placeholder}
+        placeholderTextColor="#9A9289"
+        accessibilityLabel="Your own answer"
+        style={[s.input, { flex: 1, borderRadius: 999, paddingVertical: 11 }]}
+      />
+      <Pressable
+        accessibilityRole="button"
+        onPress={done}
+        style={{ minHeight: 44, paddingHorizontal: 18, borderRadius: 999, backgroundColor: c.ink, justifyContent: 'center' }}
+      >
+        <Text style={{ fontFamily: f.wideBold, fontSize: 14, color: c.cream }}>{text.trim() ? 'Add' : 'Close'}</Text>
+      </Pressable>
+    </View>
+  );
+}
+
 export function Option({
   on,
   onPress,

@@ -5,12 +5,12 @@ import { Image, Pressable, Text, View } from 'react-native';
 import type { Stack } from '../nav';
 import { useBrand } from '../state';
 import { c, f } from '../theme';
-import { SLOTS } from '../plan';
+import { BASE_MAX_PER_DAY, KINDS, SLOTS } from '../plan';
 import { Scene, Button, Field, Option, Progress, Screen, Title, Toggle, s, tap, Tag, Wordmark } from '../ui';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
 
-function Step({ n, title, body, done }: { n: number; title: string; body: string; done?: boolean }) {
+function Step({ n, title, body, done, onHow }: { n: number; title: string; body: string; done?: boolean; onHow?: () => void }) {
   return (
     <View style={{ flexDirection: 'row', gap: 14, paddingVertical: 14, borderTopWidth: 1, borderColor: c.line }}>
       <View
@@ -30,6 +30,19 @@ function Step({ n, title, body, done }: { n: number; title: string; body: string
       <View style={{ flex: 1, gap: 4 }}>
         <Text style={{ fontFamily: f.display, fontSize: 16, letterSpacing: -0.4, color: c.ink }}>{title}</Text>
         <Text style={s.sub}>{body}</Text>
+        {onHow ? (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => {
+              tap();
+              onHow();
+            }}
+            hitSlop={8}
+            style={{ alignSelf: 'flex-start', marginTop: 6, paddingVertical: 7, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, borderColor: c.ink }}
+          >
+            <Text style={{ fontFamily: f.wideBold, fontSize: 13, color: c.ink }}>Show me how</Text>
+          </Pressable>
+        ) : null}
       </View>
     </View>
   );
@@ -75,29 +88,49 @@ export function Connect({ navigation }: P<'Connect'>) {
       }
     >
       <Progress label="Set up" step={1} total={3} onBack={navigation.goBack} />
-      <Title sub="Musa posts for you, so it needs to be linked to your Instagram. It takes about five minutes, once.">
+      <Title sub="So Musa can post for you, your Instagram needs to be a free Creator account linked to a Facebook Page. Three steps, about five minutes, and you only do it once.">
         Connect Instagram
       </Title>
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => {
+          tap();
+          navigation.navigate('Guide', { part: 1 });
+        }}
+        style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 18, backgroundColor: c.card, borderWidth: 1, borderColor: c.line, padding: 16, transform: [{ scale: pressed ? 0.98 : 1 }] })}
+      >
+        <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: c.red, alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontFamily: f.wideBold, fontSize: 18, color: c.cream }}>?</Text>
+        </View>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text style={{ fontFamily: f.display, fontSize: 16, letterSpacing: -0.4, color: c.ink }}>How to, step by step</Text>
+          <Text style={s.small}>8 quick screens showing exactly where to tap.</Text>
+        </View>
+        <Text style={{ fontFamily: f.sansSemi, fontSize: 18, color: c.ink }}>›</Text>
+      </Pressable>
       <View>
         <Step
           n={1}
           done={creator}
-          title="Switch to a Creator account"
-          body="In Instagram, go to Settings, then Account type and tools, then Switch to professional account. Pick Creator. It's free and you can switch back."
+          title="Make your Instagram a Creator account"
+          body="In Instagram: tap your photo, then the three lines top right, then Account type and tools, then Switch to professional account. Choose Creator. It's free, nothing changes for your followers, and you can switch back."
+          onHow={() => navigation.navigate('Guide', { part: 1 })}
         />
         <Check on={creator} flip={() => setCreator(!creator)} label="Done, I'm on a Creator account" />
         <Step
           n={2}
           done={page}
           title="Link a Facebook Page"
-          body="Instagram's posting tools work through a Facebook Page. In Instagram, tap Edit profile, then Page, then Connect or Create. A brand new Page is fine, nobody needs to see it."
+          body="Instagram only lets apps post through a Facebook Page. In Instagram: tap Edit profile, then Page, then pick your Page or Create Facebook Page. A new, empty Page is fine. Nobody needs to see it."
+          onHow={() => navigation.navigate('Guide', { part: 2 })}
         />
         <Check on={page} flip={() => setPage(!page)} label="Done, my Page is linked" />
         <Step
           n={3}
           done={brand.igConnected}
-          title="Log in with Facebook once"
-          body="This is how Musa gets permission to post and add music to your reels. Musa never sees your password, and you can disconnect any time."
+          title="Tap Continue with Facebook"
+          body="Log in, pick your Page and Instagram account, and allow everything Musa asks for. That's how Musa can post and add music to your reels. Musa never sees your password, and you can disconnect any time."
+          onHow={() => navigation.navigate('Guide', { part: 3 })}
         />
       </View>
       {brand.igConnected ? (
@@ -237,21 +270,49 @@ export function Rhythm({ navigation }: P<'Rhythm'>) {
               key={n}
               label={`${n} a day`}
               on={brand.perDay === n}
-              onPress={() => set({ perDay: n })}
+              onPress={() => set(n > BASE_MAX_PER_DAY ? { perDay: n, plan: 'muse' } : { perDay: n })}
               style={{ flex: 1, paddingVertical: 12, alignItems: 'center' }}
             >
               <Text style={{ fontFamily: f.display, fontSize: 19, letterSpacing: -0.4, color: c.ink }}>{n}</Text>
               <Text style={s.small}>{n === 1 ? 'post' : 'posts'}</Text>
+              {n > BASE_MAX_PER_DAY ? <Text style={[s.small, { fontSize: 10, color: c.red, fontFamily: f.sansSemi }]}>Muse</Text> : null}
             </Option>
           ))}
         </View>
-        <View style={{ gap: 6, paddingTop: 4 }}>
-          {SLOTS.slice(0, brand.perDay).map((sl) => (
-            <View key={sl.time} style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-              <Text style={[s.body, { fontSize: 14 }]}>{sl.time}</Text>
-              <Text style={s.small}>{sl.kind}</Text>
-            </View>
-          ))}
+        <Text style={s.small}>Musa posts up to {BASE_MAX_PER_DAY} a day. Musa Muse goes up to 4.</Text>
+        <View style={{ gap: 12, paddingTop: 4 }}>
+          <Text style={s.eyebrow}>What each post is</Text>
+          {SLOTS.slice(0, brand.perDay).map((sl, k) => {
+            const kind = brand.slotKinds[k] ?? sl.kind;
+            return (
+              <View key={sl.time} style={{ gap: 8 }}>
+                <Text style={[s.body, { fontSize: 14, fontFamily: f.sansSemi }]}>Post {k + 1} · {sl.time}</Text>
+                <View style={{ flexDirection: 'row', gap: 6 }}>
+                  {KINDS.map((kd) => {
+                    const on = kind === kd;
+                    return (
+                      <Pressable
+                        key={kd}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: on }}
+                        onPress={() => {
+                          tap();
+                          const next = [...brand.slotKinds];
+                          next[k] = kd;
+                          set({ slotKinds: next });
+                        }}
+                        style={{ flex: 1, minHeight: 40, borderRadius: 999, borderWidth: 1, borderColor: on ? c.ink : c.line, backgroundColor: on ? c.sand : c.card, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6 }}
+                      >
+                        <Text numberOfLines={1} adjustsFontSizeToFit style={{ fontFamily: on ? f.sansSemi : f.sans, fontSize: 13, color: c.ink }}>
+                          {kd === 'Image with text' ? 'Image + text' : kd}
+                        </Text>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              </View>
+            );
+          })}
         </View>
       </View>
       <View>
@@ -303,7 +364,7 @@ const plans = [
     name: 'Musa',
     price: '$29.99',
     per: ' / month',
-    points: ['Brand builder and weekly plan', 'Edits, captions and trending audio', 'Auto posting and weekly report'],
+    points: ['Up to 2 posts a day', 'Brand builder and weekly plan', 'Edits, captions and trending audio', 'Auto posting and weekly report'],
   },
   {
     id: 'musaYear' as const,
@@ -317,7 +378,7 @@ const plans = [
     name: 'Musa Muse',
     price: '$59.99',
     per: ' / month',
-    points: ['Everything in Musa', 'More posts a day', 'Trial reels to reach new people', 'Priority edits'],
+    points: ['Everything in Musa', 'Up to 4 posts a day', 'Trial reels to reach new people', 'Priority edits'],
   },
 ];
 
@@ -353,7 +414,7 @@ export function Plans({ navigation }: P<'Plans'>) {
               key={p.id}
               label={p.name}
               on={on}
-              onPress={() => set({ plan: p.id })}
+              onPress={() => set(p.id === 'muse' ? { plan: p.id } : { plan: p.id, perDay: Math.min(brand.perDay, BASE_MAX_PER_DAY) })}
               style={{
                 padding: 16,
                 paddingHorizontal: 18,

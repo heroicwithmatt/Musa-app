@@ -21,4 +21,5 @@ export type Stack = {
   Away: undefined;
   Refer: undefined;
   Settings: undefined;
+  Guide: { part?: 1 | 2 | 3 } | undefined;
 };

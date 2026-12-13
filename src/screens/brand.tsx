@@ -4,7 +4,7 @@ import { Pressable, Text, View } from 'react-native';
 import type { Stack } from '../nav';
 import { useBrand } from '../state';
 import { c, f, palettes } from '../theme';
-import { Button, Chip, Field, Option, Progress, Rise, Scene, Screen, Title, Wordmark, s, tap } from '../ui';
+import { AddOwn, Button, Chip, Field, Option, Progress, Rise, Scene, Screen, Title, Wordmark, s, tap } from '../ui';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
 const TOTAL = 6;
@@ -89,6 +89,12 @@ export function Aesthetic({ navigation }: P<'Aesthetic'>) {
             </Text>
           </Option>
         ))}
+      </View>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+        {brand.aesthetic && !aesthetics.some((a) => a.name === brand.aesthetic) ? (
+          <Chip label={brand.aesthetic} on onPress={() => set({ aesthetic: '' })} />
+        ) : null}
+        <AddOwn placeholder="Describe your aesthetic" onAdd={(v) => set({ aesthetic: v })} />
       </View>
     </Screen>
   );
@@ -187,9 +193,10 @@ export function Feel({ navigation }: P<'Feel'>) {
       <Progress label="Build your brand" step={4} total={TOTAL} onBack={navigation.goBack} />
       <Title sub="Pick three words.">How should your page feel?</Title>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-        {feels.map((w) => (
+        {[...feels, ...brand.feel.filter((w) => !feels.includes(w))].map((w) => (
           <Chip key={w} label={w} on={brand.feel.includes(w)} onPress={() => toggle(w)} />
         ))}
+        <AddOwn placeholder="Your own word" onAdd={(w) => !brand.feel.includes(w) && toggle(w)} />
       </View>
       <Field
         label="What do you want people to feel or learn from you?"
@@ -234,9 +241,10 @@ export function Picture({ navigation }: P<'Picture'>) {
       <View style={{ gap: 12 }}>
         <Text style={s.label}>{q.q}</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {q.options.map((o) => (
+          {[...q.options, ...(brand.picture[q.key] && !q.options.includes(brand.picture[q.key]) ? [brand.picture[q.key]] : [])].map((o) => (
             <Chip key={o} label={o} on={brand.picture[q.key] === o} onPress={() => pick(o)} />
           ))}
+          <AddOwn key={q.key} onAdd={pick} />
         </View>
       </View>
       <View style={{ gap: 10 }}>
@@ -273,7 +281,13 @@ export function Picture({ navigation }: P<'Picture'>) {
   );
 }
 
-const niches = ['Slow living', 'Fashion', 'Beauty', 'Fitness', 'Travel', 'Food', 'Day in the life'];
+const niches = [
+  'Lifestyle', 'Slow living', 'Day in the life', 'Fashion', 'Menswear', 'Streetwear', 'Sneakers', 'Beauty', 'Makeup', 'Skincare',
+  'Grooming', 'Hair', 'Nails', 'Fitness', 'Gym and lifting', 'Running', 'Pilates and yoga', 'Martial arts', 'Wellness', 'Mental health',
+  'Food', 'Cooking', 'Coffee', 'Travel', 'Vanlife', 'Outdoors', 'Surf', 'Home and interiors', 'DIY and renovation', 'Plants and garden',
+  'Parenting', 'Pets', 'Cars', 'Motorbikes', 'Gaming', 'Tech', 'Sport', 'Music', 'Art and design', 'Photography', 'Comedy',
+  'Books', 'Study and uni', 'Career', 'Business', 'Money and investing', 'Small business', 'Weddings', 'Faith', 'Sustainability',
+];
 
 export function About({ navigation }: P<'About'>) {
   const { brand, set } = useBrand();
@@ -287,9 +301,10 @@ export function About({ navigation }: P<'About'>) {
       <View style={{ gap: 10 }}>
         <Text style={s.label}>What do you post about?</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {niches.map((n) => (
+          {[...niches, ...(brand.niche && !niches.includes(brand.niche) ? [brand.niche] : [])].map((n) => (
             <Chip key={n} label={n} on={brand.niche === n} onPress={() => set({ niche: n })} />
           ))}
+          <AddOwn placeholder="What you post about" onAdd={(n) => set({ niche: n })} />
         </View>
       </View>
       <Field label="Where you're based" value={brand.city} onChangeText={(city) => set({ city })} placeholder="Gold Coast" />

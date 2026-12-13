@@ -20,6 +20,8 @@ export type Brand = {
   days: boolean[];
   perDay: number;
   bestTimes: boolean;
+  /** Post type for each daily slot, in time order. */
+  slotKinds: string[];
   autoPost: boolean;
   trialReels: boolean;
   plan: 'musa' | 'musaYear' | 'muse';
@@ -50,6 +52,7 @@ export const initialBrand: Brand = {
   days: [true, true, true, true, true, true, true],
   perDay: 2,
   bestTimes: true,
+  slotKinds: ['Carousel', 'Reel', 'Image with text', 'Reel'],
   autoPost: true,
   trialReels: true,
   plan: 'musa',

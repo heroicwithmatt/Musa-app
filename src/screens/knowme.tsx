@@ -6,7 +6,7 @@ import type { Stack } from '../nav';
 import { packs, totalQuestions } from '../questions';
 import { useBrand } from '../state';
 import { c, f } from '../theme';
-import { BackIcon, Button, Chip, Field, Progress, Screen, Title, s, tap } from '../ui';
+import { AddOwn, BackIcon, Button, Chip, Field, Progress, Screen, Title, s, tap } from '../ui';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
 export const FREE_TALKS = 3;
@@ -177,9 +177,10 @@ export function KnowPack({ navigation, route }: P<'KnowPack'>) {
       ) : null}
       <Title sub={q.sub ?? (q.multi ? 'Pick as many as feel true.' : 'Pick the one that feels most true.')}>{q.q}</Title>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-        {options.map((o) => (
+        {[...options, ...picked.filter((o) => !options.includes(o))].map((o) => (
           <Chip key={o} label={o} on={picked.includes(o)} onPress={() => toggle(o)} />
         ))}
+        <AddOwn key={key} onAdd={(v) => !picked.includes(v) && toggle(v)} />
       </View>
     </Screen>
   );

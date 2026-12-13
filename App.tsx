@@ -22,6 +22,7 @@ import type { Stack as S } from './src/nav';
 import { About, Aesthetic, Feel, Fonts, Palette, Picture, Reveal, Welcome } from './src/screens/brand';
 import { Connect, Moments, Plans, Rhythm } from './src/screens/setup';
 import { Edit } from './src/screens/edit';
+import { Guide } from './src/screens/guide';
 import { KnowMe, KnowPack, Talk } from './src/screens/knowme';
 import { Away, FirstPost, Refer, Settings } from './src/screens/more';
 import { Approve, Week } from './src/screens/week';
@@ -62,6 +63,7 @@ function Root() {
         <Stack.Screen name="Away" component={Away} />
         <Stack.Screen name="Refer" component={Refer} />
         <Stack.Screen name="Settings" component={Settings} />
+        <Stack.Screen name="Guide" component={Guide} options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
       </Stack.Navigator>
     </NavigationContainer>
   );

@@ -17,9 +17,18 @@ export type Post = {
 export const SLOTS = [
   { time: '7:00am', kind: 'Carousel' },
   { time: '12:00pm', kind: 'Reel' },
-  { time: '6:00pm', kind: 'Reel' },
-  { time: '8:30pm', kind: 'Carousel' },
+  { time: '6:00pm', kind: 'Image with text' },
+  { time: '8:30pm', kind: 'Reel' },
 ];
+
+/** The three post types a creator can pick from. */
+export const KINDS = ['Carousel', 'Image with text', 'Reel'] as const;
+
+export function audioFor(kind: string, n: number) {
+  if (kind === 'Carousel') return 'Carousel · 6 slides';
+  if (kind === 'Image with text') return 'Single image · text on photo';
+  return `Trending audio · ${TRACKS[n % 3].toLowerCase()}`;
+}
 
 // Sample hooks until the AI writer is connected.
 export const HOOKS = [
@@ -56,9 +65,16 @@ export const TRACKS = ['Soft acoustic', 'Lo-fi piano', 'Summer house', 'Dreamy i
 
 /** New accounts build up over four weeks so Instagram doesn't flag a sudden burst of posts. */
 export function postsPerDay(b: Brand) {
-  if (!b.rampUp) return b.perDay;
+  const wanted = Math.min(b.perDay, maxPerDay(b.plan));
+  if (!b.rampUp) return wanted;
   const cap = [1, 1, 2, 4][Math.min(b.accountWeek, 4) - 1];
-  return Math.min(b.perDay, cap);
+  return Math.min(wanted, cap);
+}
+
+/** Base Musa posts up to 2 a day. Musa Muse goes up to 4. */
+export const BASE_MAX_PER_DAY = 2;
+export function maxPerDay(plan: Brand['plan']) {
+  return plan === 'muse' ? 4 : BASE_MAX_PER_DAY;
 }
 
 function buildWeek(b: Brand): Post[] {
@@ -70,7 +86,8 @@ function buildWeek(b: Brand): Post[] {
   b.days.forEach((on, day) => {
     if (!on) return;
     SLOTS.slice(0, perDay).forEach((sl, k) => {
-      const trial = b.trialReels && b.plan === 'muse' && sl.kind === 'Reel' && day % 2 === 0;
+      const kind = b.slotKinds?.[k] ?? sl.kind;
+      const trial = b.trialReels && b.plan === 'muse' && kind === 'Reel' && day % 2 === 0;
       const hook = travel
         ? TRAVEL_HOOKS[n % TRAVEL_HOOKS.length].replace('{place}', b.away.place.trim())
         : HOOKS[n % HOOKS.length];
@@ -78,10 +95,10 @@ function buildWeek(b: Brand): Post[] {
         id: `${day}-${k}`,
         day,
         time: sl.time,
-        kind: trial ? 'Trial reel' : sl.kind,
+        kind: trial ? 'Trial reel' : kind,
         hook,
         caption: CAPTIONS[n % CAPTIONS.length],
-        audio: sl.kind === 'Carousel' ? 'Carousel · 6 slides' : `Trending audio · ${TRACKS[n % 3].toLowerCase()}`,
+        audio: audioFor(kind, n),
         status: 'waiting',
       });
       n++;
@@ -110,7 +127,7 @@ export function resetPlan() {
 
 export function usePlan() {
   const { brand } = useBrand();
-  const next = JSON.stringify([brand.days, brand.perDay, brand.rampUp, brand.accountWeek, brand.away, brand.trialReels, brand.plan]);
+  const next = JSON.stringify([brand.days, brand.perDay, brand.rampUp, brand.accountWeek, brand.away, brand.trialReels, brand.plan, brand.slotKinds]);
   const stored = useSyncExternalStore(subscribe, snapshot, snapshot);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const fresh = useMemo(() => buildWeek(brand), [next]);

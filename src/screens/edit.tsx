@@ -2,7 +2,7 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import type { Stack } from '../nav';
-import { CAPTIONS, HOOKS, TRACKS, clipIndex, usePlan } from '../plan';
+import { CAPTIONS, HOOKS, KINDS, TRACKS, audioFor, clipIndex, usePlan } from '../plan';
 import { useBrand } from '../state';
 import { c } from '../theme';
 import { BackIcon, Button, Chip, Field, Screen, Title, s, tap } from '../ui';
@@ -18,7 +18,8 @@ export function Edit({ navigation, route }: P<'Edit'>) {
   const [hook, setHook] = useState(post?.hook ?? '');
   const [caption, setCaption] = useState(post?.caption ?? '');
   const [clip, setClip] = useState(post ? clipIndex(post) : 0);
-  const isCarousel = post?.kind === 'Carousel';
+  const [kind, setKind] = useState(post?.kind === 'Trial reel' ? 'Reel' : post?.kind ?? 'Reel');
+  const isCarousel = kind !== 'Reel';
   const current = post?.audio.split(' · ')[1] ?? '';
   const [track, setTrack] = useState(TRACKS.find((t) => t.toLowerCase() === current) ?? TRACKS[0]);
 
@@ -37,7 +38,8 @@ export function Edit({ navigation, route }: P<'Edit'>) {
       hook: hook.trim() || post.hook,
       caption: caption.trim() || post.caption,
       clip,
-      audio: isCarousel ? post.audio : `Trending audio · ${track.toLowerCase()}`,
+      kind: post.kind === 'Trial reel' && kind === 'Reel' ? post.kind : kind,
+      audio: kind === 'Reel' ? `Trending audio · ${track.toLowerCase()}` : audioFor(kind, 0),
     });
     navigation.goBack();
   };
@@ -66,6 +68,15 @@ export function Edit({ navigation, route }: P<'Edit'>) {
       </View>
       <Title>Make it yours</Title>
 
+      <View style={{ gap: 10 }}>
+        <Text style={s.label}>Post type</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          {KINDS.map((k) => (
+            <Chip key={k} label={k} on={kind === k} onPress={() => setKind(k)} />
+          ))}
+        </View>
+      </View>
+
       <Field label="The hook" value={hook} onChangeText={setHook} multiline />
       <View style={{ gap: 8, marginTop: -8 }}>
         <Text style={s.small}>Or try one of these</Text>
@@ -84,7 +95,7 @@ export function Edit({ navigation, route }: P<'Edit'>) {
       </View>
 
       <View style={{ gap: 10 }}>
-        <Text style={s.label}>{isCarousel ? 'Cover photo' : 'Clip'}</Text>
+        <Text style={s.label}>{kind === 'Reel' ? 'Clip' : kind === 'Carousel' ? 'Cover photo' : 'Photo'}</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
           {Array.from({ length: clips }, (_, n) => (
             <Pressable
