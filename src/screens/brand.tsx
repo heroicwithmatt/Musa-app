@@ -2,10 +2,11 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useState } from 'react';
 import { Image, Pressable, Text, View } from 'react-native';
 import { SAMPLES } from '../samples';
+import { LiveCover } from './live';
 import type { Stack } from '../nav';
 import { useBrand } from '../state';
 import { c, f, palettes } from '../theme';
-import { AddOwn, Button, Chip, Field, Option, Progress, Rise, CoverText, Scene, Screen, Title, Wordmark, s, tap } from '../ui';
+import { AddOwn, Button, Chip, Field, Option, Progress, Rise, Scene, Screen, Title, Wordmark, s, tap } from '../ui';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
 const TOTAL = 6;
@@ -27,15 +28,12 @@ export function Welcome({ navigation }: P<'Welcome'>) {
       <View style={{ gap: 12 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
           <Text style={s.eyebrow}>Your week, done for you</Text>
-          <Text style={[s.small, { fontFamily: f.sansSemi, color: c.ink }]}>14 posts</Text>
+          <Text style={[s.small, { fontFamily: f.sansSemi, color: c.ink }]}>Swipe or tap the carousels</Text>
         </View>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
           {FEED.map((x) => (
             <View key={x.text} style={{ width: '48%', flexGrow: 1, gap: 6 }}>
-              <View style={{ aspectRatio: 4 / 5, borderRadius: 14, overflow: 'hidden', backgroundColor: c.stone }}>
-                <Image source={x.src} style={{ width: '100%', height: '100%' }} resizeMode="cover" accessibilityLabel={`Sample ${x.kind.toLowerCase()} cover`} />
-                <CoverText text={x.text} style={x.style} />
-              </View>
+              <LiveCover sample={x.sample} />
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                 {x.who ? (
                   <Image source={x.who.avatar} style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: c.stone }} accessibilityIgnoresInvertColors />
@@ -61,14 +59,13 @@ export function Welcome({ navigation }: P<'Welcome'>) {
 }
 
 // A taste of a planned week on the welcome screen: six covers, each in a different style.
-const FEED = [
-  { when: 'Mon 7am', kind: 'Reel' },
-  { when: 'Mon 6pm', kind: 'Carousel' },
-  { when: 'Tue 7am', kind: 'Reel' },
-  { when: 'Tue 6pm', kind: 'Image with text' },
-  { when: 'Wed 7am', kind: 'Reel' },
-  { when: 'Wed 6pm', kind: 'Carousel' },
-].map((x, i) => ({ ...x, text: SAMPLES[i].hook, src: SAMPLES[i].src, style: SAMPLES[i].style, who: SAMPLES[i].who }));
+const FEED = ['Mon 7am', 'Mon 6pm', 'Tue 7am', 'Tue 6pm', 'Wed 7am', 'Wed 6pm'].map((when, i) => ({
+  when,
+  kind: SAMPLES[i].play?.kind === 'carousel' ? 'Carousel' : SAMPLES[i].play ? 'B-roll reel' : 'Image with text',
+  text: SAMPLES[i].hook,
+  who: SAMPLES[i].who,
+  sample: SAMPLES[i],
+}));
 
 const aesthetics = [
   { name: 'Coastal calm', top: '#E4E6E0', bottom: '#8FAAB3', arch: '#F6EFE3' },
