@@ -148,8 +148,8 @@ function Carousel({ sample, w, h }: { sample: Sample; w: number; h: number }) {
             >
               {slide ? (
                 <>
-                  <Framed src={sample.src} frame={slide.frame} w={w} h={h} />
-                  <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.58)' }} />
+                  <Framed src={slide.src ?? sample.src} frame={slide.frame} w={w} h={h} />
+                  <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: `rgba(0,0,0,${slide.src ? 0.42 : 0.58})` }} />
                   <View style={{ flex: 1, padding: pad, justifyContent: 'center', gap: body * 0.9 }}>
                     <Text style={{ fontFamily: fam, fontSize: title, lineHeight: title * 1.08, color: '#fff', textTransform: sample.style.upper ? 'uppercase' : 'none' }}>
                       {slide.title}

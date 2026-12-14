@@ -35,7 +35,7 @@ export type Frame = { s: number; x: number; y: number };
 
 /** What opens when a sample cover is tapped: a swipeable carousel or a b-roll reel. */
 export type Play =
-  | { kind: 'carousel'; caption: string; slides: { title: string; lines?: string[]; frame: Frame }[] }
+  | { kind: 'carousel'; caption: string; slides: { title: string; lines?: string[]; frame: Frame; src?: number }[] }
   | { kind: 'reel'; caption: string; video: number; credit: string };
 
 export type Sample = { src: number; hook: string; credit: string; style: CoverStyle; who?: Creator; play?: Play };
@@ -46,7 +46,7 @@ export const SAMPLES: Sample[] = [
   // The six covers on the welcome screen: 3 women, 2 men, 1 group.
   {
     src: require('../assets/samples/02.jpg'),
-    play: { kind: 'reel', caption: 'Five minutes, four steps, out the door. Save it for the mornings you are running late.', video: require('../assets/video/makeup.mp4'), credit: 'pexels.com/video/6944284' },
+    play: { kind: 'reel', caption: 'Five minutes, four steps, out the door. Save it for the mornings you are running late.', video: require('../assets/video/makeup.mp4'), credit: 'pexels.com/video/6868395' },
     who: { name: 'Ella Hart', avatar: require('../assets/avatars/02.jpg') },
     hook: 'My 5 minute everyday makeup',
     credit: 'unsplash.com/photos/prLSDm0dCDE',
@@ -62,7 +62,7 @@ export const SAMPLES: Sample[] = [
         { title: 'Wednesday\nPull', lines: ['Deadlift  4 x 5', 'Weighted pull-ups  4 x 6', 'Barbell row  3 x 10', 'Face pulls  3 x 15'], frame: { s: 1.7, x: -0.12, y: -0.05 } },
         { title: 'Friday\nLegs', lines: ['Back squat  4 x 6', 'Romanian deadlift  3 x 10', 'Walking lunges  3 x 12', 'Calf raises  4 x 15'], frame: { s: 1.4, x: 0.15, y: -0.12 } },
         { title: 'Saturday\nArms and core', lines: ['Curls  4 x 12', 'Skull crushers  4 x 12', 'Hanging leg raise  3 x 12', '10 minute walk to finish'], frame: { s: 1.8, x: 0.05, y: 0.2 } },
-        { title: 'Same weight\nas last week?\nAdd one rep.', frame: { s: 1.2, x: 0, y: 0 } },
+        { title: 'Same weight\nas last week?\nAdd one rep.', lines: ['Save this for your next session.', 'Follow @jackmoreno for week 2.'], frame: { s: 1.2, x: 0, y: 0 } },
       ],
     },
     who: { name: 'Jack Moreno', avatar: require('../assets/avatars/01.jpg') },
@@ -72,6 +72,16 @@ export const SAMPLES: Sample[] = [
   },
   {
     src: require('../assets/samples/12.jpg'),
+    play: {
+      kind: 'carousel',
+      caption: 'Seven days in Noosa with nothing to rush for. Six spots left, link in bio.',
+      slides: [
+        { title: 'Day one', lines: ['Check in from 2pm', 'Sunset swim at Tea Tree Bay', 'Long table dinner under the lights'], src: require('../assets/samples/15.jpg'), frame: { s: 1, x: 0, y: 0 } },
+        { title: 'Every morning', lines: ['6am yoga on the sand', 'Breakfast on the deck', 'Free until lunch'], src: require('../assets/samples/16.jpg'), frame: { s: 1, x: 0, y: 0 } },
+        { title: 'Included', lines: ['7 nights, ocean view rooms', 'Every meal, made fresh', 'Daily yoga and breathwork', 'One massage, on us'], src: require('../assets/samples/17.jpg'), frame: { s: 1, x: 0, y: 0 } },
+        { title: '14 to 21 March', lines: ['Noosa Heads, Queensland', '6 spots left', 'Link in bio to book'], src: require('../assets/samples/18.jpg'), frame: { s: 1, x: 0, y: 0 } },
+      ],
+    },
     who: { name: 'Sienna Clarke', avatar: require('../assets/avatars/12.jpg') },
     hook: 'Seven days of slow, by the sea',
     credit: 'unsplash.com/photos/1545205597-3d9d02c29597',
@@ -79,17 +89,7 @@ export const SAMPLES: Sample[] = [
   },
   {
     src: require('../assets/samples/11.jpg'),
-    play: {
-      kind: 'carousel',
-      caption: 'Nonna made this every Sunday. Three hours, one pot, the whole family at the table. Save it for this weekend.',
-      slides: [
-        { title: 'What you need', lines: ['500 g beef and pork mince', '2 tins whole tomatoes', '1 onion, 2 garlic cloves', 'A glass of red, a bay leaf', 'Parmesan rind if you have one'], frame: { s: 1.5, x: -0.1, y: 0.15 } },
-        { title: 'Start low', lines: ['Soften the onion in olive oil, 10 minutes.', 'Add garlic, then brown the mince hard.', 'Red wine in, let it cook off.'], frame: { s: 1.7, x: 0.1, y: 0.2 } },
-        { title: 'Then leave it', lines: ['Crush in the tomatoes by hand.', 'Bay leaf and the parmesan rind.', 'Lid half on, lowest heat, 3 hours.'], frame: { s: 1.4, x: 0.12, y: -0.15 } },
-        { title: 'Finish', lines: ['Rigatoni, cooked 1 minute short.', 'Toss it through the sauce in the pot.', 'Too much parmesan is the right amount.'], frame: { s: 1.8, x: -0.05, y: 0.26 } },
-        { title: 'Make it Sunday.\nTag me when you do.', frame: { s: 1.15, x: 0, y: 0 } },
-      ],
-    },
+    play: { kind: 'reel', caption: 'Nonna made this every Sunday. Three hours, one pot, the whole family at the table. Save it for this weekend.', video: require('../assets/video/pasta.mp4'), credit: 'pexels.com/video/6247888' },
     who: { name: 'Luca Bianchi', avatar: require('../assets/avatars/11.jpg') },
     hook: 'Sunday sauce, start to finish',
     credit: 'unsplash.com/photos/1577219491135-ce391730fb2c',
