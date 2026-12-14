@@ -483,6 +483,20 @@ export function CoverText({ text, style, min = 7 }: { text: string; style: Cover
   const size = Math.max(min, w * style.scale);
   const left = style.align === 'left';
   const pad = w * 0.08;
+  const sub = style.sub;
+  const subSize = Math.max(5, w * (sub?.scale ?? 0.036));
+  const subText = {
+    fontFamily: sub?.family ?? 'InterTight_600SemiBold',
+    fontSize: subSize,
+    lineHeight: subSize * 1.3,
+    letterSpacing: subSize * (sub?.tracking ?? 0.14),
+    textTransform: 'uppercase' as const,
+    textAlign: (left ? 'left' : 'center') as 'left' | 'center',
+    color: 'rgba(255,255,255,0.86)',
+    textShadowColor: 'rgba(0,0,0,0.5)',
+    textShadowRadius: Math.max(2, subSize * 0.4),
+    textShadowOffset: { width: 0, height: 0 },
+  };
   return (
     <View
       pointerEvents="none"
@@ -511,8 +525,19 @@ export function CoverText({ text, style, min = 7 }: { text: string; style: Cover
           >
             {text}
           </Text>
+          {sub && sub.place === 'under' ? <Text style={[subText, { marginTop: size * 0.45, width: `${(style.width ?? 0.72) * 100}%` as any }]}>{sub.text}</Text> : null}
           <View style={{ flex: 1 - style.y }} />
         </View>
+      ) : null}
+      {w && sub && sub.place !== 'under' ? (
+        <Text
+          style={[
+            subText,
+            { position: 'absolute', left: pad, right: pad, [sub.place]: pad } as any,
+          ]}
+        >
+          {sub.text}
+        </Text>
       ) : null}
     </View>
   );

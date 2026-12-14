@@ -23,6 +23,8 @@ export type CoverStyle = {
   width?: number;
   /** How much the photo is darkened behind the text (0 to 1). */
   shade?: number;
+  /** A small second line: right under the title, or pinned to the top or bottom edge. */
+  sub?: { text: string; place: 'under' | 'top' | 'bottom'; scale?: number; tracking?: number; family?: string };
 };
 
 /** A made-up creator shown with a sample cover: a name and a little profile photo. */
@@ -46,28 +48,28 @@ export const SAMPLES: Sample[] = [
     who: { name: 'Jack Moreno', avatar: require('../assets/avatars/01.jpg') },
     hook: '4 day split.\nNo fluff.',
     credit: 'unsplash.com/photos/1581009146145-b5ef050c2e1e',
-    style: { family: 'InterTight_800ExtraBold', scale: 0.085, y: 0.12, align: 'left', upper: true, tracking: 0.01, leading: 1.0, width: 0.84, shade: 0.3 },
+    style: { family: 'InterTight_800ExtraBold', scale: 0.085, y: 0.94, align: 'left', upper: true, tracking: 0.01, leading: 1.0, width: 0.84, shade: 0.34, sub: { text: 'Mon  /  Wed  /  Fri  /  Sat', place: 'under', scale: 0.036, tracking: 0.2 } },
   },
   {
     src: require('../assets/samples/12.jpg'),
     who: { name: 'Sienna Clarke', avatar: require('../assets/avatars/12.jpg') },
     hook: 'Seven days of slow, by the sea',
     credit: 'unsplash.com/photos/1545205597-3d9d02c29597',
-    style: { family: 'Italiana_400Regular', scale: 0.062, y: 0.16, upper: true, tracking: 0.16, leading: 1.5, width: 0.86, shade: 0.32 },
+    style: { family: 'Italiana_400Regular', scale: 0.062, y: 0.16, upper: true, tracking: 0.16, leading: 1.5, width: 0.86, shade: 0.32, sub: { text: 'Noosa  ·  14 to 21 March  ·  6 spots left', place: 'bottom', scale: 0.034, tracking: 0.12 } },
   },
   {
     src: require('../assets/samples/11.jpg'),
     who: { name: 'Luca Bianchi', avatar: require('../assets/avatars/11.jpg') },
     hook: 'Sunday sauce, start to finish',
     credit: 'unsplash.com/photos/1577219491135-ce391730fb2c',
-    style: { family: 'BodoniModa_400Regular', scale: 0.09, y: 0.86, align: 'left', leading: 1.06, width: 0.8, shade: 0.32 },
+    style: { family: 'BodoniModa_400Regular', scale: 0.09, y: 0.86, align: 'left', leading: 1.06, width: 0.8, shade: 0.32, sub: { text: 'Ep. 04  —  Nonna\'s ragu', place: 'top', scale: 0.038, tracking: 0.14 } },
   },
   {
     src: require('../assets/samples/13.jpg'),
-    who: { name: 'Mai Tran', avatar: require('../assets/avatars/13.jpg') },
-    hook: 'My 10 minute facial massage ritual',
-    credit: 'unsplash.com/photos/1596178060671-7a80dc8059ea',
-    style: { family: 'CormorantGaramond_300Light', scale: 0.1, y: 0.86, leading: 1.0, width: 0.86, shade: 0.24 },
+    who: { name: 'Salt Skin Studio', avatar: require('../assets/avatars/13.jpg') },
+    hook: 'Inside our little Byron Bay facial studio',
+    credit: 'unsplash.com/photos/1706795034830-de41aee06afa',
+    style: { family: 'CormorantGaramond_300Light', scale: 0.1, y: 0.08, leading: 1.0, width: 0.86, shade: 0.24 },
   },
 
   {
