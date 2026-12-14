@@ -38,7 +38,7 @@ export type Play =
   | { kind: 'carousel'; caption: string; slides: { title: string; lines?: string[]; frame: Frame; src?: number }[] }
   | { kind: 'reel'; caption: string; video: number; credit: string };
 
-export type Sample = { src: number; hook: string; credit: string; style: CoverStyle; who?: Creator; play?: Play };
+export type Sample = { src: number; hook: string; credit: string; style: CoverStyle; who?: Creator; play?: Play; label?: string };
 
 const HOUSE: CoverStyle = { family: 'Advercase-Regular', scale: 0.066, y: 0.62 };
 
@@ -46,11 +46,11 @@ export const SAMPLES: Sample[] = [
   // The six covers on the welcome screen: 3 women, 2 men, 1 group.
   {
     src: require('../assets/samples/02.jpg'),
-    play: { kind: 'reel', caption: 'Five minutes, four steps, out the door. Save it for the mornings you are running late.', video: require('../assets/video/makeup.mp4'), credit: 'pexels.com/video/6868395' },
+    play: { kind: 'reel', caption: 'Five minutes, four steps, out the door. Save it for the mornings you are running late.', video: require('../assets/video/makeup.mp4'), credit: 'pexels.com/video/7290140' },
     who: { name: 'Ella Hart', avatar: require('../assets/avatars/02.jpg') },
     hook: 'My 5 minute everyday makeup',
     credit: 'unsplash.com/photos/prLSDm0dCDE',
-    style: { ...HOUSE, y: 0.74 },
+    style: { ...HOUSE, y: 0.9 },
   },
   {
     src: require('../assets/samples/01.jpg'),
@@ -89,15 +89,16 @@ export const SAMPLES: Sample[] = [
   },
   {
     src: require('../assets/samples/11.jpg'),
-    play: { kind: 'reel', caption: 'Nonna made this every Sunday. Three hours, one pot, the whole family at the table. Save it for this weekend.', video: require('../assets/video/pasta.mp4'), credit: 'pexels.com/video/6247888' },
+    play: { kind: 'reel', caption: 'Talking you through Nonna\'s Sunday ragu while it simmers. Three hours, one pot, zero stress. Save it for this weekend.', video: require('../assets/video/pasta.mp4'), credit: 'pexels.com/video/12691871' },
+    label: 'Talk to camera reel',
     who: { name: 'Luca Bianchi', avatar: require('../assets/avatars/11.jpg') },
     hook: 'Sunday sauce, start to finish',
-    credit: 'unsplash.com/photos/1577219491135-ce391730fb2c',
+    credit: 'pexels.com/video/12691871 (still)',
     style: { family: 'BodoniModa_400Regular', scale: 0.09, y: 0.86, align: 'left', leading: 1.06, width: 0.8, shade: 0.32, sub: { text: 'Ep. 04  —  Nonna\'s ragu', place: 'top', scale: 0.038, tracking: 0.14 } },
   },
   {
     src: require('../assets/samples/13.jpg'),
-    play: { kind: 'reel', caption: 'Tea first, always. Then 60 minutes of lymphatic facial in our little Byron studio. Bookings open, link in bio.', video: require('../assets/video/facial.mp4'), credit: 'pexels.com/video/9335801' },
+    play: { kind: 'reel', caption: 'Tea first, always. Then 60 minutes of lymphatic facial in our little Byron studio. Bookings open, link in bio.', video: require('../assets/video/facial.mp4'), credit: 'pexels.com/video/9335797' },
     who: { name: 'Salt Skin Studio', avatar: require('../assets/avatars/13.jpg') },
     hook: 'Inside our little Byron Bay facial studio',
     credit: 'unsplash.com/photos/1630595271375-5073a6c0638b',

@@ -42,7 +42,7 @@ export function Welcome({ navigation }: P<'Welcome'>) {
                   <Text style={{ fontFamily: f.sansSemi, fontSize: 12, color: c.ink }} numberOfLines={1}>
                     {x.who?.name}
                   </Text>
-                  <Text style={[s.small, { fontSize: 11 }]} numberOfLines={1}>
+                  <Text style={[s.small, { fontSize: 11 }]} numberOfLines={2}>
                     {x.when} · {x.kind}
                   </Text>
                 </View>
@@ -61,7 +61,7 @@ export function Welcome({ navigation }: P<'Welcome'>) {
 // A taste of a planned week on the welcome screen: six covers, each in a different style.
 const FEED = ['Mon 7am', 'Mon 6pm', 'Tue 7am', 'Tue 6pm', 'Wed 7am', 'Wed 6pm'].map((when, i) => ({
   when,
-  kind: SAMPLES[i].play?.kind === 'carousel' ? 'Carousel' : SAMPLES[i].play ? 'B-roll reel' : 'Image with text',
+  kind: SAMPLES[i].label ?? (SAMPLES[i].play?.kind === 'carousel' ? 'Carousel' : SAMPLES[i].play ? 'B-roll reel' : 'Image with text'),
   text: SAMPLES[i].hook,
   who: SAMPLES[i].who,
   sample: SAMPLES[i],
