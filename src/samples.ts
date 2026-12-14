@@ -46,7 +46,7 @@ export const SAMPLES: Sample[] = [
   // The six covers on the welcome screen: 3 women, 2 men, 1 group.
   {
     src: require('../assets/samples/02.jpg'),
-    play: { kind: 'reel', caption: 'Five minutes, four steps, out the door. Save it for the mornings you are running late.', video: require('../assets/video/makeup.mp4'), credit: 'pexels.com/video/7306061' },
+    play: { kind: 'reel', caption: 'Five minutes, four steps, out the door. Save it for the mornings you are running late.', video: require('../assets/video/makeup.mp4'), credit: 'pexels.com/video/6944284' },
     who: { name: 'Ella Hart', avatar: require('../assets/avatars/02.jpg') },
     hook: 'My 5 minute everyday makeup',
     credit: 'unsplash.com/photos/prLSDm0dCDE',
@@ -97,7 +97,7 @@ export const SAMPLES: Sample[] = [
   },
   {
     src: require('../assets/samples/13.jpg'),
-    play: { kind: 'reel', caption: 'Tea first, always. Then 60 minutes of lymphatic facial in our little Byron studio. Bookings open, link in bio.', video: require('../assets/video/facial.mp4'), credit: 'pexels.com/video/6187077' },
+    play: { kind: 'reel', caption: 'Tea first, always. Then 60 minutes of lymphatic facial in our little Byron studio. Bookings open, link in bio.', video: require('../assets/video/facial.mp4'), credit: 'pexels.com/video/9335801' },
     who: { name: 'Salt Skin Studio', avatar: require('../assets/avatars/13.jpg') },
     hook: 'Inside our little Byron Bay facial studio',
     credit: 'unsplash.com/photos/1630595271375-5073a6c0638b',

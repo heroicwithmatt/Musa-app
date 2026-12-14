@@ -151,9 +151,6 @@ function Carousel({ sample, w, h }: { sample: Sample; w: number; h: number }) {
                   <Framed src={sample.src} frame={slide.frame} w={w} h={h} />
                   <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.58)' }} />
                   <View style={{ flex: 1, padding: pad, justifyContent: 'center', gap: body * 0.9 }}>
-                    <Text style={{ fontFamily: 'InterTight_600SemiBold', fontSize: body * 0.82, letterSpacing: body * 0.16, color: 'rgba(255,255,255,0.7)' }}>
-                      {String(k + 1).padStart(2, '0')} / {String(pages).padStart(2, '0')}
-                    </Text>
                     <Text style={{ fontFamily: fam, fontSize: title, lineHeight: title * 1.08, color: '#fff', textTransform: sample.style.upper ? 'uppercase' : 'none' }}>
                       {slide.title}
                     </Text>
