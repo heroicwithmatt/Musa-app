@@ -36,9 +36,19 @@ export function Welcome({ navigation }: P<'Welcome'>) {
                 <Image source={x.src} style={{ width: '100%', height: '100%' }} resizeMode="cover" accessibilityLabel={`Sample ${x.kind.toLowerCase()} cover`} />
                 <CoverText text={x.text} style={x.style} />
               </View>
-              <Text style={[s.small, { fontSize: 11 }]} numberOfLines={1}>
-                {x.when} · {x.kind}
-              </Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                {x.who ? (
+                  <Image source={x.who.avatar} style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: c.stone }} accessibilityIgnoresInvertColors />
+                ) : null}
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontFamily: f.sansSemi, fontSize: 12, color: c.ink }} numberOfLines={1}>
+                    {x.who?.name}
+                  </Text>
+                  <Text style={[s.small, { fontSize: 11 }]} numberOfLines={1}>
+                    {x.when} · {x.kind}
+                  </Text>
+                </View>
+              </View>
             </View>
           ))}
         </View>
@@ -58,7 +68,7 @@ const FEED = [
   { when: 'Tue 6pm', kind: 'Image with text' },
   { when: 'Wed 7am', kind: 'Reel' },
   { when: 'Wed 6pm', kind: 'Carousel' },
-].map((x, i) => ({ ...x, text: SAMPLES[i].hook, src: SAMPLES[i].src, style: SAMPLES[i].style }));
+].map((x, i) => ({ ...x, text: SAMPLES[i].hook, src: SAMPLES[i].src, style: SAMPLES[i].style, who: SAMPLES[i].who }));
 
 const aesthetics = [
   { name: 'Coastal calm', top: '#E4E6E0', bottom: '#8FAAB3', arch: '#F6EFE3' },

@@ -25,7 +25,10 @@ export type CoverStyle = {
   shade?: number;
 };
 
-export type Sample = { src: number; hook: string; credit: string; style: CoverStyle };
+/** A made-up creator shown with a sample cover: a name and a little profile photo. */
+export type Creator = { name: string; avatar: number };
+
+export type Sample = { src: number; hook: string; credit: string; style: CoverStyle; who?: Creator };
 
 const HOUSE: CoverStyle = { family: 'Advercase-Regular', scale: 0.066, y: 0.62 };
 
@@ -33,36 +36,43 @@ export const SAMPLES: Sample[] = [
   // The six covers on the welcome screen: 3 women, 2 men, 1 group.
   {
     src: require('../assets/samples/02.jpg'),
+    who: { name: 'Ella Hart', avatar: require('../assets/avatars/02.jpg') },
     hook: 'My 5 minute everyday makeup',
     credit: 'unsplash.com/photos/prLSDm0dCDE',
     style: { ...HOUSE, y: 0.74 },
   },
   {
     src: require('../assets/samples/01.jpg'),
+    who: { name: 'Jack Moreno', avatar: require('../assets/avatars/01.jpg') },
     hook: '4 day split.\nNo fluff.',
     credit: 'unsplash.com/photos/1581009146145-b5ef050c2e1e',
     style: { family: 'InterTight_800ExtraBold', scale: 0.085, y: 0.12, align: 'left', upper: true, tracking: 0.01, leading: 1.0, width: 0.84, shade: 0.3 },
   },
   {
     src: require('../assets/samples/12.jpg'),
+    who: { name: 'Sienna Clarke', avatar: require('../assets/avatars/12.jpg') },
     hook: 'Seven days of slow, by the sea',
     credit: 'unsplash.com/photos/1545205597-3d9d02c29597',
     style: { family: 'Italiana_400Regular', scale: 0.062, y: 0.16, upper: true, tracking: 0.16, leading: 1.5, width: 0.86, shade: 0.32 },
   },
   {
     src: require('../assets/samples/11.jpg'),
+    who: { name: 'Luca Bianchi', avatar: require('../assets/avatars/11.jpg') },
     hook: 'Sunday sauce, start to finish',
     credit: 'unsplash.com/photos/1577219491135-ce391730fb2c',
     style: { family: 'BodoniModa_400Regular', scale: 0.09, y: 0.86, align: 'left', leading: 1.06, width: 0.8, shade: 0.32 },
   },
   {
     src: require('../assets/samples/13.jpg'),
-    hook: 'Back day,\ndone properly',
-    credit: 'unsplash.com/photos/1574680096145-d05b474e2155',
-    style: { family: 'Oswald_500Medium', scale: 0.1, y: 0.5, upper: true, tracking: 0.03, leading: 1.02, width: 0.86, shade: 0.2 },
+    who: { name: 'Mai Tran', avatar: require('../assets/avatars/13.jpg') },
+    hook: 'My 10 minute facial massage ritual',
+    credit: 'unsplash.com/photos/1596178060671-7a80dc8059ea',
+    style: { family: 'CormorantGaramond_300Light', scale: 0.1, y: 0.86, leading: 1.0, width: 0.86, shade: 0.24 },
   },
+
   {
     src: require('../assets/samples/14.jpg'),
+    who: { name: 'Northside Run Club', avatar: require('../assets/avatars/14.jpg') },
     hook: 'How we started\na run club',
     credit: 'unsplash.com/photos/1543807535-eceef0bc6599',
     style: { family: 'PlayfairDisplay_400Regular_Italic', scale: 0.085, y: 0.88, leading: 1.12, width: 0.86, shade: 0.32 },
