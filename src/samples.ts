@@ -36,7 +36,7 @@ export type Frame = { s: number; x: number; y: number };
 /** What opens when a sample cover is tapped: a swipeable carousel or a b-roll reel. */
 export type Play =
   | { kind: 'carousel'; caption: string; slides: { title: string; lines?: string[]; frame: Frame }[] }
-  | { kind: 'reel'; caption: string; audio: string; shots: { text: string; from: Frame; to: Frame }[] };
+  | { kind: 'reel'; caption: string; video: number; credit: string };
 
 export type Sample = { src: number; hook: string; credit: string; style: CoverStyle; who?: Creator; play?: Play };
 
@@ -46,18 +46,7 @@ export const SAMPLES: Sample[] = [
   // The six covers on the welcome screen: 3 women, 2 men, 1 group.
   {
     src: require('../assets/samples/02.jpg'),
-    play: {
-      kind: 'reel',
-      caption: 'Five minutes, four steps, out the door. Save it for the mornings you are running late.',
-      audio: 'Original audio · Ella Hart',
-      shots: [
-        { text: 'My 5 minute everyday makeup', from: { s: 1.05, x: 0, y: 0 }, to: { s: 1.18, x: 0.03, y: 0.02 } },
-        { text: '1. Skin tint, fingers only', from: { s: 1.6, x: 0.12, y: 0.16 }, to: { s: 1.75, x: 0.1, y: 0.18 } },
-        { text: '2. Cream blush, high on the cheeks', from: { s: 1.45, x: 0.18, y: 0.12 }, to: { s: 1.3, x: 0.12, y: 0.1 } },
-        { text: '3. Brow gel, brush up', from: { s: 1.3, x: -0.12, y: 0.08 }, to: { s: 1.45, x: -0.1, y: 0.12 } },
-        { text: '4. Lip, and you are done', from: { s: 1.12, x: 0.04, y: -0.02 }, to: { s: 1.0, x: 0, y: 0 } },
-      ],
-    },
+    play: { kind: 'reel', caption: 'Five minutes, four steps, out the door. Save it for the mornings you are running late.', video: require('../assets/video/makeup.mp4'), credit: 'pexels.com/video/7306061' },
     who: { name: 'Ella Hart', avatar: require('../assets/avatars/02.jpg') },
     hook: 'My 5 minute everyday makeup',
     credit: 'unsplash.com/photos/prLSDm0dCDE',
@@ -108,17 +97,7 @@ export const SAMPLES: Sample[] = [
   },
   {
     src: require('../assets/samples/13.jpg'),
-    play: {
-      kind: 'reel',
-      caption: 'Tea first, always. Then 60 minutes of lymphatic facial in our little Byron studio. Bookings open, link in bio.',
-      audio: 'Slow morning · Salt Skin Studio',
-      shots: [
-        { text: 'Inside our little Byron Bay facial studio', from: { s: 1.05, x: 0, y: 0 }, to: { s: 1.15, x: 0.02, y: 0.02 } },
-        { text: 'Tea first. Always.', from: { s: 1.8, x: -0.2, y: 0.18 }, to: { s: 1.95, x: -0.22, y: 0.2 } },
-        { text: '60 minute lymphatic facial', from: { s: 1.5, x: 0.18, y: 0.1 }, to: { s: 1.35, x: 0.15, y: 0.06 } },
-        { text: 'Bookings open. Link in bio.', from: { s: 1.2, x: 0, y: -0.05 }, to: { s: 1.05, x: 0, y: 0 } },
-      ],
-    },
+    play: { kind: 'reel', caption: 'Tea first, always. Then 60 minutes of lymphatic facial in our little Byron studio. Bookings open, link in bio.', video: require('../assets/video/facial.mp4'), credit: 'pexels.com/video/6187077' },
     who: { name: 'Salt Skin Studio', avatar: require('../assets/avatars/13.jpg') },
     hook: 'Inside our little Byron Bay facial studio',
     credit: 'unsplash.com/photos/1630595271375-5073a6c0638b',

@@ -1,11 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Image, NativeScrollEvent, NativeSyntheticEvent, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { VideoView, useVideoPlayer } from 'expo-video';
+import React, { useRef, useState } from 'react';
+import { Image, NativeScrollEvent, NativeSyntheticEvent, Pressable, ScrollView, Text, View } from 'react-native';
 import Svg, { Path, Rect } from 'react-native-svg';
 import type { Frame, Sample } from '../samples';
-import { CoverText, useAnim } from '../ui';
+import { CoverText } from '../ui';
 
-const native = Platform.OS !== 'web';
-const SHOT_MS = 2600;
 
 /** A photo filling the frame, zoomed and shifted by a Frame. */
 function Framed({ src, frame, w, h }: { src: number; frame: Frame; w: number; h: number }) {
@@ -37,8 +36,8 @@ function KindMark({ kind }: { kind: 'reel' | 'carousel' }) {
 }
 
 /**
- * A sample cover that plays or swipes in place: reels run as b-roll (slow pushes and
- * cuts across the photo with the lines changing), carousels swipe or tap through slides.
+ * A sample cover that plays or swipes in place: reels play muted stock b-roll under the
+ * cover text, carousels swipe or tap through slides.
  */
 export function LiveCover({ sample }: { sample: Sample }) {
   const [size, setSize] = useState({ w: 0, h: 0 });
@@ -48,7 +47,7 @@ export function LiveCover({ sample }: { sample: Sample }) {
       onLayout={(e) => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
       style={{ aspectRatio: 4 / 5, borderRadius: 14, overflow: 'hidden', backgroundColor: '#2A2724' }}
     >
-      {size.w && play?.kind === 'reel' ? <Reel sample={sample} w={size.w} h={size.h} /> : null}
+      {size.w && play?.kind === 'reel' ? <Reel sample={sample} /> : null}
       {size.w && play?.kind === 'carousel' ? <Carousel sample={sample} w={size.w} h={size.h} /> : null}
       {size.w && !play ? (
         <>
@@ -61,57 +60,18 @@ export function LiveCover({ sample }: { sample: Sample }) {
   );
 }
 
-function Reel({ sample, w, h }: { sample: Sample; w: number; h: number }) {
+/** A b-roll reel: stock footage, muted and looping, with the cover text over the whole clip. */
+function Reel({ sample }: { sample: Sample }) {
   const play = sample.play as Extract<NonNullable<Sample['play']>, { kind: 'reel' }>;
-  const [shot, setShot] = useState(0);
-  const t = useAnim(0);
-  const fade = useAnim(1);
-
-  useEffect(() => {
-    t.setValue(0);
-    fade.setValue(0);
-    Animated.parallel([
-      Animated.timing(t, { toValue: 1, duration: SHOT_MS, easing: Easing.linear, useNativeDriver: native }),
-      Animated.timing(fade, { toValue: 1, duration: 320, useNativeDriver: native }),
-    ]).start(({ finished }) => {
-      if (finished) setShot((k) => (k + 1) % play.shots.length);
-    });
-  }, [shot, t, fade, play.shots.length]);
-
-  const s = play.shots[shot];
-  const lerp = (a: number, b: number) => t.interpolate({ inputRange: [0, 1], outputRange: [a, b] });
-  const style = shot === 0 ? sample.style : { ...sample.style, sub: undefined, y: Math.max(sample.style.y, 0.7) };
-
+  const player = useVideoPlayer(play.video, (p) => {
+    p.loop = true;
+    p.muted = true;
+    p.play();
+  });
   return (
     <>
-      <Animated.Image
-        source={sample.src}
-        resizeMode="cover"
-        style={{
-          position: 'absolute',
-          width: w,
-          height: h,
-          transform: [
-            { translateX: lerp(s.from.x * w, s.to.x * w) },
-            { translateY: lerp(s.from.y * h, s.to.y * h) },
-            { scale: lerp(s.from.s, s.to.s) },
-          ],
-        }}
-      />
-      <Animated.View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: fade }}>
-        <CoverText text={s.text} style={style} />
-      </Animated.View>
-      {/* Story-style progress, one segment per shot. */}
-      <View pointerEvents="none" style={{ position: 'absolute', top: 6, left: 8, right: 30, flexDirection: 'row', gap: 3 }}>
-        {play.shots.map((_, k) => (
-          <View key={k} style={{ flex: 1, height: 2, borderRadius: 1, backgroundColor: 'rgba(255,255,255,0.35)', overflow: 'hidden' }}>
-            {k < shot ? <View style={{ flex: 1, backgroundColor: '#fff' }} /> : null}
-            {k === shot ? (
-              <Animated.View style={{ position: 'absolute', top: 0, bottom: 0, left: 0, width: t.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'] }), backgroundColor: '#fff' }} />
-            ) : null}
-          </View>
-        ))}
-      </View>
+      <VideoView player={player} contentFit="cover" nativeControls={false} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />
+      <CoverText text={sample.hook} style={sample.style} />
     </>
   );
 }
