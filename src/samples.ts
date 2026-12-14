@@ -68,8 +68,8 @@ export const SAMPLES: Sample[] = [
     src: require('../assets/samples/13.jpg'),
     who: { name: 'Salt Skin Studio', avatar: require('../assets/avatars/13.jpg') },
     hook: 'Inside our little Byron Bay facial studio',
-    credit: 'unsplash.com/photos/1706795034830-de41aee06afa',
-    style: { family: 'CormorantGaramond_300Light', scale: 0.1, y: 0.08, leading: 1.0, width: 0.86, shade: 0.24 },
+    credit: 'unsplash.com/photos/1630595271375-5073a6c0638b',
+    style: { family: 'CormorantGaramond_300Light', scale: 0.1, y: 0.92, leading: 1.0, width: 0.86, shade: 0.24 },
   },
 
   {
