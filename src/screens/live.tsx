@@ -1,6 +1,7 @@
+import { Asset } from 'expo-asset';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import React, { useRef, useState } from 'react';
-import { Image, NativeScrollEvent, NativeSyntheticEvent, Pressable, ScrollView, Text, View } from 'react-native';
+import { Image, NativeScrollEvent, Platform, NativeSyntheticEvent, Pressable, ScrollView, Text, View } from 'react-native';
 import Svg, { Path, Rect } from 'react-native-svg';
 import type { Frame, Sample } from '../samples';
 import { CoverText } from '../ui';
@@ -63,17 +64,42 @@ export function LiveCover({ sample }: { sample: Sample }) {
 /** A b-roll reel: stock footage, muted and looping, with the cover text over the whole clip. */
 function Reel({ sample }: { sample: Sample }) {
   const play = sample.play as Extract<NonNullable<Sample['play']>, { kind: 'reel' }>;
-  const player = useVideoPlayer(play.video, (p) => {
+  return (
+    <>
+      {Platform.OS === 'web' ? <WebClip source={play.video} /> : <NativeClip source={play.video} />}
+      <CoverText text={sample.hook} style={sample.style} />
+    </>
+  );
+}
+
+const fill = { position: 'absolute' as const, top: 0, left: 0, right: 0, bottom: 0 };
+
+function NativeClip({ source }: { source: number }) {
+  const player = useVideoPlayer(source, (p) => {
     p.loop = true;
     p.muted = true;
     p.play();
   });
-  return (
-    <>
-      <VideoView player={player} contentFit="cover" nativeControls={false} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />
-      <CoverText text={sample.hook} style={sample.style} />
-    </>
-  );
+  return <VideoView player={player} contentFit="cover" nativeControls={false} style={fill} />;
+}
+
+/**
+ * On the web preview a plain video tag is used: iPhone Safari only autoplays a clip that is
+ * muted and inline from the very first render, which these attributes guarantee.
+ */
+function WebClip({ source }: { source: number }) {
+  const uri = Asset.fromModule(source).uri;
+  return React.createElement('video', {
+    src: uri,
+    autoPlay: true,
+    muted: true,
+    loop: true,
+    playsInline: true,
+    preload: 'auto',
+    'webkit-playsinline': 'true',
+    disablePictureInPicture: true,
+    style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', pointerEvents: 'none' },
+  });
 }
 
 function Carousel({ sample, w, h }: { sample: Sample; w: number; h: number }) {

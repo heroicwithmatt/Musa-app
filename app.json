@@ -42,7 +42,8 @@
           "microphonePermission": false
         }
       ],
-      "expo-video"
+      "expo-video",
+      "expo-asset"
     ]
   }
 }
