@@ -1,19 +1,81 @@
 /**
  * Sample photos for the preview, shown until the creator adds their own.
  * All from Unsplash under the Unsplash License (free for commercial use, no
- * credit required). We credit them here anyway. Swap for real uploads later.
+ * credit required). Sources are listed anyway. Swap for real uploads later.
+ *
+ * Each sample carries its own cover style so the preview shows the range of
+ * looks Musa can make: different type, placement and spacing per cover.
  */
-export const SAMPLES: { src: number; hook: string; credit: string; y?: number }[] = [
-  { src: require('../assets/samples/02.jpg'), hook: 'My 5 minute everyday makeup, step by step', credit: 'unsplash.com/photos/prLSDm0dCDE', y: 0.66 },
-  { src: require('../assets/samples/03.jpg'), hook: 'How I started a community from zero', credit: 'unsplash.com/photos/1511632765486-a01980e01a18' },
-  { src: require('../assets/samples/01.jpg'), hook: 'This is my 4 day gym split. No fluff, just what works', credit: 'unsplash.com/photos/1581009146145-b5ef050c2e1e' },
-  { src: require('../assets/samples/04.jpg'), hook: 'Things I wish I knew at 22', credit: 'unsplash.com/photos/1494790108377-be9c29b29330' },
-  { src: require('../assets/samples/05.jpg'), hook: 'Golden hour reset, come with me', credit: 'unsplash.com/photos/1507525428034-b723cf961d3e' },
-  { src: require('../assets/samples/06.jpg'), hook: 'Rating every cafe on my street', credit: 'unsplash.com/photos/1495474472287-4d71bcdd2085' },
-  { src: require('../assets/samples/07.jpg'), hook: 'A day in my life, city edition', credit: 'unsplash.com/photos/1449824913935-59a10b8d2000' },
-  { src: require('../assets/samples/08.jpg'), hook: 'What I eat in a busy week', credit: 'unsplash.com/photos/1512621776951-a57141f2eefd' },
-  { src: require('../assets/samples/09.jpg'), hook: '3 outfits, 1 jacket', credit: 'unsplash.com/photos/1520975916090-3105956dac38' },
-  { src: require('../assets/samples/10.jpg'), hook: 'The colour I am wearing all summer', credit: 'unsplash.com/photos/1515886657613-9f3515b0c78f' },
+export type CoverStyle = {
+  /** Font family, one of the families loaded in App.tsx. */
+  family: string;
+  /** Font size as a share of the cover width. */
+  scale: number;
+  /** Where the middle of the text block sits, from the top (0 to 1). */
+  y: number;
+  align?: 'center' | 'left';
+  upper?: boolean;
+  /** Letter spacing as a share of the font size. */
+  tracking?: number;
+  /** Line height as a multiple of the font size. */
+  leading?: number;
+  /** Text block width as a share of the cover width. */
+  width?: number;
+  /** How much the photo is darkened behind the text (0 to 1). */
+  shade?: number;
+};
+
+export type Sample = { src: number; hook: string; credit: string; style: CoverStyle };
+
+const HOUSE: CoverStyle = { family: 'Advercase-Regular', scale: 0.066, y: 0.62 };
+
+export const SAMPLES: Sample[] = [
+  // The six covers on the welcome screen: 3 women, 2 men, 1 group.
+  {
+    src: require('../assets/samples/02.jpg'),
+    hook: 'My 5 minute everyday makeup',
+    credit: 'unsplash.com/photos/prLSDm0dCDE',
+    style: { ...HOUSE, y: 0.74 },
+  },
+  {
+    src: require('../assets/samples/01.jpg'),
+    hook: '4 day split.\nNo fluff.',
+    credit: 'unsplash.com/photos/1581009146145-b5ef050c2e1e',
+    style: { family: 'InterTight_800ExtraBold', scale: 0.085, y: 0.12, align: 'left', upper: true, tracking: 0.01, leading: 1.0, width: 0.84, shade: 0.3 },
+  },
+  {
+    src: require('../assets/samples/12.jpg'),
+    hook: 'Seven days of slow, by the sea',
+    credit: 'unsplash.com/photos/1545205597-3d9d02c29597',
+    style: { family: 'Italiana_400Regular', scale: 0.062, y: 0.16, upper: true, tracking: 0.16, leading: 1.5, width: 0.86, shade: 0.32 },
+  },
+  {
+    src: require('../assets/samples/11.jpg'),
+    hook: 'Sunday sauce, start to finish',
+    credit: 'unsplash.com/photos/1577219491135-ce391730fb2c',
+    style: { family: 'BodoniModa_400Regular', scale: 0.09, y: 0.86, align: 'left', leading: 1.06, width: 0.8, shade: 0.32 },
+  },
+  {
+    src: require('../assets/samples/13.jpg'),
+    hook: 'Back day,\ndone properly',
+    credit: 'unsplash.com/photos/1574680096145-d05b474e2155',
+    style: { family: 'Oswald_500Medium', scale: 0.1, y: 0.5, upper: true, tracking: 0.03, leading: 1.02, width: 0.86, shade: 0.2 },
+  },
+  {
+    src: require('../assets/samples/14.jpg'),
+    hook: 'How we started\na run club',
+    credit: 'unsplash.com/photos/1543807535-eceef0bc6599',
+    style: { family: 'PlayfairDisplay_400Regular_Italic', scale: 0.085, y: 0.88, leading: 1.12, width: 0.86, shade: 0.32 },
+  },
+  // The rest of the sample week.
+  { src: require('../assets/samples/04.jpg'), hook: 'Things I wish I knew at 22', credit: 'unsplash.com/photos/1494790108377-be9c29b29330', style: HOUSE },
+  { src: require('../assets/samples/05.jpg'), hook: 'Golden hour reset, come with me', credit: 'unsplash.com/photos/1507525428034-b723cf961d3e', style: { family: 'CormorantGaramond_400Regular_Italic', scale: 0.075, y: 0.3, leading: 1.1, shade: 0.15 } },
+  { src: require('../assets/samples/06.jpg'), hook: 'Rating every cafe on my street', credit: 'unsplash.com/photos/1495474472287-4d71bcdd2085', style: HOUSE },
+  { src: require('../assets/samples/07.jpg'), hook: 'A day in my life, city edition', credit: 'unsplash.com/photos/1449824913935-59a10b8d2000', style: { family: 'InterTight_800ExtraBold', scale: 0.06, y: 0.5, upper: true, tracking: 0.08, shade: 0.3 } },
+  { src: require('../assets/samples/08.jpg'), hook: 'What I eat in a busy week', credit: 'unsplash.com/photos/1512621776951-a57141f2eefd', style: HOUSE },
+  { src: require('../assets/samples/03.jpg'), hook: 'How I started a community from zero', credit: 'unsplash.com/photos/1511632765486-a01980e01a18', style: HOUSE },
+  { src: require('../assets/samples/09.jpg'), hook: '3 outfits, 1 jacket', credit: 'unsplash.com/photos/1520975916090-3105956dac38', style: { family: 'BodoniModa_400Regular', scale: 0.08, y: 0.2, shade: 0.2 } },
+  { src: require('../assets/samples/10.jpg'), hook: 'The colour I am wearing all summer', credit: 'unsplash.com/photos/1515886657613-9f3515b0c78f', style: HOUSE },
 ];
 
 export const sample = (i: number) => SAMPLES[((i % SAMPLES.length) + SAMPLES.length) % SAMPLES.length];

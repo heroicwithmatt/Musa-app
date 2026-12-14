@@ -1,3 +1,4 @@
+import type { CoverStyle } from './samples';
 import * as Haptics from 'expo-haptics';
 import React, { useEffect, useState } from 'react';
 import {
@@ -469,47 +470,50 @@ export const s = StyleSheet.create({
 /** The house cover font, as on Matt's own covers. */
 export const COVER_FONT = 'Advercase-Regular';
 
+/** The house cover look: Advercase, white, centred, soft shadow, photo darkened. */
+export const HOUSE_COVER: CoverStyle = { family: COVER_FONT, scale: 0.058, y: 0.62 };
+
 /**
- * Cover text the way the content playbook sets it: the photo darkened so white text reads,
- * one centred white block about 68% of the frame wide, soft blurred shadow, no band or box.
- * size is the font size; about 5% of the tile width matches a 54px line on a 1080 frame.
+ * Text laid over a cover photo. It measures the cover so the type scales with it,
+ * like a 1080 wide post shrunk down. y sets where the block sits: space above and
+ * below it split y to 1 - y, so 0.5 is centred and 0.2 sits near the top.
  */
-export function PostText({
-  text,
-  size,
-  family = COVER_FONT,
-  y = 0.62,
-}: {
-  text: string;
-  size: number;
-  family?: string;
-  /** Where the middle of the block sits, from the top (0 to 1). */
-  y?: number;
-}) {
+export function CoverText({ text, style, min = 7 }: { text: string; style: CoverStyle; min?: number }) {
+  const [w, setW] = React.useState(0);
+  const size = Math.max(min, w * style.scale);
+  const left = style.align === 'left';
+  const pad = w * 0.08;
   return (
-    <>
-      <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0,0,0,0.28)' }} />
-      <View
-        pointerEvents="none"
-        style={{ position: 'absolute', left: 0, right: 0, top: `${y * 100}%` as any, alignItems: 'center', transform: [{ translateY: -size * 1.6 }] }}
-      >
-        <Text
-          numberOfLines={5}
-          style={{
-            width: '72%',
-            textAlign: 'center',
-            fontFamily: family,
-            fontSize: size,
-            lineHeight: size * 1.31,
-            color: '#FFFFFF',
-            textShadowColor: 'rgba(0,0,0,0.55)',
-            textShadowRadius: Math.max(4, size * 0.35),
-            textShadowOffset: { width: 0, height: 0 },
-          }}
-        >
-          {text}
-        </Text>
-      </View>
-    </>
+    <View
+      pointerEvents="none"
+      onLayout={(e) => setW(e.nativeEvent.layout.width)}
+      style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
+    >
+      <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: `rgba(0,0,0,${style.shade ?? 0.28})` }} />
+      {w ? (
+        <View style={{ flex: 1, paddingVertical: pad, paddingHorizontal: left ? pad : 0, alignItems: left ? 'flex-start' : 'center' }}>
+          <View style={{ flex: style.y }} />
+          <Text
+            numberOfLines={5}
+            style={{
+              width: `${(style.width ?? 0.72) * 100}%` as any,
+              textAlign: left ? 'left' : 'center',
+              fontFamily: style.family,
+              fontSize: size,
+              lineHeight: size * (style.leading ?? 1.31),
+              letterSpacing: size * (style.tracking ?? 0),
+              textTransform: style.upper ? 'uppercase' : 'none',
+              color: '#FFFFFF',
+              textShadowColor: 'rgba(0,0,0,0.55)',
+              textShadowRadius: Math.max(3, size * 0.35),
+              textShadowOffset: { width: 0, height: 0 },
+            }}
+          >
+            {text}
+          </Text>
+          <View style={{ flex: 1 - style.y }} />
+        </View>
+      ) : null}
+    </View>
   );
 }

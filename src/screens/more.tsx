@@ -5,9 +5,10 @@ import type { Stack } from '../nav';
 import { HOOKS, resetPlan } from '../plan';
 import { useBrand } from '../state';
 import { c, f, palettes } from '../theme';
-import { BackIcon, Button, Field, Option, Screen, Title, Toggle, s, tap, useAnim } from '../ui';
+import { BackIcon, Button, CoverText, HOUSE_COVER, Field, Option, Screen, Title, Toggle, s, tap, useAnim } from '../ui';
 import { fonts } from './brand';
-import { PostText, Thumb } from './week';
+import { Thumb } from './week';
+import { sample } from '../samples';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
 
@@ -55,7 +56,7 @@ export function FirstPost({ navigation }: P<'FirstPost'>) {
           <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
             <Thumb brand={brand} i={0} w="100%" h="100%" r={0} />
           </View>
-          <PostText text={hook} size={19} family={font.family} />
+          <CoverText text={hook} style={hasPhoto ? { ...HOUSE_COVER, family: font.family } : sample(0).style} />
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingTop: 12 }}>
           <View style={{ width: 32, height: 32, borderRadius: 18, backgroundColor: pal.colors[3] }} />

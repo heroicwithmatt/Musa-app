@@ -5,7 +5,7 @@ import { SAMPLES } from '../samples';
 import type { Stack } from '../nav';
 import { useBrand } from '../state';
 import { c, f, palettes } from '../theme';
-import { AddOwn, Button, Chip, Field, Option, Progress, Rise, PostText, Scene, Screen, Title, Wordmark, s, tap } from '../ui';
+import { AddOwn, Button, Chip, Field, Option, Progress, Rise, CoverText, Scene, Screen, Title, Wordmark, s, tap } from '../ui';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
 const TOTAL = 6;
@@ -13,7 +13,6 @@ const TOTAL = 6;
 export function Welcome({ navigation }: P<'Welcome'>) {
   return (
     <Screen
-      scroll={false}
       footer={
         <>
           <Button label="Begin" onPress={() => navigation.navigate('Aesthetic')} />
@@ -21,45 +20,45 @@ export function Welcome({ navigation }: P<'Welcome'>) {
         </>
       }
     >
-      <View style={{ flex: 1, justifyContent: 'center', gap: 32 }}>
-        <View style={{ alignItems: 'center', gap: 10 }}>
-          <Wordmark size={56} />
-          <Text style={{ fontFamily: f.display, fontSize: 22, letterSpacing: -0.3, color: c.ink, textAlign: 'center' }}>The Instagram team you never hired.</Text>
-        </View>
-        <View style={{ borderRadius: 18, backgroundColor: c.card, borderWidth: 1, borderColor: c.line, padding: 16, gap: 4 }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-            <Text style={s.eyebrow}>Your week, done for you</Text>
-            <Text style={[s.small, { fontFamily: f.sansSemi, color: c.ink }]}>14 posts</Text>
-          </View>
-          <View style={{ flexDirection: 'row', gap: 8 }}>
-            {FEED.map((x, i) => (
-              <View key={x.text} style={{ flex: 1, gap: 6 }}>
-                <View style={{ aspectRatio: 4 / 5, borderRadius: 12, overflow: 'hidden', backgroundColor: c.stone }}>
-                  <Image source={x.src} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
-                  <PostText text={x.text} size={9} y={0.55} />
-                  <View style={{ position: 'absolute', top: 6, right: 6, width: 20, height: 20, borderRadius: 10, backgroundColor: i < 2 ? c.ink : 'rgba(248,245,239,0.85)', alignItems: 'center', justifyContent: 'center' }}>
-                    {i < 2 ? <Text style={{ color: c.cream, fontSize: 10, fontFamily: f.sansSemi }}>✓</Text> : null}
-                  </View>
-                </View>
-                <Text style={[s.small, { fontSize: 11 }]} numberOfLines={1}>{x.when}</Text>
-              </View>
-            ))}
-          </View>
-        </View>
-        <Text style={[s.sub, { textAlign: 'center', fontSize: 15 }]}>
-          Musa plans, writes, edits and posts your week, in your voice. You just live and film.
-        </Text>
+      <View style={{ alignItems: 'center', gap: 10, paddingTop: 12 }}>
+        <Wordmark size={56} />
+        <Text style={{ fontFamily: f.display, fontSize: 22, letterSpacing: -0.3, color: c.ink, textAlign: 'center' }}>The Instagram team you never hired.</Text>
       </View>
+      <View style={{ gap: 12 }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Text style={s.eyebrow}>Your week, done for you</Text>
+          <Text style={[s.small, { fontFamily: f.sansSemi, color: c.ink }]}>14 posts</Text>
+        </View>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+          {FEED.map((x) => (
+            <View key={x.text} style={{ width: '48%', flexGrow: 1, gap: 6 }}>
+              <View style={{ aspectRatio: 4 / 5, borderRadius: 14, overflow: 'hidden', backgroundColor: c.stone }}>
+                <Image source={x.src} style={{ width: '100%', height: '100%' }} resizeMode="cover" accessibilityLabel={`Sample ${x.kind.toLowerCase()} cover`} />
+                <CoverText text={x.text} style={x.style} />
+              </View>
+              <Text style={[s.small, { fontSize: 11 }]} numberOfLines={1}>
+                {x.when} · {x.kind}
+              </Text>
+            </View>
+          ))}
+        </View>
+      </View>
+      <Text style={[s.sub, { textAlign: 'center', fontSize: 15 }]}>
+        Musa plans, writes, edits and posts your week, in your voice. You just live and film.
+      </Text>
     </Screen>
   );
 }
 
-// A taste of a planned week on the welcome screen.
+// A taste of a planned week on the welcome screen: six covers, each in a different style.
 const FEED = [
-  { photo: 0, kind: 'Reel', when: 'Mon 7am' },
-  { photo: 1, kind: 'Carousel', when: 'Mon 6pm' },
-  { photo: 2, kind: 'Reel', when: 'Tue 7am' },
-].map((x) => ({ ...x, text: SAMPLES[x.photo].hook, src: SAMPLES[x.photo].src, when: `${x.when}` }));
+  { when: 'Mon 7am', kind: 'Reel' },
+  { when: 'Mon 6pm', kind: 'Carousel' },
+  { when: 'Tue 7am', kind: 'Reel' },
+  { when: 'Tue 6pm', kind: 'Image with text' },
+  { when: 'Wed 7am', kind: 'Reel' },
+  { when: 'Wed 6pm', kind: 'Carousel' },
+].map((x, i) => ({ ...x, text: SAMPLES[i].hook, src: SAMPLES[i].src, style: SAMPLES[i].style }));
 
 const aesthetics = [
   { name: 'Coastal calm', top: '#E4E6E0', bottom: '#8FAAB3', arch: '#F6EFE3' },
