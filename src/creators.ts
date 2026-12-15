@@ -32,7 +32,7 @@ const run: CoverStyle = { family: 'PlayfairDisplay_400Regular_Italic', scale: 0.
 
 const w = {
   spaP: [require('../assets/week/spa-p1.jpg'), require('../assets/week/spa-p2.jpg'), require('../assets/week/spa-p3.jpg'), require('../assets/week/spa-p4.jpg'), require('../assets/week/spa-p5.jpg'), require('../assets/week/spa-p6.jpg'), require('../assets/week/spa-p7.jpg'), require('../assets/week/spa-p8.jpg')],
-  gymP: [require('../assets/week/gym-p1.jpg'), require('../assets/week/gym-p2.jpg'), require('../assets/week/gym-p3.jpg'), require('../assets/week/gym-p4.jpg'), require('../assets/week/gym-p5.jpg'), require('../assets/week/gym-p6.jpg'), require('../assets/week/gym-p7.jpg')],
+  gymP: [require('../assets/week/gym-p1.jpg'), require('../assets/week/gym-p2.jpg'), require('../assets/week/gym-p3.jpg'), require('../assets/week/gym-p6.jpg'), require('../assets/week/gym-p7.jpg'), require('../assets/week/gym-p8.jpg')],
   yogaP: [require('../assets/week/yoga-p1.jpg'), require('../assets/week/yoga-p2.jpg'), require('../assets/week/yoga-p3.jpg'), require('../assets/week/yoga-p4.jpg'), require('../assets/week/yoga-p5.jpg'), require('../assets/week/yoga-p6.jpg'), require('../assets/week/yoga-p7.jpg'), require('../assets/week/yoga-p8.jpg')],
   cookP: [require('../assets/week/cook-p1.jpg'), require('../assets/week/cook-p3.jpg'), require('../assets/week/cook-p4.jpg'), require('../assets/week/cook-p5.jpg'), require('../assets/week/cook-p6.jpg'), require('../assets/week/cook-p7.jpg')],
   ellaP: [require('../assets/week/ella-p1.jpg'), require('../assets/week/ella-p2.jpg'), require('../assets/week/ella-p3.jpg'), require('../assets/week/ella-p4.jpg'), require('../assets/week/ella-p5.jpg'), require('../assets/week/ella-p6.jpg'), require('../assets/week/ella-p7.jpg'), require('../assets/week/ella-p8.jpg')],
@@ -82,17 +82,17 @@ export const CREATORS: CreatorWeek[] = [
       S[1],
       reel('Deadlift day.\nSlow and heavy.', jack, require('../assets/week/gym-r1.mp4'), require('../assets/week/gym-r1.jpg'), 'Brace, push the floor away, stand tall. Same weight as last week, cleaner reps.', '20559800'),
       car('5 form fixes\nthat added 20 kg', jack, w.gymP[0], 'None of these are fancy. All of them work. Save it for your next session.', [
-        { title: 'Brace first', lines: ['Big breath into your belly before every rep.'], src: w.gymP[1] },
-        { title: 'Slow down', lines: ['Three seconds on the way down.', 'You get stronger in the control.'], src: w.gymP[3] },
+        { title: 'Brace first', lines: ['Big breath into your belly before every rep.'], src: w.gymP[3] },
+        { title: 'Slow down', lines: ['Three seconds on the way down.', 'You get stronger in the control.'], src: w.gymP[4] },
         { title: 'Full range', lines: ['Half reps build half the muscle.'], src: w.gymP[2] },
-        { title: 'Grip it hard', lines: ['Squeeze the bar like it owes you money.'], src: w.gymP[5] },
-        { title: 'Sleep', lines: ['Eight hours does more than any supplement.'], src: w.gymP[0] },
+        { title: 'Grip it hard', lines: ['Squeeze the bar like it owes you money.'], src: w.gymP[1] },
+        { title: 'Sleep', lines: ['Eight hours does more than any supplement.'], src: w.gymP[5] },
       ]),
       reel('Curls to finish.\nNo ego.', jack, require('../assets/week/gym-r2.mp4'), require('../assets/week/gym-r2.jpg'), 'Light weight, full squeeze, slow on the way down. Arms grow from the boring stuff.', '35585588'),
-      car('If I was starting\nagain at 18', jack, w.gymP[6], 'What I would tell my younger self on day one.', [
-        { title: 'Pick a plan', lines: ['Stick to it for 12 weeks.', 'Program hopping is why you stall.'], src: w.gymP[4] },
-        { title: 'Eat enough', lines: ['Protein at every meal.', 'You cannot build from nothing.'], src: w.gymP[6] },
-        { title: 'Write it down', lines: ['Beat last week by one rep.', 'That is the whole secret.'], src: w.gymP[3] },
+      car('If I was starting\nagain at 18', jack, w.gymP[5], 'What I would tell my younger self on day one.', [
+        { title: 'Pick a plan', lines: ['Stick to it for 12 weeks.', 'Program hopping is why you stall.'], src: w.gymP[0] },
+        { title: 'Eat enough', lines: ['Protein at every meal.', 'You cannot build from nothing.'], src: w.gymP[2] },
+        { title: 'Write it down', lines: ['Beat last week by one rep.', 'That is the whole secret.'], src: w.gymP[4] },
       ]),
       reel('Walk it off.\nCome back Monday.', jack, require('../assets/week/gym-r3.mp4'), require('../assets/week/gym-r3.jpg'), 'Farmer carries to finish the week. Grip, core and a bit of humility.', '35585591'),
     ]),
