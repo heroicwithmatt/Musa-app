@@ -181,6 +181,15 @@ export const fonts = [
   { id: 'bold', name: 'Bold and tight', family: 'InterTight_800ExtraBold', size: 26, spacing: -1 },
   { id: 'strong', name: 'Strong and condensed', family: 'Oswald_500Medium', size: 28, spacing: 0 },
   { id: 'romantic', name: 'Romantic italic', family: 'PlayfairDisplay_400Regular_Italic', size: 28, spacing: 0 },
+  { id: 'soft', name: 'Soft italic', family: 'CormorantGaramond_400Regular_Italic', size: 30, spacing: 0 },
+  { id: 'classic', name: 'Classic serif', family: 'DMSerifDisplay_400Regular', size: 27, spacing: 0 },
+  { id: 'glossy', name: 'Big and glossy', family: 'AbrilFatface_400Regular', size: 26, spacing: 0 },
+  { id: 'deco', name: 'Light and elegant', family: 'JosefinSans_300Light', size: 26, spacing: 0.5 },
+  { id: 'friendly', name: 'Round and friendly', family: 'Poppins_600SemiBold', size: 24, spacing: -0.5 },
+  { id: 'poster', name: 'Poster caps', family: 'BebasNeue_400Regular', size: 32, spacing: 0.5 },
+  { id: 'heavy', name: 'Heavy headline', family: 'ArchivoBlack_400Regular', size: 23, spacing: -0.5 },
+  { id: 'typewriter', name: 'Typewriter', family: 'SpaceMono_400Regular', size: 21, spacing: -0.5 },
+  { id: 'hand', name: 'Handwritten', family: 'Caveat_600SemiBold', size: 32, spacing: 0 },
 ];
 
 export function Fonts({ navigation }: P<'Fonts'>) {

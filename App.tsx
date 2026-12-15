@@ -1,3 +1,11 @@
+import { DMSerifDisplay_400Regular } from '@expo-google-fonts/dm-serif-display/400Regular';
+import { BebasNeue_400Regular } from '@expo-google-fonts/bebas-neue/400Regular';
+import { Poppins_600SemiBold } from '@expo-google-fonts/poppins/600SemiBold';
+import { Caveat_600SemiBold } from '@expo-google-fonts/caveat/600SemiBold';
+import { SpaceMono_400Regular } from '@expo-google-fonts/space-mono/400Regular';
+import { AbrilFatface_400Regular } from '@expo-google-fonts/abril-fatface/400Regular';
+import { JosefinSans_300Light } from '@expo-google-fonts/josefin-sans/300Light';
+import { ArchivoBlack_400Regular } from '@expo-google-fonts/archivo-black/400Regular';
 import { BodoniModa_400Regular } from '@expo-google-fonts/bodoni-moda/400Regular';
 import { CormorantGaramond_300Light } from '@expo-google-fonts/cormorant-garamond/300Light';
 import { CormorantGaramond_400Regular } from '@expo-google-fonts/cormorant-garamond/400Regular';
@@ -79,6 +87,14 @@ export default function App() {
     BodoniModa_400Regular,
     Oswald_500Medium,
     PlayfairDisplay_400Regular_Italic,
+    DMSerifDisplay_400Regular,
+    BebasNeue_400Regular,
+    Poppins_600SemiBold,
+    Caveat_600SemiBold,
+    SpaceMono_400Regular,
+    AbrilFatface_400Regular,
+    JosefinSans_300Light,
+    ArchivoBlack_400Regular,
     InterTight_400Regular,
     InterTight_500Medium,
     InterTight_600SemiBold,
