@@ -1,12 +1,12 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useState } from 'react';
-import { Image, Pressable, Text, View } from 'react-native';
+import { Image, Pressable, View } from 'react-native';
 import { SAMPLES } from '../samples';
 import { LiveCover } from './live';
 import type { Stack } from '../nav';
 import { useBrand } from '../state';
 import { c, f, paletteGroups, palettes } from '../theme';
-import { AddOwn, Button, Chip, Field, Option, Progress, Rise, Scene, Screen, Title, Wordmark, s, tap } from '../ui';
+import { AddOwn, Button, Chip, Field, Option, Progress, Rise, Scene, Screen, Title, Wordmark, s, tap, Text } from '../ui';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
 const TOTAL = 6;
@@ -26,9 +26,10 @@ export function Welcome({ navigation }: P<'Welcome'>) {
         <Text style={{ fontFamily: f.display, fontSize: 22, letterSpacing: -0.3, color: c.ink, textAlign: 'center' }}>The Instagram team you never hired.</Text>
       </View>
       <View style={{ gap: 12 }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Text style={s.eyebrow}>Your week, done for you</Text>
-          <Text style={[s.small, { fontFamily: f.sansSemi, color: c.ink }]}>Swipe or tap the carousels</Text>
+        <View style={{ gap: 4 }}>
+          <Text style={s.eyebrow}>A week Musa made</Text>
+          <Text style={{ fontFamily: f.display, fontSize: 18, letterSpacing: -0.3, color: c.ink }}>See what yours could look like</Text>
+          <Text style={s.small}>Reels play on their own. Swipe or tap the carousels.</Text>
         </View>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
           {FEED.map((x) => (

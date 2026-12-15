@@ -1,12 +1,12 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import * as ImagePicker from 'expo-image-picker';
 import React, { useState } from 'react';
-import { Image, Pressable, Text, View } from 'react-native';
+import { Image, Pressable, View } from 'react-native';
 import type { Stack } from '../nav';
 import { useBrand } from '../state';
 import { c, f } from '../theme';
 import { BASE_MAX_PER_DAY, KINDS, SLOTS } from '../plan';
-import { Scene, Button, Field, Option, Progress, Screen, Title, Toggle, s, tap, Tag, Wordmark } from '../ui';
+import { Scene, Button, Field, Option, Progress, Screen, Title, Toggle, s, tap, Tag, Wordmark, Text } from '../ui';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
 

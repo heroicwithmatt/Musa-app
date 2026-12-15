@@ -8,7 +8,7 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Text,
+  Text as RNText,
   TextInput,
   TextInputProps,
   TextStyle,
@@ -478,6 +478,23 @@ export const HOUSE_COVER: CoverStyle = { family: COVER_FONT, scale: 0.058, y: 0.
  * like a 1080 wide post shrunk down. y sets where the block sits: space above and
  * below it split y to 1 - y, so 0.5 is centred and 0.2 sits near the top.
  */
+
+// House style: every full stop drops to a new line (Matt, 15 Dec).
+// Numbered steps ("1. ") and short abbreviations ("Ep. 04") stay on one line.
+const KEEP = /^(\d+|Ep|St|Dr|Mr|Ms|Mrs|vs|e\.g|i\.e)$/i;
+export function breakLines(t: string): string {
+  return t.replace(/(\S+)\. +(?=\S)/g, (m, w: string) => (KEEP.test(w) ? m : `${w}.\n`));
+}
+function brk(x: React.ReactNode): React.ReactNode {
+  if (typeof x === 'string') return breakLines(x);
+  if (Array.isArray(x)) return x.map(brk);
+  return x;
+}
+/** Drop-in for React Native Text that applies the full stop line breaks. */
+export function Text(props: React.ComponentProps<typeof RNText>) {
+  return <RNText {...props}>{brk(props.children)}</RNText>;
+}
+
 export function CoverText({ text, style, min = 7 }: { text: string; style: CoverStyle; min?: number }) {
   const [w, setW] = React.useState(0);
   const size = Math.max(min, w * style.scale);
@@ -507,7 +524,7 @@ export function CoverText({ text, style, min = 7 }: { text: string; style: Cover
       {w ? (
         <View style={{ flex: 1, paddingVertical: pad, paddingHorizontal: left ? pad : 0, alignItems: left ? 'flex-start' : 'center' }}>
           <View style={{ flex: style.y }} />
-          <Text
+          <RNText
             numberOfLines={5}
             style={{
               width: `${(style.width ?? 0.72) * 100}%` as any,
@@ -524,20 +541,20 @@ export function CoverText({ text, style, min = 7 }: { text: string; style: Cover
             }}
           >
             {text}
-          </Text>
-          {sub && sub.place === 'under' ? <Text style={[subText, { marginTop: size * 0.45, width: `${(style.width ?? 0.72) * 100}%` as any }]}>{sub.text}</Text> : null}
+          </RNText>
+          {sub && sub.place === 'under' ? <RNText style={[subText, { marginTop: size * 0.45, width: `${(style.width ?? 0.72) * 100}%` as any }]}>{sub.text}</RNText> : null}
           <View style={{ flex: 1 - style.y }} />
         </View>
       ) : null}
       {w && sub && sub.place !== 'under' ? (
-        <Text
+        <RNText
           style={[
             subText,
             { position: 'absolute', left: pad, right: pad, [sub.place]: pad } as any,
           ]}
         >
           {sub.text}
-        </Text>
+        </RNText>
       ) : null}
     </View>
   );

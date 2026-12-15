@@ -1,11 +1,11 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useEffect, useState } from 'react';
-import { Animated, Pressable, Share, Text, View } from 'react-native';
+import { Animated, Pressable, Share, View } from 'react-native';
 import type { Stack } from '../nav';
 import { HOOKS, resetPlan } from '../plan';
 import { useBrand } from '../state';
 import { c, f, palettes } from '../theme';
-import { BackIcon, Button, CoverText, HOUSE_COVER, Field, Option, Screen, Title, Toggle, s, tap, useAnim } from '../ui';
+import { BackIcon, Button, CoverText, HOUSE_COVER, Field, Option, Screen, Title, Toggle, s, tap, useAnim, Text } from '../ui';
 import { fonts } from './brand';
 import { Thumb } from './week';
 import { sample } from '../samples';

@@ -1,10 +1,10 @@
 import { Asset } from 'expo-asset';
 import { VideoView, useVideoPlayer } from 'expo-video';
 import React, { useRef, useState } from 'react';
-import { Image, NativeScrollEvent, Platform, NativeSyntheticEvent, Pressable, ScrollView, Text, View } from 'react-native';
+import { Image, NativeScrollEvent, Platform, NativeSyntheticEvent, Pressable, ScrollView, View } from 'react-native';
 import Svg, { Path, Rect } from 'react-native-svg';
 import type { Frame, Sample } from '../samples';
-import { CoverText } from '../ui';
+import { CoverText, Text } from '../ui';
 
 
 /** A photo filling the frame, zoomed and shifted by a Frame. */

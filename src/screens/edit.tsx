@@ -1,11 +1,11 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import type { Stack } from '../nav';
 import { CAPTIONS, HOOKS, KINDS, TRACKS, audioFor, clipIndex, usePlan } from '../plan';
 import { useBrand } from '../state';
 import { c } from '../theme';
-import { BackIcon, Button, Chip, Field, Screen, Title, s, tap } from '../ui';
+import { BackIcon, Button, Chip, Field, Screen, Title, s, tap, Text } from '../ui';
 import { SAMPLES } from '../samples';
 import { Thumb } from './week';
 

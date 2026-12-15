@@ -1,12 +1,12 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Svg, { Path } from 'react-native-svg';
-import { Animated, Image, PanResponder, Platform, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { Animated, Image, PanResponder, Platform, Pressable, View, useWindowDimensions } from 'react-native';
 import type { Stack } from '../nav';
 import { Brand, useBrand } from '../state';
 import { c, f, palettes } from '../theme';
 import * as ImagePicker from 'expo-image-picker';
-import { CoverText, HOUSE_COVER, BackIcon, Button, Rise, Screen, buzz, s, tap, useAnim, Tag } from '../ui';
+import { CoverText, HOUSE_COVER, BackIcon, Button, Rise, Screen, buzz, s, tap, useAnim, Tag, Text } from '../ui';
 import { fonts } from './brand';
 import { Post, clipIndex, resetPlan, usePlan } from '../plan';
 import { sample } from '../samples';
