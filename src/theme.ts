@@ -50,7 +50,7 @@ export const palettes: Palette[] = [
   { id: 'terracotta', group: 'earthy', name: 'Terracotta', why: 'Sun-baked clay tones. Warm, summery, a bit Mediterranean.', colors: ['#F7EEE6', '#E8C9B0', '#C98B67', '#9A5B3E', '#3E2A22'] },
   { id: 'sea', group: 'earthy', name: 'Sea salt', why: 'Washed blues and greys. Coastal and calm.', colors: ['#F4F5F2', '#D6DEDD', '#A9BCC0', '#2F5D73', '#1F2A30'] },
   { id: 'forest', group: 'earthy', name: 'Forest and leather', why: 'Deep greens and tan. Rugged and classic.', colors: ['#F1EEE6', '#CBD3C1', '#7C6A4E', '#4E5B3E', '#23261E'] },
-  { id: 'rose', group: 'colour', name: 'Blush', why: 'Soft pinks. Sweet, romantic and approachable.', colors: ['#FBF3F1', '#F2D9D5', '#E2B1AA', '#B56F6A', '#4A2E2C'] },
+  { id: 'rose', group: 'colour', name: 'Rose clay', why: 'Dusty pinks and clay. Soft, warm and easy on the eye.', colors: ['#FBF3F1', '#F2D9D5', '#E2B1AA', '#B56F6A', '#4A2E2C'] },
   { id: 'cherry', group: 'colour', name: 'Cherry', why: 'Cream with a hit of red. Confident and memorable.', colors: ['#FAF4F0', '#EFD8D4', '#C98E8E', '#A3161D', '#3A1C1E'] },
   { id: 'midnight', group: 'colour', name: 'Midnight', why: 'Navy and slate. Moody, sleek and night-time.', colors: ['#EEF0F2', '#C7CDD3', '#7D8A96', '#2E3B4A', '#14191F'] },
   { id: 'citrus', group: 'colour', name: 'Citrus', why: 'Sunny yellows and orange. Loud, fun and full of energy.', colors: ['#FFF8EC', '#FFE2A8', '#F6A94A', '#E5532D', '#2A1E1A'] },
