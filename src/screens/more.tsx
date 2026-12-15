@@ -35,8 +35,8 @@ export function FirstPost({ navigation }: P<'FirstPost'>) {
   const font = fonts.find((t) => t.id === brand.font) ?? fonts[0];
   const hook = brand.message.trim()
     ? brand.message.trim().split(/[,.]/)[0]
-    : brand.picture.escape
-      ? `A slow week, ${brand.picture.escape} edition`
+    : brand.picture.year
+      ? `This year is about ${brand.picture.year.toLowerCase()}`
       : HOOKS[0];
   const fade = useAnim(0);
   useEffect(() => {

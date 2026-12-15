@@ -7,7 +7,7 @@ import { LiveCover } from './live';
 import type { Stack } from '../nav';
 import { useBrand } from '../state';
 import { c, f, paletteGroups, palettes } from '../theme';
-import { AddOwn, Button, Chip, Field, Option, Progress, Rise, Scene, Screen, Title, Wordmark, s, tap, Text } from '../ui';
+import { AddOwn, Button, Chip, Field, Option, Progress, Rise, Screen, Title, Wordmark, s, tap, Text } from '../ui';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
 const TOTAL = 6;
@@ -121,23 +121,24 @@ function WeekSheet({ creator, onClose, onStart }: { creator: CreatorWeek | null;
 }
 
 // Ordered from the most neutral (what most people pick) to the most colourful.
+// Each aesthetic is a photo graded in that look, and comes with a palette that suits it.
 const aesthetics = [
-  { name: 'Clean and minimal', top: '#F4F2EE', bottom: '#DEDAD2', arch: '#FFFFFF' },
-  { name: 'Quiet luxury', top: '#E9E2D6', bottom: '#6B5B4B', arch: '#F8F5EF' },
-  { name: 'Black and white', top: '#F2F2F0', bottom: '#151515', arch: '#FFFFFF' },
-  { name: 'Fresh and natural', top: '#F4ECE6', bottom: '#E5D3C6', arch: '#FFFFFF' },
-  { name: 'Old money', top: '#E6E1CF', bottom: '#4F5A3E', arch: '#C9A86A' },
-  { name: 'Dark and moody', top: '#4A4642', bottom: '#1F1D1B', arch: '#8B847A' },
-  { name: 'Coastal calm', top: '#E4E6E0', bottom: '#8FAAB3', arch: '#F6EFE3' },
-  { name: 'Gym and grind', top: '#C9CCCF', bottom: '#30343A', arch: '#F8F5EF' },
-  { name: 'Earthy', top: '#E8C9B0', bottom: '#9A5B3E', arch: '#C98B67' },
-  { name: 'Outdoors', top: '#CBD3C1', bottom: '#4E5B3E', arch: '#F8F5EF' },
-  { name: 'Surf', top: '#E8E2D4', bottom: '#5E8FA3', arch: '#F8F5EF' },
-  { name: 'Golden hour', top: '#EFD9B8', bottom: '#8A7660', arch: '#C23B22' },
-  { name: 'Soft and light', top: '#F6E3E1', bottom: '#E3B7B5', arch: '#FFFFFF' },
-  { name: 'Wine bar', top: '#EFD8D4', bottom: '#8E3B46', arch: '#F8F5EF' },
-  { name: 'Streetwear', top: '#D9D9D6', bottom: '#2B2B2B', arch: '#A3161D' },
-  { name: 'City night', top: '#A9B4BC', bottom: '#1F2A30', arch: '#E9DCC4' },
+  { name: 'Clean and minimal', img: require('../../assets/aesthetics/clean.jpg'), palette: 'cream' },
+  { name: 'Quiet luxury', img: require('../../assets/aesthetics/luxury.jpg'), palette: 'oat' },
+  { name: 'Black and white', img: require('../../assets/aesthetics/bw.jpg'), palette: 'blush' },
+  { name: 'Fresh and natural', img: require('../../assets/aesthetics/fresh.jpg'), palette: 'cream' },
+  { name: 'Old money', img: require('../../assets/aesthetics/oldmoney.jpg'), palette: 'forest' },
+  { name: 'Dark and moody', img: require('../../assets/aesthetics/moody.jpg'), palette: 'midnight' },
+  { name: 'Coastal calm', img: require('../../assets/aesthetics/coastal.jpg'), palette: 'sea' },
+  { name: 'Gym and grind', img: require('../../assets/aesthetics/gym.jpg'), palette: 'concrete' },
+  { name: 'Earthy', img: require('../../assets/aesthetics/earthy.jpg'), palette: 'terracotta' },
+  { name: 'Outdoors', img: require('../../assets/aesthetics/outdoors.jpg'), palette: 'olive' },
+  { name: 'Surf', img: require('../../assets/aesthetics/surf.jpg'), palette: 'sea' },
+  { name: 'Golden hour', img: require('../../assets/aesthetics/golden.jpg'), palette: 'citrus' },
+  { name: 'Soft and light', img: require('../../assets/aesthetics/soft.jpg'), palette: 'rose' },
+  { name: 'Wine bar', img: require('../../assets/aesthetics/wine.jpg'), palette: 'cherry' },
+  { name: 'Streetwear', img: require('../../assets/aesthetics/street.jpg'), palette: 'sand' },
+  { name: 'City night', img: require('../../assets/aesthetics/night.jpg'), palette: 'midnight' },
 ];
 
 export function Aesthetic({ navigation }: P<'Aesthetic'>) {
@@ -145,17 +146,17 @@ export function Aesthetic({ navigation }: P<'Aesthetic'>) {
   return (
     <Screen footer={<Button label="Continue" onPress={() => navigation.navigate('Fonts')} />}>
       <Progress label="Build your brand" step={1} total={TOTAL} onBack={navigation.goBack} />
-      <Title sub="This sets the mood and colours of your whole page, so every post looks like it belongs together. Most people start with a neutral look up top. You can change it any time.">What's your aesthetic?</Title>
+      <Title sub="This is the mood of your page. Musa edits every photo and video in this style, so your posts look like they belong together. You pick your exact colours on a later page.">What's your aesthetic?</Title>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14 }}>
         {aesthetics.map((a) => (
           <Option
             key={a.name}
             label={a.name}
             on={brand.aesthetic === a.name}
-            onPress={() => set({ aesthetic: a.name })}
+            onPress={() => set({ aesthetic: a.name, palette: a.palette })}
             style={{ width: '47%', flexGrow: 1, padding: 8, gap: 10 }}
           >
-            <Scene height={124} radius={12} top={a.top} bottom={a.bottom} arch={a.arch} inset={0.22} />
+            <Image source={a.img} resizeMode="cover" style={{ width: '100%', height: 124, borderRadius: 12 }} />
             <Text style={{ fontFamily: f.display, fontSize: 16, letterSpacing: -0.4, color: c.ink, paddingHorizontal: 6, paddingBottom: 4 }}>
               {a.name}
             </Text>
@@ -242,6 +243,9 @@ export function Palette({ navigation }: P<'Palette'>) {
       <Title sub="Sticking to a few colours makes your grid look like one brand, so people know it's you before they read your name. Musa uses them for cover text, borders and backgrounds, and picks photos that match.">
         Choose your palette
       </Title>
+      {aesthetics.some((a) => a.name === brand.aesthetic && a.palette === brand.palette) ? (
+        <Text style={[s.small, { marginTop: -8 }]}>We picked {palettes.find((p) => p.id === brand.palette)?.name} to match {brand.aesthetic}. Keep it or choose another.</Text>
+      ) : null}
       <View style={{ gap: 22 }}>
         {paletteGroups.map((g) => (
           <View key={g.id} style={{ gap: 10 }}>
@@ -308,13 +312,14 @@ export function Feel({ navigation }: P<'Feel'>) {
   );
 }
 
-const questions: { key: string; q: string; options: string[] }[] = [
-  { key: 'escape', q: 'Your dream escape', options: ['Amalfi coast', 'Mykonos', 'Tulum', 'Byron Bay', 'Paris', 'Kyoto', 'Bali', 'Santorini', 'New York', 'Lake Como', 'Tokyo', 'Ibiza', 'Queenstown', 'Patagonia', 'Monaco', 'Mexico City', 'Sri Lanka'] },
-  { key: 'drink', q: 'Your drink', options: ['Iced oat latte', 'Matcha', 'Aperol spritz', 'Natural wine', 'Green juice', 'Espresso', 'Chai', 'Espresso martini', 'Sparkling water', 'Cold beer', 'Negroni', 'Protein shake', 'Long black', 'Whisky', 'Pink lemonade', 'Kombucha'] },
-  { key: 'dress', q: 'Your go-to outfit', options: ['Linen everything', 'Tailored', 'Gym fit', 'Vintage denim', 'Streetwear', 'Oversized knit', 'Blazer and jeans', 'Matching set', 'Whatever is clean', 'Linen dress', 'Slip skirt', 'Sundress', 'Little black dress', 'Boardshorts and tee', 'Suit', 'Workwear', 'Hoodie and trackies', 'Polo and chinos', 'Cargo and boots'] },
-  { key: 'home', q: 'Your dream home', options: ['White villa', 'City loft', 'Beach shack', 'Country cottage', 'Paris apartment', 'Desert retreat', 'Queenslander', 'Penthouse', 'Cabin in the woods', 'Warehouse conversion', 'Surf shack'] },
-  { key: 'car', q: 'Your car', options: ['Vintage convertible', 'Range Rover', 'Old Mini', 'Bike and a basket', 'Jeep', 'Tesla', 'Vespa', 'Ute', 'Vintage 4x4', 'Porsche', 'Motorbike', 'Pastel Fiat', 'Muscle car'] },
-  { key: 'sunday', q: 'Your Sunday', options: ['Farmers market', 'Workout then brunch', 'Beach all day', 'Gallery and wine', 'Bed and a book', 'Long lunch', 'Hike', 'Reset and meal prep', 'Pilates then brunch', 'Footy and a pub', 'Surf then brekkie', 'Golf', 'Gaming', 'Nails and lunch', 'Gym then a big feed'] },
+const questions: { key: string; tag: string; q: string; options: string[] }[] = [
+  { key: 'party', tag: 'Party', q: "At a party you're", options: ['On the dance floor', 'Deep chat in the kitchen', 'Running the playlist', 'Hosting', 'Making everyone laugh', 'Taking the photos', 'Patting the dog', 'Meeting everyone', 'Home by ten', 'Not at the party'] },
+  { key: 'friend', tag: 'Friends', q: 'Your friends come to you for', options: ['Honest advice', 'A laugh', 'Outfit help', 'Where to eat', 'Training tips', 'A plan', 'Calm', 'Hype', 'Money sense', 'Travel tips', 'A reality check', 'A shoulder'] },
+  { key: 'obsession', tag: 'Obsession', q: 'You never shut up about', options: ['My dog', 'My training', 'A show I love', 'My coffee order', 'My hometown', 'My star sign', 'My team', 'My skincare', 'A trip I took', 'My business', "Mum's cooking", 'A podcast', 'My partner', 'Music'] },
+  { key: 'habit', tag: 'Bad habit', q: 'Your bad habit, the fun kind', options: ['Always late', 'One more episode', 'Overthinking texts', 'Midnight online shopping', 'Starting, never finishing', "Can't say no", 'Too competitive', 'Another coffee', 'Leaving people on read', 'Talking over the movie'] },
+  { key: 'sunday', tag: 'Day off', q: 'Your perfect day off', options: ['Farmers market', 'Workout then brunch', 'Beach all day', 'Gallery and wine', 'Bed and a book', 'Long lunch', 'Hike', 'Reset and meal prep', 'Footy and a pub', 'Surf then brekkie', 'Golf', 'Gaming', 'Nails and lunch', 'Gym then a big feed'] },
+  { key: 'bed', tag: 'Mornings', q: 'What gets you out of bed', options: ['Coffee', 'Training', 'My dog', 'Work I love', 'The sunrise', 'My kids', 'A goal I am chasing', 'My alarm, barely', 'Breakfast', 'Not wanting to miss out'] },
+  { key: 'year', tag: 'This year', q: "This year you're all about", options: ['Getting strong', 'Making money', 'Slowing down', 'Travel', 'Love', 'Starting something', 'Saying yes', 'Saying no', 'Healing', 'Having fun', 'Finding my people', 'Levelling up'] },
 ];
 
 export function Picture({ navigation }: P<'Picture'>) {
@@ -335,7 +340,7 @@ export function Picture({ navigation }: P<'Picture'>) {
       }
     >
       <Progress label="Build your brand" step={5} total={TOTAL} onBack={back} />
-      <Title sub="A few fun ones. They shape the world your posts live in.">Paint your picture</Title>
+      <Title sub="A few fun ones. They tell Musa who you really are, so your posts sound like you and not like everyone else.">Paint your picture</Title>
       <View style={{ gap: 12 }}>
         <Text style={s.label}>{q.q}</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
@@ -369,7 +374,7 @@ export function Picture({ navigation }: P<'Picture'>) {
               }}
             >
               <Text style={{ fontFamily: f.sans, fontSize: 12, color: c.muted }}>
-                {qq.q.replace('Your ', '').replace('go-to ', '')}
+                {qq.tag}
               </Text>
             </Pressable>
           ))}

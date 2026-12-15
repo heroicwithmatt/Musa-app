@@ -310,7 +310,7 @@ export function Option({
   );
 }
 
-export function Toggle({ on, onPress, label, sub }: { on: boolean; onPress: () => void; label: string; sub?: string }) {
+export function Toggle({ on, onPress, label, sub, light }: { on: boolean; onPress: () => void; label: string; sub?: string; light?: boolean }) {
   return (
     <Pressable
       accessibilityRole="switch"
@@ -319,11 +319,11 @@ export function Toggle({ on, onPress, label, sub }: { on: boolean; onPress: () =
         tap();
         onPress();
       }}
-      style={{ flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 14, borderTopWidth: 1, borderColor: c.line }}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: light ? 0 : 14, borderTopWidth: light ? 0 : 1, borderColor: c.line }}
     >
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={{ fontFamily: f.sans, fontSize: 15, color: c.ink }}>{label}</Text>
-        {sub ? <Text style={{ fontFamily: f.sansLight, fontSize: 13, color: c.muted }}>{sub}</Text> : null}
+        <Text style={{ fontFamily: light ? f.sansSemi : f.sans, fontSize: 15, color: light ? c.paper : c.ink }}>{label}</Text>
+        {sub ? <Text style={{ fontFamily: f.sansLight, fontSize: 13, color: light ? 'rgba(248,245,239,0.86)' : c.muted }}>{sub}</Text> : null}
       </View>
       <View
         style={{
@@ -331,11 +331,11 @@ export function Toggle({ on, onPress, label, sub }: { on: boolean; onPress: () =
           height: 28,
           borderRadius: 14,
           padding: 3,
-          backgroundColor: on ? c.ink : c.line,
+          backgroundColor: light ? (on ? c.paper : 'rgba(248,245,239,0.35)') : on ? c.ink : c.line,
           alignItems: on ? 'flex-end' : 'flex-start',
         }}
       >
-        <View style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: c.paper }} />
+        <View style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: light ? c.red : c.paper }} />
       </View>
     </Pressable>
   );

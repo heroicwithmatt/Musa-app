@@ -264,20 +264,44 @@ export function Rhythm({ navigation }: P<'Rhythm'>) {
       </View>
       <View style={{ gap: 10 }}>
         <Text style={s.eyebrow}>Each day</Text>
-        <View style={{ flexDirection: 'row', gap: 8 }}>
-          {[1, 2, 3, 4].map((n) => (
+        <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-end' }}>
+          {[1, 2].map((n) => (
             <Option
               key={n}
               label={`${n} a day`}
               on={brand.perDay === n}
-              onPress={() => set(n > BASE_MAX_PER_DAY ? { perDay: n, plan: 'muse' } : { perDay: n })}
-              style={{ flex: 1, paddingVertical: 12, alignItems: 'center' }}
+              onPress={() => set({ perDay: n })}
+              style={{ flex: 1, height: 64, paddingVertical: 0, alignItems: 'center', justifyContent: 'center' }}
             >
               <Text style={{ fontFamily: f.display, fontSize: 19, letterSpacing: -0.4, color: c.ink }}>{n}</Text>
               <Text style={s.small}>{n === 1 ? 'post' : 'posts'}</Text>
-              {n > BASE_MAX_PER_DAY ? <Text style={[s.small, { fontSize: 10, color: c.red, fontFamily: f.sansSemi }]}>Muse</Text> : null}
             </Option>
           ))}
+          {/* 3 and 4 a day sit together in one red bubble: they come with the Muse plan. */}
+          <View style={{ flex: 2, gap: 6 }}>
+            <Text style={{ fontFamily: f.sansSemi, fontSize: 11, letterSpacing: 0.6, color: c.red, textAlign: 'center' }}>Available in the Muse plan</Text>
+            <View style={{ flexDirection: 'row', height: 64, borderRadius: 999, backgroundColor: c.red, padding: 5, gap: 5 }}>
+              {[3, 4].map((n) => {
+                const on = brand.perDay === n;
+                return (
+                  <Pressable
+                    key={n}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${n} a day, Muse plan`}
+                    accessibilityState={{ selected: on }}
+                    onPress={() => {
+                      tap();
+                      set({ perDay: n, plan: 'muse' });
+                    }}
+                    style={{ flex: 1, borderRadius: 999, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.paper : 'transparent' }}
+                  >
+                    <Text style={{ fontFamily: f.display, fontSize: 19, letterSpacing: -0.4, color: on ? c.red : c.paper }}>{n}</Text>
+                    <Text style={[s.small, { color: on ? c.red : c.paper }]}>posts</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          </View>
         </View>
         <Text style={s.small}>Musa posts up to {BASE_MAX_PER_DAY} a day. Musa Muse goes up to 4.</Text>
         <View style={{ gap: 12, paddingTop: 4 }}>
@@ -334,31 +358,52 @@ export function Rhythm({ navigation }: P<'Rhythm'>) {
           label="Trial reels"
           sub="Test new hooks on people who don't follow you yet. Musa Muse plan."
         />
+      </View>
+      {/* Ease in and its four-week plan sit in one red bubble so they read as one thing. */}
+      <View style={{ borderRadius: 22, backgroundColor: c.red, padding: 16, gap: 14 }}>
         <Toggle
+          light
           on={brand.rampUp}
           onPress={() => set({ rampUp: !brand.rampUp })}
           label="Ease in safely"
           sub="Start with 1 post a day and build up over four weeks, so Instagram sees steady growth, not a sudden burst."
         />
+        {brand.rampUp && brand.perDay > 1 ? (
+          <View style={{ borderRadius: 14, backgroundColor: c.paper, padding: 14, gap: 8 }}>
+            <Text style={s.eyebrow}>Your first month</Text>
+            {[1, 2, 3, 4].map((w) => (
+              <View key={w} style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                <Text style={[s.body, { fontSize: 14 }]}>Week {w}</Text>
+                <Text style={s.small}>{Math.min(brand.perDay, [1, 1, 2, 4][w - 1])} a day</Text>
+              </View>
+            ))}
+          </View>
+        ) : null}
       </View>
-      {brand.rampUp && brand.perDay > 1 ? (
-        <View style={{ borderRadius: 18, backgroundColor: c.card, padding: 14, gap: 8 }}>
-          <Text style={s.eyebrow}>Your first month</Text>
-          {[1, 2, 3, 4].map((w) => (
-            <View key={w} style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-              <Text style={[s.body, { fontSize: 14 }]}>Week {w}</Text>
-              <Text style={s.small}>
-                {Math.min(brand.perDay, [1, 1, 2, 4][w - 1])} a day
-              </Text>
-            </View>
-          ))}
-        </View>
-      ) : null}
     </Screen>
   );
 }
 
+// Muse goes first: it's the plan we want people to pick.
 const plans = [
+  {
+    id: 'muse' as const,
+    name: 'Musa Muse',
+    tag: 'The full team',
+    line: 'Make me famous',
+    price: '$59.99',
+    per: ' / month',
+    points: [
+      'Everything in Musa, turned all the way up',
+      'Up to 4 posts a day',
+      'Trial reels that test new hooks on people who don\'t follow you yet',
+      'Unlimited Talk to Musa, by voice or text',
+      'Voice memos and notes turned into brand facts you confirm',
+      'Deeper follow-up questions on your values, story and how you think',
+      'A voice that keeps learning, so every post sounds more like you',
+      'Priority edits and first access to new features',
+    ],
+  },
   {
     id: 'musa' as const,
     name: 'Musa',
@@ -376,24 +421,6 @@ const plans = [
     price: '$249',
     per: ' / year',
     points: ['Everything in Musa, all year round', 'Works out at $20.75 a month', 'Save $110 on paying monthly'],
-  },
-  {
-    id: 'muse' as const,
-    name: 'Musa Muse',
-    tag: 'All in',
-    line: 'Make me famous',
-    price: '$59.99',
-    per: ' / month',
-    points: [
-      'Everything in Musa, turned all the way up',
-      'Up to 4 posts a day',
-      'Trial reels that test new hooks on people who don\'t follow you yet',
-      'Unlimited Talk to Musa, by voice or text',
-      'Voice memos and notes turned into brand facts you confirm',
-      'Deeper follow-up questions on your values, story and how you think',
-      'A voice that keeps learning, so every post sounds more like you',
-      'Priority edits and first access to new features',
-    ],
   },
 ];
 
@@ -422,8 +449,9 @@ export function Plans({ navigation }: P<'Plans'>) {
       <View style={{ gap: 12 }}>
         {plans.map((p) => {
           const on = brand.plan === p.id;
-          const fg = c.ink;
           const top = p.id === 'muse';
+          const fg = top ? c.paper : c.ink;
+          const soft = top ? 'rgba(248,245,239,0.82)' : c.muted;
           return (
             <Option
               key={p.id}
@@ -431,30 +459,36 @@ export function Plans({ navigation }: P<'Plans'>) {
               on={on}
               onPress={() => set(p.id === 'muse' ? { plan: p.id } : { plan: p.id, perDay: Math.min(brand.perDay, BASE_MAX_PER_DAY) })}
               style={{
-                padding: 16,
-                paddingHorizontal: 18,
-                gap: 10,
-                borderRadius: 18,
-                backgroundColor: on ? c.stone : c.card,
-                borderColor: on ? c.ink : 'transparent',
+                padding: top ? 20 : 16,
+                paddingHorizontal: top ? 20 : 18,
+                gap: top ? 14 : 10,
+                borderRadius: top ? 24 : 18,
+                backgroundColor: top ? c.red : on ? c.stone : c.card,
+                borderWidth: top ? 3 : 1,
+                borderColor: on ? c.ink : top ? c.red : 'transparent',
               }}
             >
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <View style={{ gap: 6, flex: 1 }}>
-                  <Tag color={top ? c.red : c.ink}>{p.tag}</Tag>
-                  <Text style={{ fontFamily: f.display, fontSize: top ? 24 : 20, letterSpacing: -0.5, color: fg }}>{p.name}</Text>
-                  <Text style={{ fontFamily: f.sansSemi, fontSize: 15, color: top ? c.red : c.muted }}>{p.line}</Text>
+                  <Tag color={top ? c.paper : c.ink} ink={top ? c.red : undefined}>{p.tag}</Tag>
+                  <Text style={{ fontFamily: f.display, fontSize: top ? 30 : 20, letterSpacing: top ? -0.9 : -0.5, color: fg }}>{p.name}</Text>
+                  <Text style={{ fontFamily: f.sansSemi, fontSize: top ? 17 : 15, color: soft }}>{p.line}</Text>
                 </View>
-                <Text style={{ fontFamily: f.sans, fontSize: 15, color: fg }}>
-                  {p.price}
-                  <Text style={{ fontSize: 12, color: c.muted }}>{p.per}</Text>
-                </Text>
+                <View style={{ alignItems: 'flex-end', gap: 8 }}>
+                  <View style={{ width: 24, height: 24, borderRadius: 12, borderWidth: 1.5, borderColor: top ? c.paper : on ? c.ink : c.line, backgroundColor: on ? (top ? c.paper : c.ink) : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+                    {on ? <Text style={{ fontFamily: f.sansSemi, fontSize: 13, lineHeight: 16, color: top ? c.red : c.paper }}>✓</Text> : null}
+                  </View>
+                  <Text style={{ fontFamily: top ? f.sansSemi : f.sans, fontSize: top ? 18 : 15, color: fg }}>
+                    {p.price}
+                    <Text style={{ fontFamily: f.sans, fontSize: 12, color: soft }}>{p.per}</Text>
+                  </Text>
+                </View>
               </View>
-              <View style={{ gap: 4 }}>
+              <View style={{ gap: top ? 6 : 4 }}>
                 {p.points.map((pt) => (
                   <View key={pt} style={{ flexDirection: 'row', gap: 10 }}>
-                    <Text style={{ color: c.red }}>—</Text>
-                    <Text style={{ fontFamily: f.sans, fontSize: 13, lineHeight: 18, color: fg }}>{pt}</Text>
+                    <Text style={{ color: top ? c.paper : c.red }}>—</Text>
+                    <Text style={{ flex: 1, fontFamily: f.sans, fontSize: top ? 14 : 13, lineHeight: top ? 19 : 18, color: fg }}>{pt}</Text>
                   </View>
                 ))}
               </View>
