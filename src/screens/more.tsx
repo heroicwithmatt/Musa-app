@@ -1,13 +1,14 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useEffect, useState } from 'react';
-import { Animated, Pressable, Share, Text, View } from 'react-native';
+import { Animated, Pressable, Share, View } from 'react-native';
 import type { Stack } from '../nav';
 import { HOOKS, resetPlan } from '../plan';
 import { useBrand } from '../state';
 import { c, f, palettes } from '../theme';
-import { BackIcon, Button, Field, Option, Screen, Title, Toggle, s, tap, useAnim } from '../ui';
+import { BackIcon, Button, CoverText, HOUSE_COVER, Field, Option, Screen, Title, Toggle, s, tap, useAnim, Text } from '../ui';
 import { fonts } from './brand';
 import { Thumb } from './week';
+import { sample } from '../samples';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
 
@@ -34,9 +35,9 @@ export function FirstPost({ navigation }: P<'FirstPost'>) {
   const font = fonts.find((t) => t.id === brand.font) ?? fonts[0];
   const hook = brand.message.trim()
     ? brand.message.trim().split(/[,.]/)[0]
-    : brand.picture.escape
-      ? `A slow week, ${brand.picture.escape} edition`
-      : HOOKS[1];
+    : brand.picture.year
+      ? `This year is about ${brand.picture.year.toLowerCase()}`
+      : HOOKS[0];
   const fade = useAnim(0);
   useEffect(() => {
     Animated.timing(fade, { toValue: 1, duration: 900, delay: 250, useNativeDriver: true }).start();
@@ -55,23 +56,7 @@ export function FirstPost({ navigation }: P<'FirstPost'>) {
           <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
             <Thumb brand={brand} i={0} w="100%" h="100%" r={0} />
           </View>
-          <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '45%', backgroundColor: 'rgba(0,0,0,0.12)' }} />
-          <Text
-            style={{
-              position: 'absolute',
-              left: 22,
-              right: 22,
-              bottom: 26,
-              fontFamily: font.family,
-              fontSize: 28,
-              lineHeight: 32,
-              color: pal.colors[0],
-              textShadowColor: 'rgba(0,0,0,0.25)',
-              textShadowRadius: 10,
-            }}
-          >
-            {hook}
-          </Text>
+          <CoverText text={hook} style={hasPhoto ? { ...HOUSE_COVER, family: font.family } : sample(0).style} />
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingTop: 12 }}>
           <View style={{ width: 32, height: 32, borderRadius: 18, backgroundColor: pal.colors[3] }} />

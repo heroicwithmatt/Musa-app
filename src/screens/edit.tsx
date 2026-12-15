@@ -1,11 +1,12 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import type { Stack } from '../nav';
 import { CAPTIONS, HOOKS, KINDS, TRACKS, audioFor, clipIndex, usePlan } from '../plan';
 import { useBrand } from '../state';
 import { c } from '../theme';
-import { BackIcon, Button, Chip, Field, Screen, Title, s, tap } from '../ui';
+import { BackIcon, Button, Chip, Field, Screen, Title, s, tap, Text } from '../ui';
+import { SAMPLES } from '../samples';
 import { Thumb } from './week';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
@@ -32,6 +33,8 @@ export function Edit({ navigation, route }: P<'Edit'>) {
   }
 
   const clips = Math.max(brand.moments.filter((m) => m.type === 'image').length, 6);
+  // With no photos of their own yet, offer every sample photo.
+  const shown = brand.moments.some((m) => m.type === 'image') ? clips : SAMPLES.length;
   const altHooks = HOOKS.filter((h) => h !== hook).slice((clip * 3) % 9, ((clip * 3) % 9) + 3);
   const save = () => {
     edit(post.id, {
@@ -97,7 +100,7 @@ export function Edit({ navigation, route }: P<'Edit'>) {
       <View style={{ gap: 10 }}>
         <Text style={s.label}>{kind === 'Reel' ? 'Clip' : kind === 'Carousel' ? 'Cover photo' : 'Photo'}</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
-          {Array.from({ length: clips }, (_, n) => (
+          {Array.from({ length: shown }, (_, n) => (
             <Pressable
               key={n}
               accessibilityRole="button"

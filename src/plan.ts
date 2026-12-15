@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
+import { SAMPLES } from './samples';
 import { Brand, useBrand } from './state';
 
 export type Post = {
@@ -30,23 +31,8 @@ export function audioFor(kind: string, n: number) {
   return `Trending audio · ${TRACKS[n % 3].toLowerCase()}`;
 }
 
-// Sample hooks until the AI writer is connected.
-export const HOOKS = [
-  '5 things I stopped doing to feel calmer',
-  'Slow mornings in my era of peace',
-  'Nobody tells you this about your 20s',
-  'Golden hour reset, come with me',
-  'What I eat in a soft week',
-  'The little rituals that changed my year',
-  'Romanticise your Tuesday with me',
-  'My 3 rules for a calmer phone',
-  'A day in my life, the slow version',
-  'Outfits that feel like a holiday',
-  'How I plan a week I actually like',
-  'Sunday reset, start to finish',
-  'Things that make my home feel like a hotel',
-  'If you need a sign to slow down',
-];
+// Sample hooks until the AI writer is connected. Each matches its sample photo.
+export const HOOKS = SAMPLES.map((x) => x.hook);
 const TRAVEL_HOOKS = [
   'Come with me to {place}',
   'What I packed for {place}',
@@ -97,6 +83,7 @@ function buildWeek(b: Brand): Post[] {
         time: sl.time,
         kind: trial ? 'Trial reel' : kind,
         hook,
+        clip: travel ? undefined : n % SAMPLES.length,
         caption: CAPTIONS[n % CAPTIONS.length],
         audio: audioFor(kind, n),
         status: 'waiting',

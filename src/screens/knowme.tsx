@@ -1,12 +1,12 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import Svg, { Path, Rect } from 'react-native-svg';
 import type { Stack } from '../nav';
 import { packs, totalQuestions } from '../questions';
 import { useBrand } from '../state';
 import { c, f } from '../theme';
-import { AddOwn, BackIcon, Button, Chip, Field, Progress, Screen, Title, s, tap } from '../ui';
+import { AddOwn, BackIcon, Button, Chip, Field, Progress, Screen, Title, s, tap, Text } from '../ui';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
 export const FREE_TALKS = 3;

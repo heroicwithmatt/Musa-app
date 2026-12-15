@@ -8,11 +8,15 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "backgroundColor": "#F6F1EA",
-    "splash": { "backgroundColor": "#F6F1EA" },
+    "splash": {
+      "backgroundColor": "#F6F1EA"
+    },
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "app.musa.studio",
-      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "app.musa.studio",
@@ -24,7 +28,10 @@
       },
       "predictiveBackGestureEnabled": false
     },
-    "web": { "favicon": "./assets/favicon.png", "output": "single" },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
     "plugins": [
       "expo-font",
       [
@@ -34,7 +41,9 @@
           "cameraPermission": false,
           "microphonePermission": false
         }
-      ]
+      ],
+      "expo-video",
+      "expo-asset"
     ]
   }
 }

@@ -1,14 +1,15 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Svg, { Path } from 'react-native-svg';
-import { Animated, Image, PanResponder, Platform, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { Animated, Image, PanResponder, Platform, Pressable, View, useWindowDimensions } from 'react-native';
 import type { Stack } from '../nav';
 import { Brand, useBrand } from '../state';
 import { c, f, palettes } from '../theme';
 import * as ImagePicker from 'expo-image-picker';
-import { Scene, BackIcon, Button, Rise, Screen, buzz, s, tap, useAnim, Tag } from '../ui';
+import { CoverText, HOUSE_COVER, BackIcon, Button, Rise, Screen, buzz, s, tap, useAnim, Tag, Text } from '../ui';
 import { fonts } from './brand';
 import { Post, clipIndex, resetPlan, usePlan } from '../plan';
+import { sample } from '../samples';
 import { answeredCount } from './knowme';
 import { totalQuestions } from '../questions';
 
@@ -154,18 +155,32 @@ export function Week({ navigation }: P<'Week'>) {
   );
 }
 
-export function Thumb({ brand, i, w, h, r = 12 }: { brand: Brand; i: number; w: number | string; h: number | string; r?: number }) {
-  const pal = palettes.find((p) => p.id === brand.palette) ?? palettes[0];
+export function Thumb({
+  brand,
+  i,
+  w,
+  h,
+  r = 12,
+  text,
+}: {
+  brand: Brand;
+  i: number;
+  w: number | string;
+  h: number | string;
+  r?: number;
+  /** Hook text laid over the photo, like a real post. */
+  text?: string;
+}) {
   const m = brand.moments.filter((x) => x.type === 'image');
-  if (m.length) {
-    return <Image source={{ uri: m[i % m.length].uri }} style={{ width: w as any, height: h as any, borderRadius: r }} resizeMode="cover" />;
-  }
+  const src = m.length ? { uri: m[i % m.length].uri } : sample(i).src;
   return (
-    <View style={{ width: w as any, height: h as any }}>
-      <Scene radius={r} top={pal.colors[1]} bottom={pal.colors[2]} arch={pal.colors[0]} inset={0.22} />
+    <View style={{ width: w as any, height: h as any, borderRadius: r, overflow: 'hidden', backgroundColor: c.stone }}>
+      <Image source={src} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
+      {text ? <CoverText text={text} style={m.length ? HOUSE_COVER : sample(i).style} min={5} /> : null}
     </View>
   );
 }
+
 
 function PostRow({ p, brand, onPress }: { p: Post; brand: Brand; onPress: () => void }) {
   const i = clipIndex(p);
@@ -176,7 +191,7 @@ function PostRow({ p, brand, onPress }: { p: Post; brand: Brand; onPress: () => 
       onPress={onPress}
       style={{ flexDirection: 'row', gap: 14, padding: 10, borderRadius: 18, backgroundColor: c.paper, alignItems: 'center' }}
     >
-      <Thumb brand={brand} i={i} w={64} h={80} />
+      <Thumb brand={brand} i={i} w={72} h={90} text={p.hook} />
       <View style={{ flex: 1, gap: 4 }}>
         <Text style={s.small}>
           {p.time} · {p.kind}
@@ -247,6 +262,8 @@ export function Approve({ navigation }: P<'Approve'>) {
   const crossOn = x.interpolate({ inputRange: [-110, 0], outputRange: [1, 0], extrapolate: 'clamp' });
   const rotate = x.interpolate({ inputRange: [-300, 0, 300], outputRange: ['-8deg', '0deg', '8deg'] });
   const i = current ? clipIndex(current) : 0;
+  const ownPhotos = brand.moments.some((m) => m.type === 'image');
+  const cover = ownPhotos ? { ...HOUSE_COVER, family: font.family, y: 0.45 } : sample(i).style;
 
   return (
     <Screen scroll={false} bg="#F3ECE2">
@@ -279,23 +296,11 @@ export function Approve({ navigation }: P<'Approve'>) {
                   {current.kind === 'Trial reel' ? 'Trial reel · non-followers' : current.kind}
                 </Text>
               </View>
-              <Text
-                style={{
-                  position: 'absolute',
-                  left: 24,
-                  right: 24,
-                  top: '24%',
-                  textAlign: 'center',
-                  fontFamily: font.family,
-                  fontSize: 30,
-                  lineHeight: 34,
-                  color: pal.colors[4],
-                  textShadowColor: 'rgba(247,242,234,0.6)',
-                  textShadowRadius: 8,
-                }}
-              >
-                {current.hook}
-              </Text>
+              {/* Text sits above the caption card, the photo is shaded as a whole. */}
+              <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: `rgba(0,0,0,${cover.shade ?? 0.28})` }} />
+              <View style={{ position: 'absolute', top: 40, left: 0, right: 0, bottom: 120 }}>
+                <CoverText text={current.hook} style={{ ...cover, shade: 0 }} />
+              </View>
               <Mark on={tickOn} kind="tick" />
               <Mark on={crossOn} kind="cross" />
               <View style={{ position: 'absolute', left: 14, right: 14, bottom: 14, padding: 14, paddingHorizontal: 16, borderRadius: 18, backgroundColor: 'rgba(247,242,234,0.92)', gap: 8 }}>
