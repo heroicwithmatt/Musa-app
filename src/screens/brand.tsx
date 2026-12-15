@@ -5,7 +5,7 @@ import { SAMPLES } from '../samples';
 import { LiveCover } from './live';
 import type { Stack } from '../nav';
 import { useBrand } from '../state';
-import { c, f, palettes } from '../theme';
+import { c, f, paletteGroups, palettes } from '../theme';
 import { AddOwn, Button, Chip, Field, Option, Progress, Rise, Scene, Screen, Title, Wordmark, s, tap } from '../ui';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
@@ -67,22 +67,24 @@ const FEED = ['Mon 7am', 'Mon 6pm', 'Tue 7am', 'Tue 6pm', 'Wed 7am', 'Wed 6pm'].
   sample: SAMPLES[i],
 }));
 
+// Ordered from the most neutral (what most people pick) to the most colourful.
 const aesthetics = [
-  { name: 'Coastal calm', top: '#E4E6E0', bottom: '#8FAAB3', arch: '#F6EFE3' },
-  { name: 'Old money', top: '#E6E1CF', bottom: '#4F5A3E', arch: '#C9A86A' },
   { name: 'Clean and minimal', top: '#F4F2EE', bottom: '#DEDAD2', arch: '#FFFFFF' },
-  { name: 'Earthy', top: '#E8C9B0', bottom: '#9A5B3E', arch: '#C98B67' },
-  { name: 'City night', top: '#A9B4BC', bottom: '#1F2A30', arch: '#E9DCC4' },
-  { name: 'Golden hour', top: '#EFD9B8', bottom: '#8A7660', arch: '#C23B22' },
-  { name: 'Soft and pretty', top: '#F6E3E1', bottom: '#E3B7B5', arch: '#FFFFFF' },
-  { name: 'Clean girl', top: '#F4ECE6', bottom: '#E5D3C6', arch: '#FFFFFF' },
-  { name: 'Romantic', top: '#EFD8D4', bottom: '#8E3B46', arch: '#F8F5EF' },
-  { name: 'Dark and moody', top: '#4A4642', bottom: '#1F1D1B', arch: '#8B847A' },
-  { name: 'Streetwear', top: '#D9D9D6', bottom: '#2B2B2B', arch: '#A3161D' },
   { name: 'Quiet luxury', top: '#E9E2D6', bottom: '#6B5B4B', arch: '#F8F5EF' },
+  { name: 'Black and white', top: '#F2F2F0', bottom: '#151515', arch: '#FFFFFF' },
+  { name: 'Clean girl', top: '#F4ECE6', bottom: '#E5D3C6', arch: '#FFFFFF' },
+  { name: 'Old money', top: '#E6E1CF', bottom: '#4F5A3E', arch: '#C9A86A' },
+  { name: 'Dark and moody', top: '#4A4642', bottom: '#1F1D1B', arch: '#8B847A' },
+  { name: 'Coastal calm', top: '#E4E6E0', bottom: '#8FAAB3', arch: '#F6EFE3' },
   { name: 'Gym and grind', top: '#C9CCCF', bottom: '#30343A', arch: '#F8F5EF' },
+  { name: 'Earthy', top: '#E8C9B0', bottom: '#9A5B3E', arch: '#C98B67' },
   { name: 'Outdoors', top: '#CBD3C1', bottom: '#4E5B3E', arch: '#F8F5EF' },
   { name: 'Surf', top: '#E8E2D4', bottom: '#5E8FA3', arch: '#F8F5EF' },
+  { name: 'Golden hour', top: '#EFD9B8', bottom: '#8A7660', arch: '#C23B22' },
+  { name: 'Soft and pretty', top: '#F6E3E1', bottom: '#E3B7B5', arch: '#FFFFFF' },
+  { name: 'Romantic', top: '#EFD8D4', bottom: '#8E3B46', arch: '#F8F5EF' },
+  { name: 'Streetwear', top: '#D9D9D6', bottom: '#2B2B2B', arch: '#A3161D' },
+  { name: 'City night', top: '#A9B4BC', bottom: '#1F2A30', arch: '#E9DCC4' },
 ];
 
 export function Aesthetic({ navigation }: P<'Aesthetic'>) {
@@ -90,7 +92,7 @@ export function Aesthetic({ navigation }: P<'Aesthetic'>) {
   return (
     <Screen footer={<Button label="Continue" onPress={() => navigation.navigate('Fonts')} />}>
       <Progress label="Build your brand" step={1} total={TOTAL} onBack={navigation.goBack} />
-      <Title sub="Pick the one that feels most like you. You can change it any time.">What's your aesthetic?</Title>
+      <Title sub="This sets the mood and colours of your whole page, so every post looks like it belongs together. Most people start with a neutral look up top. You can change it any time.">What's your aesthetic?</Title>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14 }}>
         {aesthetics.map((a) => (
           <Option
@@ -172,21 +174,34 @@ export function Palette({ navigation }: P<'Palette'>) {
   return (
     <Screen footer={<Button label="Continue" onPress={() => navigation.navigate('Feel')} />}>
       <Progress label="Build your brand" step={3} total={TOTAL} onBack={navigation.goBack} />
-      <Title sub="Musa uses these colours for text, borders and covers, and picks photos that match.">
+      <Title sub="Sticking to a few colours makes your grid look like one brand, so people know it's you before they read your name. Musa uses them for cover text, borders and backgrounds, and picks photos that match.">
         Choose your palette
       </Title>
-      <View style={{ gap: 10 }}>
-        {palettes.map((p) => (
-          <Option
-            key={p.id}
-            label={p.name}
-            on={brand.palette === p.id}
-            onPress={() => set({ palette: p.id })}
-            style={{ padding: 14, paddingHorizontal: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}
-          >
-            <Text style={{ fontFamily: f.display, fontSize: 17, letterSpacing: -0.4, color: c.ink }}>{p.name}</Text>
-            <Swatches colors={p.colors} />
-          </Option>
+      <View style={{ gap: 22 }}>
+        {paletteGroups.map((g) => (
+          <View key={g.id} style={{ gap: 10 }}>
+            <View style={{ gap: 2 }}>
+              <Text style={{ fontFamily: f.sansSemi, fontSize: 11, letterSpacing: 1.4, textTransform: 'uppercase', color: c.ink }}>{g.name}</Text>
+              <Text style={[s.small, { fontSize: 12 }]}>{g.note}</Text>
+            </View>
+            {palettes
+              .filter((p) => p.group === g.id)
+              .map((p) => (
+                <Option
+                  key={p.id}
+                  label={p.name}
+                  on={brand.palette === p.id}
+                  onPress={() => set({ palette: p.id })}
+                  style={{ padding: 14, paddingHorizontal: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}
+                >
+                  <View style={{ flex: 1, gap: 3 }}>
+                    <Text style={{ fontFamily: f.display, fontSize: 17, letterSpacing: -0.4, color: c.ink }}>{p.name}</Text>
+                    <Text style={[s.small, { fontSize: 12, lineHeight: 16 }]}>{p.why}</Text>
+                  </View>
+                  <Swatches colors={p.colors} size={22} />
+                </Option>
+              ))}
+          </View>
         ))}
       </View>
     </Screen>
