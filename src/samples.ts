@@ -24,7 +24,7 @@ export type CoverStyle = {
   /** How much the photo is darkened behind the text (0 to 1). */
   shade?: number;
   /** A small second line: right under the title, or pinned to the top or bottom edge. */
-  sub?: { text: string; place: 'under' | 'top' | 'bottom'; scale?: number; tracking?: number; family?: string };
+  sub?: { text: string; place: 'under' | 'top' | 'bottom'; scale?: number; tracking?: number; family?: string; inset?: number };
 };
 
 /** A made-up creator shown with a sample cover: a name and a little profile photo. */

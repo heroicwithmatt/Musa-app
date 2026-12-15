@@ -550,7 +550,7 @@ export function CoverText({ text, style, min = 7 }: { text: string; style: Cover
         <RNText
           style={[
             subText,
-            { position: 'absolute', left: pad, right: pad, [sub.place]: pad } as any,
+            { position: 'absolute', left: pad, right: pad, [sub.place]: pad + (sub.inset ?? 0) * w } as any,
           ]}
         >
           {sub.text}

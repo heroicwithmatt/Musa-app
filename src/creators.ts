@@ -254,8 +254,8 @@ const TWEAKS: Record<string, (Tweak | null)[]> = {
     { y: 0.8, scale: 0.085, sub: sub('Ask me anything below', 'under', 0.12) },
   ],
   run: [
-    { y: 0.14, scale: 0.08, sub: sub('All paces welcome', 'bottom', 0.2) },
-    null,
+    { y: 0.8, scale: 0.08, sub: sub('All paces welcome', 'under', 0.2) },
+    { sub: { text: 'Northside\nRun Club', place: 'top', inset: 0.09, scale: 0.1, tracking: 0.03, family: 'PlayfairDisplay_400Regular_Italic' } },
     { y: 0.5, align: 'left', scale: 0.1 },
     { y: 0.82, scale: 0.1, sub: sub('Swipe  →', 'under', 0.2) },
     { y: 0.2, scale: 0.075, sub: sub('Tag your running buddy', 'bottom', 0.12) },
