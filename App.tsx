@@ -1,3 +1,20 @@
+import { CormorantGaramond_700Bold } from '@expo-google-fonts/cormorant-garamond/700Bold';
+import { CormorantGaramond_700Bold_Italic } from '@expo-google-fonts/cormorant-garamond/700Bold_Italic';
+import { CormorantGaramond_300Light_Italic } from '@expo-google-fonts/cormorant-garamond/300Light_Italic';
+import { BodoniModa_700Bold } from '@expo-google-fonts/bodoni-moda/700Bold';
+import { BodoniModa_400Regular_Italic } from '@expo-google-fonts/bodoni-moda/400Regular_Italic';
+import { InterTight_400Regular_Italic } from '@expo-google-fonts/inter-tight/400Regular_Italic';
+import { Oswald_700Bold } from '@expo-google-fonts/oswald/700Bold';
+import { PlayfairDisplay_700Bold_Italic } from '@expo-google-fonts/playfair-display/700Bold_Italic';
+import { DMSerifDisplay_400Regular_Italic } from '@expo-google-fonts/dm-serif-display/400Regular_Italic';
+import { JosefinSans_700Bold } from '@expo-google-fonts/josefin-sans/700Bold';
+import { JosefinSans_300Light_Italic } from '@expo-google-fonts/josefin-sans/300Light_Italic';
+import { Poppins_700Bold } from '@expo-google-fonts/poppins/700Bold';
+import { Poppins_400Regular_Italic } from '@expo-google-fonts/poppins/400Regular_Italic';
+import { SpaceMono_700Bold } from '@expo-google-fonts/space-mono/700Bold';
+import { SpaceMono_400Regular_Italic } from '@expo-google-fonts/space-mono/400Regular_Italic';
+import { Caveat_700Bold } from '@expo-google-fonts/caveat/700Bold';
+import { Caveat_400Regular } from '@expo-google-fonts/caveat/400Regular';
 import { DMSerifDisplay_400Regular } from '@expo-google-fonts/dm-serif-display/400Regular';
 import { BebasNeue_400Regular } from '@expo-google-fonts/bebas-neue/400Regular';
 import { Poppins_600SemiBold } from '@expo-google-fonts/poppins/600SemiBold';
@@ -95,12 +112,30 @@ export default function App() {
     AbrilFatface_400Regular,
     JosefinSans_300Light,
     ArchivoBlack_400Regular,
+    CormorantGaramond_700Bold,
+    CormorantGaramond_700Bold_Italic,
+    CormorantGaramond_300Light_Italic,
+    BodoniModa_700Bold,
+    BodoniModa_400Regular_Italic,
+    InterTight_400Regular_Italic,
+    Oswald_700Bold,
+    PlayfairDisplay_700Bold_Italic,
+    DMSerifDisplay_400Regular_Italic,
+    JosefinSans_700Bold,
+    JosefinSans_300Light_Italic,
+    Poppins_700Bold,
+    Poppins_400Regular_Italic,
+    SpaceMono_700Bold,
+    SpaceMono_400Regular_Italic,
+    Caveat_700Bold,
+    Caveat_400Regular,
     InterTight_400Regular,
     InterTight_500Medium,
     InterTight_600SemiBold,
     InterTight_700Bold,
     InterTight_800ExtraBold,
     'Advercase-Regular': require('./assets/fonts/Advercase-Regular.ttf'),
+    'Advercase-Bold': require('./assets/fonts/Advercase-Bold.ttf'),
   });
   if (!loaded) return <View style={{ flex: 1, backgroundColor: c.bg }} />;
   return (

@@ -173,23 +173,23 @@ export function Aesthetic({ navigation }: P<'Aesthetic'>) {
 }
 
 export const fonts = [
-  { id: 'cover', name: 'Cover', family: 'Advercase-Regular', size: 26, spacing: 0 },
-  { id: 'editorial', name: 'Editorial', family: 'CormorantGaramond_400Regular', size: 30, spacing: 0 },
-  { id: 'airy', name: 'Thin and airy', family: 'Italiana_400Regular', size: 28, spacing: 1 },
-  { id: 'fashion', name: 'High fashion', family: 'BodoniModa_400Regular', size: 26, spacing: 0 },
-  { id: 'modern', name: 'Clean and modern', family: f.sansLight, size: 26, spacing: 0 },
-  { id: 'bold', name: 'Bold and tight', family: 'InterTight_800ExtraBold', size: 26, spacing: -1 },
-  { id: 'strong', name: 'Strong and condensed', family: 'Oswald_500Medium', size: 28, spacing: 0 },
-  { id: 'romantic', name: 'Romantic italic', family: 'PlayfairDisplay_400Regular_Italic', size: 28, spacing: 0 },
-  { id: 'soft', name: 'Soft italic', family: 'CormorantGaramond_400Regular_Italic', size: 30, spacing: 0 },
-  { id: 'classic', name: 'Classic serif', family: 'DMSerifDisplay_400Regular', size: 27, spacing: 0 },
-  { id: 'glossy', name: 'Big and glossy', family: 'AbrilFatface_400Regular', size: 26, spacing: 0 },
-  { id: 'deco', name: 'Light and elegant', family: 'JosefinSans_300Light', size: 26, spacing: 0.5 },
-  { id: 'friendly', name: 'Round and friendly', family: 'Poppins_600SemiBold', size: 24, spacing: -0.5 },
-  { id: 'poster', name: 'Poster caps', family: 'BebasNeue_400Regular', size: 32, spacing: 0.5 },
-  { id: 'heavy', name: 'Heavy headline', family: 'ArchivoBlack_400Regular', size: 23, spacing: -0.5 },
-  { id: 'typewriter', name: 'Typewriter', family: 'SpaceMono_400Regular', size: 21, spacing: -0.5 },
-  { id: 'hand', name: 'Handwritten', family: 'Caveat_600SemiBold', size: 32, spacing: 0 },
+  { id: 'cover', name: 'Cover', family: 'Advercase-Regular', head: 'Advercase-Bold', sub: 'CormorantGaramond_400Regular_Italic', size: 26, spacing: 0 },
+  { id: 'editorial', name: 'Editorial', family: 'CormorantGaramond_400Regular', head: 'CormorantGaramond_700Bold', sub: 'CormorantGaramond_400Regular_Italic', size: 30, spacing: 0 },
+  { id: 'airy', name: 'Thin and airy', family: 'Italiana_400Regular', head: 'Italiana_400Regular', sub: 'CormorantGaramond_300Light_Italic', size: 28, spacing: 1 },
+  { id: 'fashion', name: 'High fashion', family: 'BodoniModa_400Regular', head: 'BodoniModa_700Bold', sub: 'BodoniModa_400Regular_Italic', size: 26, spacing: 0 },
+  { id: 'modern', name: 'Clean and modern', family: f.sansLight, head: 'InterTight_600SemiBold', sub: 'InterTight_400Regular_Italic', size: 26, spacing: 0 },
+  { id: 'bold', name: 'Bold and tight', family: 'InterTight_800ExtraBold', head: 'InterTight_800ExtraBold', sub: 'InterTight_400Regular_Italic', size: 26, spacing: -1 },
+  { id: 'strong', name: 'Strong and condensed', family: 'Oswald_500Medium', head: 'Oswald_700Bold', sub: 'InterTight_400Regular_Italic', size: 28, spacing: 0 },
+  { id: 'romantic', name: 'Romantic italic', family: 'PlayfairDisplay_400Regular_Italic', head: 'PlayfairDisplay_700Bold_Italic', sub: 'PlayfairDisplay_400Regular_Italic', size: 28, spacing: 0 },
+  { id: 'soft', name: 'Soft italic', family: 'CormorantGaramond_400Regular_Italic', head: 'CormorantGaramond_700Bold_Italic', sub: 'CormorantGaramond_300Light_Italic', size: 30, spacing: 0 },
+  { id: 'classic', name: 'Classic serif', family: 'DMSerifDisplay_400Regular', head: 'DMSerifDisplay_400Regular', sub: 'DMSerifDisplay_400Regular_Italic', size: 27, spacing: 0 },
+  { id: 'glossy', name: 'Big and glossy', family: 'AbrilFatface_400Regular', head: 'AbrilFatface_400Regular', sub: 'PlayfairDisplay_400Regular_Italic', size: 26, spacing: 0 },
+  { id: 'deco', name: 'Light and elegant', family: 'JosefinSans_300Light', head: 'JosefinSans_700Bold', sub: 'JosefinSans_300Light_Italic', size: 26, spacing: 0.5 },
+  { id: 'friendly', name: 'Round and friendly', family: 'Poppins_600SemiBold', head: 'Poppins_700Bold', sub: 'Poppins_400Regular_Italic', size: 24, spacing: -0.5 },
+  { id: 'poster', name: 'Poster caps', family: 'BebasNeue_400Regular', head: 'BebasNeue_400Regular', sub: 'InterTight_400Regular_Italic', size: 32, spacing: 0.5 },
+  { id: 'heavy', name: 'Heavy headline', family: 'ArchivoBlack_400Regular', head: 'ArchivoBlack_400Regular', sub: 'InterTight_400Regular_Italic', size: 23, spacing: -0.5 },
+  { id: 'typewriter', name: 'Typewriter', family: 'SpaceMono_400Regular', head: 'SpaceMono_700Bold', sub: 'SpaceMono_400Regular_Italic', size: 21, spacing: -0.5 },
+  { id: 'hand', name: 'Handwritten', family: 'Caveat_600SemiBold', head: 'Caveat_700Bold', sub: 'Caveat_400Regular', size: 32, spacing: 0 },
 ];
 
 export function Fonts({ navigation }: P<'Fonts'>) {
@@ -207,8 +207,11 @@ export function Fonts({ navigation }: P<'Fonts'>) {
             onPress={() => set({ font: t.id })}
             style={{ paddingVertical: 18, paddingHorizontal: 18, gap: 4 }}
           >
-            <Text style={{ fontFamily: t.family, fontSize: t.size, letterSpacing: t.spacing, color: c.ink }}>
+            <Text style={{ fontFamily: t.head, fontSize: t.size, lineHeight: t.size * 1.18, letterSpacing: t.spacing, color: c.ink }}>
               The Instagram team you never hired.
+            </Text>
+            <Text style={{ fontFamily: t.sub, fontSize: Math.round(t.size * 0.62), lineHeight: Math.round(t.size * 0.62 * 1.35), color: c.muted, marginTop: 2, marginBottom: 6 }}>
+              Musa plans, writes and posts your week.
             </Text>
             <Text style={s.small}>{t.name}</Text>
           </Option>
