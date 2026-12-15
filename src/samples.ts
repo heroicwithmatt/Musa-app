@@ -97,7 +97,7 @@ export const SAMPLES: Sample[] = [
   },
   {
     src: require('../assets/samples/02.jpg'),
-    play: { kind: 'reel', caption: 'Five minutes, four steps, out the door. Save it for the mornings you are running late.', video: require('../assets/video/makeup.mp4'), credit: 'pexels.com/video/7290140' },
+    play: { kind: 'reel', caption: 'Five minutes, four steps, out the door. Save it for the mornings you are running late.', video: require('../assets/video/makeup.mp4'), credit: 'pexels.com/video/8956153' },
     who: { name: 'Ella Hart', avatar: require('../assets/avatars/02.jpg') },
     hook: 'My 5 minute everyday makeup',
     credit: 'unsplash.com/photos/prLSDm0dCDE',
