@@ -149,7 +149,7 @@ export const CREATORS: CreatorWeek[] = [
         { title: 'Fresh', lines: ['Apples of the cheeks, tapped in.'], src: w.ellaP[1] },
         { title: 'Sun kissed', lines: ['Across the nose and cheeks, very light.'], src: w.ellaP[7] },
       ]),
-      reel('Getting ready,\nno rush', ella, require('../assets/week/ella-r3.mp4'), require('../assets/week/ella-r3.jpg'), 'Sunday mornings are for taking your time. Hair down, window open.', '8956143'),
+      reel('Getting ready,\nno rush', ella, require('../assets/week/ella-r3.mp4'), require('../assets/week/ella-r3.jpg'), 'Five steps, taking my time. Hair down, window open.', '8956143'),
       car('Your questions,\nanswered', ella, w.ellaP[3], 'You asked, here you go. Keep them coming.', [
         { title: 'Best brush?', lines: ['A fluffy one for powder.', 'That is all you need to start.'], src: w.ellaP[2] },
         { title: 'Oily skin?', lines: ['Powder only on the T zone.'], src: w.ellaP[6] },
@@ -248,9 +248,9 @@ const TWEAKS: Record<string, (Tweak | null)[]> = {
   ella: [
     null,
     { y: 0.14, scale: 0.1, sub: sub('5 products, 5 minutes', 'under') },
-    { y: 0.86, align: 'left', scale: 0.08, sub: sub('No filter, just light', 'top') },
+    { y: 0.8, align: 'left', scale: 0.08, sub: sub('How to get it right...', 'under', 0.12) },
     { y: 0.5, scale: 0.075, sub: sub('Which one are you?', 'bottom', 0.12) },
-    { y: 0.2, align: 'left', scale: 0.07 },
+    { y: 0.2, align: 'left', scale: 0.07, sub: sub('Follow these 5 steps', 'under', 0.12) },
     { y: 0.8, scale: 0.085, sub: sub('Ask me anything below', 'under', 0.12) },
   ],
   run: [
