@@ -242,7 +242,7 @@ const TWEAKS: Record<string, (Tweak | null)[]> = {
     { y: 0.15, align: 'center', scale: 0.1, sub: sub("Don't tell her I told you", 'under', 0.12) },
     { y: 0.5, scale: 0.13, leading: 0.95 },
     { y: 0.82, align: 'center', scale: 0.085, sub: sub('What would you add?', 'under', 0.1) },
-    { y: 0.14, scale: 0.08, sub: sub('Ep. 05', 'bottom', 0.24) },
+    { y: 0.14, scale: 0.08, sub: sub("You'll wanna see this", 'under', 0.12) },
     { y: 0.6, align: 'center', scale: 0.1, sub: sub('The full menu inside', 'under') },
   ],
   ella: [
