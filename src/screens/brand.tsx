@@ -208,7 +208,7 @@ export function Fonts({ navigation }: P<'Fonts'>) {
             style={{ paddingVertical: 18, paddingHorizontal: 18, gap: 4 }}
           >
             <Text style={{ fontFamily: t.family, fontSize: t.size, letterSpacing: t.spacing, color: c.ink }}>
-              Somewhere, slower.
+              The Instagram team you never hired.
             </Text>
             <Text style={s.small}>{t.name}</Text>
           </Option>
