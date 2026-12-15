@@ -1,7 +1,8 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import React, { useState } from 'react';
-import { Image, Pressable, View } from 'react-native';
-import { SAMPLES } from '../samples';
+import { Image, Modal, Pressable, ScrollView, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { CREATORS, type CreatorWeek } from '../creators';
 import { LiveCover } from './live';
 import type { Stack } from '../nav';
 import { useBrand } from '../state';
@@ -12,6 +13,7 @@ type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
 const TOTAL = 6;
 
 export function Welcome({ navigation }: P<'Welcome'>) {
+  const [open, setOpen] = useState<CreatorWeek | null>(null);
   return (
     <Screen
       footer={
@@ -28,45 +30,95 @@ export function Welcome({ navigation }: P<'Welcome'>) {
       <View style={{ gap: 12 }}>
         <View style={{ gap: 4 }}>
           <Text style={s.eyebrow}>A week Musa made</Text>
-          <Text style={{ fontFamily: f.display, fontSize: 18, letterSpacing: -0.3, color: c.ink }}>See what yours could look like</Text>
-          <Text style={s.small}>Reels play on their own. Swipe or tap the carousels.</Text>
+          <Text style={{ fontFamily: f.display, fontSize: 18, letterSpacing: -0.3, color: c.ink }}>Pick a creator, see their week</Text>
+          <Text style={s.small}>Six posts each, all in their own style. Tap a name to open it.</Text>
         </View>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-          {FEED.map((x) => (
-            <View key={x.text} style={{ width: '48%', flexGrow: 1, gap: 6 }}>
-              <LiveCover sample={x.sample} />
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                {x.who ? (
-                  <Image source={x.who.avatar} style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: c.stone }} accessibilityIgnoresInvertColors />
-                ) : null}
-                <View style={{ flex: 1 }}>
-                  <Text style={{ fontFamily: f.sansSemi, fontSize: 12, color: c.ink }} numberOfLines={1}>
-                    {x.who?.name}
-                  </Text>
-                  <Text style={[s.small, { fontSize: 11 }]} numberOfLines={2}>
-                    {x.when} · {x.kind}
-                  </Text>
+          {CREATORS.map((x) => (
+            <Pressable
+              key={x.id}
+              accessibilityRole="button"
+              accessibilityLabel={`See ${x.name}'s week`}
+              onPress={() => {
+                tap();
+                setOpen(x);
+              }}
+              style={({ pressed }) => ({ width: '48%', flexGrow: 1, aspectRatio: 1, borderRadius: 18, overflow: 'hidden', backgroundColor: '#2A2724', transform: [{ scale: pressed ? 0.97 : 1 }] })}
+            >
+              <Image source={x.cover} style={{ position: 'absolute', width: '100%', height: '100%' }} resizeMode="cover" />
+              <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(20,18,16,0.38)' }} />
+              <View style={{ flex: 1, justifyContent: 'space-between', padding: 12 }}>
+                <Image source={x.avatar} style={{ width: 34, height: 34, borderRadius: 17, borderWidth: 2, borderColor: '#F8F5EF' }} accessibilityIgnoresInvertColors />
+                <View style={{ gap: 2 }}>
+                  <Text style={{ fontFamily: f.display, fontSize: 16, letterSpacing: -0.3, color: '#fff' }} numberOfLines={2}>{x.name}</Text>
+                  <Text style={{ fontFamily: f.sans, fontSize: 11, color: 'rgba(255,255,255,0.82)' }} numberOfLines={1}>{x.niche}</Text>
+                  <Text style={{ fontFamily: f.sansSemi, fontSize: 11, color: '#fff', marginTop: 6 }}>See their week  →</Text>
                 </View>
               </View>
-            </View>
+            </Pressable>
           ))}
         </View>
       </View>
       <Text style={[s.sub, { textAlign: 'center', fontSize: 15 }]}>
         Musa plans, writes, edits and posts your week, in your voice. You just live and film.
       </Text>
+      <WeekSheet
+        creator={open}
+        onClose={() => setOpen(null)}
+        onStart={() => {
+          setOpen(null);
+          navigation.navigate('Aesthetic');
+        }}
+      />
     </Screen>
   );
 }
 
-// A taste of a planned week on the welcome screen: six covers, each in a different style.
-const FEED = ['Mon 7am', 'Mon 6pm', 'Tue 7am', 'Tue 6pm', 'Wed 7am', 'Wed 6pm'].map((when, i) => ({
-  when,
-  kind: SAMPLES[i].label ?? (SAMPLES[i].play?.kind === 'carousel' ? 'Carousel' : SAMPLES[i].play ? 'B-roll reel' : 'Image with text'),
-  text: SAMPLES[i].hook,
-  who: SAMPLES[i].who,
-  sample: SAMPLES[i],
-}));
+const kindOf = (x: CreatorWeek['posts'][number]) => (x.sample.play?.kind === 'carousel' ? 'Carousel' : 'B-roll reel');
+
+/** One creator's week, popped open over the welcome screen. No new page. */
+function WeekSheet({ creator, onClose, onStart }: { creator: CreatorWeek | null; onClose: () => void; onStart: () => void }) {
+  const inset = useSafeAreaInsets();
+  return (
+    <Modal visible={!!creator} animationType="slide" transparent onRequestClose={onClose}>
+      <View style={{ flex: 1, backgroundColor: 'rgba(20,18,16,0.4)', alignItems: 'center' }}>
+        <View style={{ flex: 1, width: '100%', maxWidth: 440, marginTop: inset.top + 18, backgroundColor: c.bg, borderTopLeftRadius: 24, borderTopRightRadius: 24, overflow: 'hidden' }}>
+          {creator ? (
+            <>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 20, paddingTop: 18, paddingBottom: 14, borderBottomWidth: 1, borderColor: c.line }}>
+                <Image source={creator.avatar} style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: c.stone }} accessibilityIgnoresInvertColors />
+                <View style={{ flex: 1 }}>
+                  <Text style={{ fontFamily: f.display, fontSize: 19, letterSpacing: -0.4, color: c.ink }} numberOfLines={1}>{creator.name}</Text>
+                  <Text style={[s.small, { fontSize: 12 }]} numberOfLines={1}>{creator.handle}  ·  {creator.niche}</Text>
+                </View>
+                <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} hitSlop={12} style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: c.stone, alignItems: 'center', justifyContent: 'center' }}>
+                  <Text style={{ fontFamily: f.sansSemi, fontSize: 16, color: c.ink }}>✕</Text>
+                </Pressable>
+              </View>
+              <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: inset.bottom + 24, gap: 16 }}>
+                <View style={{ gap: 4 }}>
+                  <Text style={s.eyebrow}>Their week, made by Musa</Text>
+                  <Text style={s.small}>3 carousels and 3 reels. Reels play on their own, swipe or tap the carousels.</Text>
+                </View>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+                  {creator.posts.map((x) => (
+                    <View key={x.when} style={{ width: '48%', flexGrow: 1, gap: 6 }}>
+                      <LiveCover sample={x.sample} />
+                      <Text style={[s.small, { fontSize: 11 }]}>
+                        <Text style={{ fontFamily: f.sansSemi, color: c.ink }}>{x.when}</Text>  ·  {kindOf(x)}
+                      </Text>
+                    </View>
+                  ))}
+                </View>
+                <Button label="Make my week like this" onPress={onStart} />
+              </ScrollView>
+            </>
+          ) : null}
+        </View>
+      </View>
+    </Modal>
+  );
+}
 
 // Ordered from the most neutral (what most people pick) to the most colourful.
 const aesthetics = [

@@ -40,7 +40,7 @@ export type Play =
 
 export type Sample = { src: number; hook: string; credit: string; style: CoverStyle; who?: Creator; play?: Play; label?: string };
 
-const HOUSE: CoverStyle = { family: 'Advercase-Regular', scale: 0.066, y: 0.62 };
+export const HOUSE: CoverStyle = { family: 'Advercase-Regular', scale: 0.066, y: 0.62 };
 
 export const SAMPLES: Sample[] = [
   // The six covers on the welcome screen: 3 women, 2 men, 1 group.
