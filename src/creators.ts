@@ -34,7 +34,7 @@ const w = {
   spaP: [require('../assets/week/spa-p1.jpg'), require('../assets/week/spa-p2.jpg'), require('../assets/week/spa-p3.jpg'), require('../assets/week/spa-p4.jpg'), require('../assets/week/spa-p5.jpg'), require('../assets/week/spa-p6.jpg'), require('../assets/week/spa-p7.jpg'), require('../assets/week/spa-p8.jpg')],
   gymP: [require('../assets/week/gym-p1.jpg'), require('../assets/week/gym-p2.jpg'), require('../assets/week/gym-p3.jpg'), require('../assets/week/gym-p6.jpg'), require('../assets/week/gym-p7.jpg'), require('../assets/week/gym-p8.jpg')],
   yogaP: [require('../assets/week/yoga-p1.jpg'), require('../assets/week/yoga-p2.jpg'), require('../assets/week/yoga-p3.jpg'), require('../assets/week/yoga-p4.jpg'), require('../assets/week/yoga-p5.jpg'), require('../assets/week/yoga-p6.jpg'), require('../assets/week/yoga-p7.jpg'), require('../assets/week/yoga-p8.jpg')],
-  cookP: [require('../assets/week/cook-p1.jpg'), require('../assets/week/cook-p3.jpg'), require('../assets/week/cook-p4.jpg'), require('../assets/week/cook-p5.jpg'), require('../assets/week/cook-p6.jpg'), require('../assets/week/cook-p7.jpg')],
+  cookP: [require('../assets/week/cook-c1.jpg'), require('../assets/week/cook-c2.jpg'), require('../assets/week/cook-c3.jpg'), require('../assets/week/cook-c4.jpg'), require('../assets/week/cook-c5.jpg'), require('../assets/week/cook-c6.jpg')],
   ellaP: [require('../assets/week/ella-p1.jpg'), require('../assets/week/ella-p2.jpg'), require('../assets/week/ella-p3.jpg'), require('../assets/week/ella-p4.jpg'), require('../assets/week/ella-p5.jpg'), require('../assets/week/ella-p6.jpg'), require('../assets/week/ella-p7.jpg'), require('../assets/week/ella-p8.jpg')],
   runP: [require('../assets/week/run-p1.jpg'), require('../assets/week/run-p2.jpg'), require('../assets/week/run-p3.jpg'), require('../assets/week/run-p4.jpg'), require('../assets/week/run-p5.jpg'), require('../assets/week/run-p6.jpg'), require('../assets/week/run-p7.jpg')],
 };
@@ -98,31 +98,6 @@ export const CREATORS: CreatorWeek[] = [
     ]),
   },
   {
-    id: 'sienna',
-    name: 'Sienna Clarke',
-    handle: '@siennaclarke',
-    niche: 'Yoga retreats, Noosa',
-    avatar: require('../assets/avatars/12.jpg'),
-    cover: S[2].src,
-    posts: week([
-      S[2],
-      reel('Sunrise flow, day one', sienna, require('../assets/week/yoga-r1.mp4'), require('../assets/week/yoga-r1.jpg'), 'Sand between the toes and nowhere to be. This is how every retreat morning starts.', '9003261'),
-      car('A day on retreat', sienna, w.yogaP[0], 'Slow on purpose. Here is what a day looks like.', [
-        { title: '6am', lines: ['Sunrise flow on the beach.'], src: w.yogaP[3] },
-        { title: '9am', lines: ['Long breakfast, phones away.'], src: w.yogaP[1] },
-        { title: '2pm', lines: ['Swim, read, nap.', 'Nothing is compulsory.'], src: w.yogaP[4] },
-        { title: '5pm', lines: ['Yin and breathwork as the sun goes down.'], src: w.yogaP[2] },
-      ]),
-      reel('Sit. Breathe.\nListen to the sea.', sienna, require('../assets/week/yoga-r2.mp4'), require('../assets/week/yoga-r2.jpg'), 'Five minutes of this does more than an hour of scrolling. Try it tonight.', '8959112'),
-      car('What to pack', sienna, w.yogaP[7], 'Less than you think. Save this for March.', [
-        { title: 'For the mat', lines: ['Two sets of soft, stretchy layers.', 'We have mats and props.'], src: w.yogaP[5] },
-        { title: 'For the beach', lines: ['Swimmers, a hat, reef safe sunscreen.'], src: w.yogaP[6] },
-        { title: 'For you', lines: ['A journal and a good book.', 'Leave the laptop at home.'], src: w.yogaP[7] },
-      ]),
-      reel('Last few spots for March', sienna, require('../assets/week/yoga-r3.mp4'), require('../assets/week/yoga-r3.jpg'), 'Seven days, small group, all levels welcome. Link in bio to save your spot.', '30789004'),
-    ]),
-  },
-  {
     id: 'luca',
     name: 'Luca Bianchi',
     handle: '@lucacooks',
@@ -145,8 +120,8 @@ export const CREATORS: CreatorWeek[] = [
         { title: 'Parmesan and garlic', lines: ['The block, never the shaker.'], src: w.cookP[4] },
       ]),
       reel('Shooting\ntonight\'s dinner', luca, require('../assets/week/cook-r3.mp4'), require('../assets/week/cook-r3.jpg'), 'Two minutes of photos, then it gets eaten hot. Rules are rules.', '12691860'),
-      car('Sunday lunch\nfor six', luca, w.cookP[5], 'The menu I cook when everyone comes over.', [
-        { title: 'Start', lines: ['Bread, olives, something cold to drink.'], src: w.cookP[5] },
+      car('Sunday lunch\nfor six', luca, w.cookP[3], 'The menu I cook when everyone comes over.', [
+        { title: 'Start', lines: ['Bread, olives, something cold to drink.'], src: w.cookP[1] },
         { title: 'Main', lines: ['A big pot of ragu and fresh pasta.'], src: w.cookP[3] },
         { title: 'Finish', lines: ['Lemon, sugar, a long walk after.'], src: w.cookP[4] },
       ]),
@@ -183,6 +158,31 @@ export const CREATORS: CreatorWeek[] = [
     ]),
   },
   {
+    id: 'sienna',
+    name: 'Sienna Clarke',
+    handle: '@siennaclarke',
+    niche: 'Yoga retreats, Noosa',
+    avatar: require('../assets/avatars/12.jpg'),
+    cover: S[2].src,
+    posts: week([
+      S[2],
+      reel('Sunrise flow, day one', sienna, require('../assets/week/yoga-r1.mp4'), require('../assets/week/yoga-r1.jpg'), 'Sand between the toes and nowhere to be. This is how every retreat morning starts.', '9003261'),
+      car('A day on retreat', sienna, w.yogaP[2], 'Slow on purpose. Here is what a day looks like.', [
+        { title: '6am', lines: ['Sunrise flow on the beach.'], src: w.yogaP[3] },
+        { title: '9am', lines: ['Long breakfast, phones away.'], src: w.yogaP[1] },
+        { title: '2pm', lines: ['Swim, read, nap.', 'Nothing is compulsory.'], src: w.yogaP[4] },
+        { title: '5pm', lines: ['Yin and breathwork as the sun goes down.'], src: w.yogaP[0] },
+      ]),
+      reel('Sit. Breathe.\nListen to the sea.', sienna, require('../assets/week/yoga-r2.mp4'), require('../assets/week/yoga-r2.jpg'), 'Five minutes of this does more than an hour of scrolling. Try it tonight.', '8959112'),
+      car('What to pack', sienna, w.yogaP[7], 'Less than you think. Save this for March.', [
+        { title: 'For the mat', lines: ['Two sets of soft, stretchy layers.', 'We have mats and props.'], src: w.yogaP[5] },
+        { title: 'For the beach', lines: ['Swimmers, a hat, reef safe sunscreen.'], src: w.yogaP[6] },
+        { title: 'For you', lines: ['A journal and a good book.', 'Leave the laptop at home.'], src: w.yogaP[7] },
+      ]),
+      reel('Last few spots for March', sienna, require('../assets/week/yoga-r3.mp4'), require('../assets/week/yoga-r3.jpg'), 'Seven days, small group, all levels welcome. Link in bio to save your spot.', '30789004'),
+    ]),
+  },
+  {
     id: 'run',
     name: 'Northside Run Club',
     handle: '@northsiderunclub',
@@ -207,3 +207,64 @@ export const CREATORS: CreatorWeek[] = [
     ]),
   },
 ];
+
+// Same font all week, but each cover gets its own placement, size and extras:
+// subtext, a call to action or a question. Index matches the post in the week.
+type Tweak = Partial<CoverStyle>;
+const sub = (text: string, place: 'under' | 'top' | 'bottom', tracking = 0.16) => ({ text, place, scale: 0.034, tracking });
+const TWEAKS: Record<string, (Tweak | null)[]> = {
+  spa: [
+    null,
+    { y: 0.14, scale: 0.085, sub: sub('Swipe for every step', 'bottom') },
+    { y: 0.5, align: 'left', width: 0.7, scale: 0.11, sub: sub('Byron Bay, 6am', 'top') },
+    { y: 0.78, upper: true, tracking: 0.08, scale: 0.068, sub: sub('Number 3 surprises people', 'under') },
+    { y: 0.2, scale: 0.12, leading: 0.95, sub: sub('Which one should we try next?', 'bottom', 0.1) },
+    { y: 0.55, scale: 0.1, sub: sub('Link in bio', 'under', 0.22) },
+  ],
+  jack: [
+    null,
+    { y: 0.12, scale: 0.09, align: 'center', sub: sub('140 kg  x  5', 'under', 0.2) },
+    { y: 0.5, scale: 0.1, sub: sub('Save this for your next session', 'bottom', 0.12) },
+    { y: 0.84, scale: 0.068, tracking: 0.08, sub: sub('What finisher do you swear by?', 'top', 0.1) },
+    { y: 0.18, scale: 0.075, sub: sub('Swipe  →', 'bottom', 0.2) },
+    { y: 0.9, scale: 0.058, tracking: 0.14, align: 'center', sub: sub('See you Monday', 'top', 0.22) },
+  ],
+  sienna: [
+    null,
+    { y: 0.86, scale: 0.07, sub: sub('Noosa retreat', 'top', 0.24) },
+    { y: 0.5, scale: 0.09, sub: sub('6am to sunset', 'under', 0.2) },
+    { y: 0.2, align: 'left', scale: 0.064, tracking: 0.2 },
+    { y: 0.78, scale: 0.1, sub: sub('Less than you think', 'under', 0.18) },
+    { y: 0.5, scale: 0.07, sub: sub('Will we see you there?', 'bottom', 0.12) },
+  ],
+  luca: [
+    null,
+    { y: 0.15, align: 'center', scale: 0.1, sub: sub('Save it for Sunday', 'bottom') },
+    { y: 0.5, scale: 0.13, leading: 0.95 },
+    { y: 0.82, align: 'center', scale: 0.085, sub: sub('What would you add?', 'under', 0.1) },
+    { y: 0.14, scale: 0.08, sub: sub('Ep. 05', 'bottom', 0.24) },
+    { y: 0.6, align: 'center', scale: 0.1, sub: sub('The full menu inside', 'under') },
+  ],
+  ella: [
+    null,
+    { y: 0.14, scale: 0.1, sub: sub('5 products, 5 minutes', 'under') },
+    { y: 0.86, align: 'left', scale: 0.08, sub: sub('No filter, just light', 'top') },
+    { y: 0.5, scale: 0.075, sub: sub('Which one are you?', 'bottom', 0.12) },
+    { y: 0.2, align: 'left', scale: 0.07 },
+    { y: 0.8, scale: 0.085, sub: sub('Ask me anything below', 'under', 0.12) },
+  ],
+  run: [
+    { y: 0.14, scale: 0.08, sub: sub('All paces welcome', 'bottom', 0.2) },
+    null,
+    { y: 0.5, align: 'left', scale: 0.1 },
+    { y: 0.82, scale: 0.1, sub: sub('Swipe  →', 'under', 0.2) },
+    { y: 0.2, scale: 0.075, sub: sub('Tag your running buddy', 'bottom', 0.12) },
+    { y: 0.55, scale: 0.09, sub: sub('5 km, flat, shaded', 'under') },
+  ],
+};
+for (const cr of CREATORS) {
+  cr.posts = cr.posts.map((p, i) => {
+    const t = TWEAKS[cr.id]?.[i];
+    return t ? { ...p, sample: { ...p.sample, style: { ...p.sample.style, ...t } } } : p;
+  });
+}
