@@ -93,7 +93,7 @@ export const SAMPLES: Sample[] = [
     who: { name: 'Luca Bianchi', avatar: require('../assets/avatars/11.jpg') },
     hook: 'Sunday sauce, start to finish',
     credit: 'pexels.com/video/12691873 (still)',
-    style: { family: 'BodoniModa_400Regular', scale: 0.09, y: 0.86, align: 'left', leading: 1.06, width: 0.8, shade: 0.32, sub: { text: 'Ep. 04  —  Nonna\'s ragu', place: 'top', scale: 0.038, tracking: 0.14 } },
+    style: { family: 'BodoniModa_400Regular', scale: 0.09, y: 0.86, align: 'left', leading: 1.06, width: 0.8, shade: 0.32, sub: { text: 'Follow along at home', place: 'under', scale: 0.038, tracking: 0.14 } },
   },
   {
     src: require('../assets/samples/02.jpg'),
