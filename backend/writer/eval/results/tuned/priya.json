@@ -1,0 +1,133 @@
+{
+  "posts": [
+    {
+      "slot": "0-0",
+      "style": "self-check",
+      "hook": "4 things to check in your bank app tonight",
+      "slides": [
+        {
+          "title": "1. Subscriptions",
+          "body": "Scroll back 30 days and list every payment that repeats.\nCancel one you haven't used this month.\nA $15 subscription is $180 a year."
+        },
+        {
+          "title": "2. Your savings rate",
+          "body": "Tap your savings account and find the interest rate.\nMany accounts only pay the bonus rate if you meet monthly conditions.\nCheck whether you met them last month."
+        },
+        {
+          "title": "3. Account fees",
+          "body": "Search the word \"fee\" in your transactions.\nA $5 monthly fee is $60 a year.\nAsk your bank if they have an account without one."
+        },
+        {
+          "title": "4. Last week's food",
+          "body": "Add up groceries, takeaway and coffee from the last 7 days.\nWrite the total down.\nThat's your real starting number for a food budget."
+        },
+        {
+          "title": "Pick one for tonight",
+          "body": "One check is enough for a Monday.\nSave the others for later in the week.\nSend this to a friend who'd do it with you."
+        }
+      ],
+      "caption": "Put the kettle on and open your bank app.\nThis takes about ten minutes.\nYou're only looking for four things.\nStart with subscriptions, because they're the quickest to fix.\nWrite down what you find as you go.\nIf you cancel something, move that amount to savings today.\nThat way it doesn't disappear into the week.\nWhich one are you checking first?\n\nSend this to a friend and compare what you both find.",
+      "media": ["p05", "p08", "p03", "p05", "p08", "p03"],
+      "music": ""
+    },
+    {
+      "slot": "0-1",
+      "style": "question post",
+      "hook": "Which bill are you pretending you haven't seen?",
+      "slides": [],
+      "caption": "It might be an unopened email or a letter on the bench.\nLots of people have one, and it gets heavier the longer it sits there.\nHere's how to deal with it on your lunch break.\nOpen it and write down two things, the amount and the due date.\nIf you can pay it, pay it now and delete the email.\nIf you can't, contact the company before the due date.\nYou can say this:\n\"I can't pay the full amount by the due date.\nCan I set up a payment plan?\nI can afford $30 a fortnight.\"\nSwap in an amount you can really manage.\nMost energy, phone and water companies have a hardship team for exactly this.\nWhat's the one you've been putting off?\n\nSend this to a friend who has an email they won't open.",
+      "media": ["p04"],
+      "music": ""
+    },
+    {
+      "slot": "2-0",
+      "style": "story",
+      "hook": "I hid $4,200 of card debt for a year",
+      "slides": [
+        {
+          "title": "I was 23",
+          "body": "I had $4,200 on a credit card.\nI hid it from my parents for a year.\nIf you're hiding a number too, here's where to start."
+        },
+        {
+          "title": "See what it costs",
+          "body": "Many cards charge around 20% a year.\nOn $4,200, that's about $70 in interest a month.\nFind your own rate on your latest statement."
+        },
+        {
+          "title": "Pay above the interest",
+          "body": "At 20%, paying $100 a month on $4,200 takes about six years.\nPaying $200 a month takes a bit over two.\nThat's with no new spending on the card."
+        },
+        {
+          "title": "Tell one person",
+          "body": "Try this:\n\"I've got some card debt and I've been embarrassed about it.\nI don't need you to fix it.\nI just want someone to know.\""
+        },
+        {
+          "title": "You can get free help",
+          "body": "I kept mine quiet for a year.\nYou can talk to someone this week.\nIn Australia, the National Debt Helpline is free on 1800 007 007.\nSend this to a friend who might need it."
+        }
+      ],
+      "caption": "$4,200 was the number on my card at 23.\nMy parents didn't know about it for a year.\nHonestly, card debt is a very common thing to keep quiet about.\nIf you have some, do one small job today.\nOpen your latest statement.\nWrite down the balance, the interest rate and the minimum payment.\nThose three numbers are all you need to start a plan.\nWho's one person you could tell?\n\nSend this to a friend, no explanation needed.",
+      "media": ["p10", "p01", "p14", "p10", "p01", "p14"],
+      "music": ""
+    },
+    {
+      "slot": "2-1",
+      "style": "tweet style",
+      "hook": "A $910 yearly bill is $17.50 a week.\nStart now and it's sitting there when the bill arrives.",
+      "slides": [],
+      "caption": "Car rego comes every year and still manages to feel like a surprise.\nSo do insurance, Christmas and the dentist.\nYou can turn each one into a small weekly amount.\nPick one bill you know is coming.\nLook up what it cost last time.\nDivide that by the number of weeks until it's due.\nA $300 bill due in 12 weeks is $25 a week.\nOpen a separate savings account and name it after the bill.\nSet up an automatic transfer for the day after you get paid.\nWhen the bill arrives, pay it from that account.\nThen start again for next year.\nWhich bill catches you out every time?\n\nSend this to a friend whose rego is coming up.",
+      "media": ["p06"],
+      "music": ""
+    },
+    {
+      "slot": "4-0",
+      "style": "scripts to save",
+      "hook": "4 texts for when the plan costs too much.\nCopy them, change the details and hit send.",
+      "slides": [
+        {
+          "title": "The expensive dinner",
+          "body": "\"I'd love to see you, but that place is out of my budget this week.\nCould we do dumplings or cook at mine?\""
+        },
+        {
+          "title": "The group trip",
+          "body": "\"Before I say yes, what's the total per person with food and transport?\nI can do up to $300.\""
+        },
+        {
+          "title": "The split bill",
+          "body": "\"Do you mind if I just pay for what I had tonight?\nI'm keeping an eye on my spending.\""
+        },
+        {
+          "title": "The money you're owed",
+          "body": "\"Hey, could you send me the $45 for the tickets when you get a sec?\nHere are my details again.\""
+        },
+        {
+          "title": "Save these for the weekend",
+          "body": "Say it early, before anyone books.\nOffer another plan if you still want to go.\nSend this to a friend you make plans with."
+        }
+      ],
+      "caption": "The group chat has picked a restaurant and you've already looked at the menu.\nThe mains are $48.\nYou've typed a reply and deleted it three times.\nUse one of these texts instead.\nKeep it short, because a long explanation makes it feel bigger than it is.\nSend it before the booking is made.\nThen put your phone down for ten minutes.\nWhich one do you need this weekend?\n\nSend this to a friend who's lowkey relieved when plans are cheap.",
+      "media": ["p07", "p12", "p13", "p07", "p12", "p13"],
+      "music": ""
+    },
+    {
+      "slot": "4-1",
+      "style": "photo plus long caption",
+      "hook": "On payday, I pay myself first",
+      "slides": [],
+      "caption": "I pay myself on payday first, before anything, even if it's $20.\nThe reason is simple.\nMoney left in your everyday account tends to get spent.\nMoving some on day one means the saving is already done.\nHere's how to set it up.\nCheck which bills are due before your next pay, so you know what's safe to move.\nChoose an amount you won't need to pull back out.\nCreate an automatic transfer to a separate savings account.\nSet it for the day your pay lands.\nLeave it alone for three pays, then see if you can add $5.\nIf a week is tight, lower the amount and keep the transfer going.\nWhat amount would feel easy for your next pay?\n\nSend this to a friend who gets paid the same day as you.",
+      "media": ["p02"],
+      "music": ""
+    }
+  ],
+  "shotList": [
+    "Your hand setting up a transfer in your banking app, with the numbers hidden",
+    "You at the kitchen table opening a bill or letter",
+    "You typing a text on the couch, filmed from the side",
+    "Your bank card on a plain bench next to a pair of scissors",
+    "You picking out fruit and paying at the farmers market"
+  ],
+  "questions": [
+    "How did your parents find out about the $4,200, and what did they say?",
+    "What was the first thing you did to start paying the card off?",
+    "What's something you saved up for, and how much did it cost?"
+  ]
+}

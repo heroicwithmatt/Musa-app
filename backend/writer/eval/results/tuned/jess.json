@@ -1,0 +1,133 @@
+{
+  "posts": [
+    {
+      "slot": "0-0",
+      "style": "question post",
+      "hook": "What did you say yes to that you're already dreading?",
+      "slides": [],
+      "caption": "Somebody asks, you panic, and now you're literally making cupcakes for 40.\nYou're allowed to change your answer.\nSend this: \"I said yes too fast and I can't fit it in, sorry.\"\nSend it today so they have time to ask someone else.\nNext time, buy yourself a minute with \"Let me check and get back to you.\"\nWhat's the one thing you'd love to get out of this week?\nTell me below 👇",
+      "media": ["j09"],
+      "music": ""
+    },
+    {
+      "slot": "0-1",
+      "style": "scripts to save",
+      "hook": "4 texts to send when you're home and lonely",
+      "slides": [
+        {
+          "title": "The mum you swapped numbers with once",
+          "body": "\"Hi, we met at the park!\nWe're going again Thursday around 10.\nWant to come?\"\nA day and a time makes it easy to say yes."
+        },
+        {
+          "title": "The friend you forgot to reply to",
+          "body": "\"I read this, answered it in my head and never sent it.\nI'm sorry.\nHow are you?\"\nMost people have done the exact same thing."
+        },
+        {
+          "title": "The one who said \"let me know if you need anything\"",
+          "body": "\"You offered to help and I'm saying yes.\nCould you come over for an hour on Friday?\"\nGive them one job and one day."
+        },
+        {
+          "title": "The person you trust on a bad day",
+          "body": "\"Today's been hard.\nYou don't have to fix it.\nCan you ring me tonight after bedtime?\"\nThis tells them what you need, so they don't have to guess."
+        },
+        {
+          "title": "Pick one and send it now",
+          "body": "Copy it word for word if your brain is mush.\nSave this for the next long afternoon.\nWhich one are you sending?\nTell me below."
+        }
+      ],
+      "caption": "You can be touched all day and still have no one to talk to.\nThese are for when you want company and can't think how to ask.\nChange the day, change the time, press send.\nIf you feel low most days, please tell your GP too.\nWho have you been meaning to text?\nTell me below 💛\nIf you need to talk to someone now, Lifeline is on 13 11 14, any time.",
+      "media": ["j01", "j07", "j11", "j01", "j07", "j11"],
+      "music": ""
+    },
+    {
+      "slot": "2-0",
+      "style": "photo plus long caption",
+      "hook": "I had my first at 22.\nNone of my friends had kids.",
+      "slides": [],
+      "caption": "When you go first, nobody in the group chat knows what a missed nap does to a Saturday.\nHonestly, they can't guess what you need, so give them the whole plan.\nTry this: \"Come over at 10, bring coffee, and ignore the state of the house.\"\nIf nights out are hard, offer a morning walk with the pram.\nAnd if they invite you to something you can't make, say \"Please keep asking me.\"\nWere you the first of your friends to have a baby, or the last?\nTell me below 👇",
+      "media": ["j08"],
+      "music": ""
+    },
+    {
+      "slot": "2-1",
+      "style": "myth vs truth",
+      "hook": "\"Every other mum is coping better than me.\"",
+      "slides": [
+        {
+          "title": "Myth: her house always looks like that",
+          "body": "Truth: you saw one corner, in the one minute it was clean.\nThe washing is probably just out of shot.\nMute any account that makes you feel bad about your lounge room."
+        },
+        {
+          "title": "Myth: good mums play all day",
+          "body": "Truth: kids get a lot out of playing on their own too.\nTry ten minutes on the floor with your phone in another room.\nThen go and drink your coffee."
+        },
+        {
+          "title": "Myth: good mums never lose it",
+          "body": "Truth: every parent snaps sometimes.\nGo back and say, \"I yelled, and that wasn't okay.\nI'm sorry.\"\nYou've just shown them how to say sorry."
+        },
+        {
+          "title": "Myth: if they won't eat it, you failed",
+          "body": "Truth: lots of little kids are fussy.\nPut one food they like next to the new one, and let them choose.\nIf you're worried, ask your GP or child health nurse."
+        },
+        {
+          "title": "You're doing better than you think",
+          "body": "Send this to a mum who's being hard on herself.\nWhich myth gets you the most?\nTell me below."
+        }
+      ],
+      "caption": "Ugh, the 9pm scroll through everyone else's tidy kitchens.\nYou're comparing your whole day to somebody's best photo of theirs.\nTonight, write down three things you got done, and \"everyone got fed\" counts.\nWhat's on your list?\nTell me below 👇",
+      "media": ["j02", "j10", "j03", "j02", "j10", "j03"],
+      "music": ""
+    },
+    {
+      "slot": "4-0",
+      "style": "tweet style",
+      "hook": "Hiding in the bathroom counts as a lunch break.",
+      "slides": [],
+      "caption": "It's a shit break room, but the door locks 🚪\nYou can do better than that today, and it only takes ten minutes.\nIf there's another adult home, say \"I'm off until half past, you're on.\"\nIf it's just you and a baby, pop them safely in the cot, sit in the next room and breathe.\nLeave the dishes, because dishes don't count as a break.\nIf you're worn out every day and rest isn't helping, book in with your GP.\nWhere do you hide?\nTell me below 👇",
+      "media": [],
+      "music": ""
+    },
+    {
+      "slot": "4-1",
+      "style": "teaching list",
+      "hook": "I cook once on Sunday and we eat it till Wednesday.\nNobody has died.",
+      "slides": [
+        {
+          "title": "Sunday: make one big pot",
+          "body": "Bolognese is an easy one to start with.\nUse 1 kg of mince, 2 onions, 2 grated carrots and 3 tins of tomatoes.\nSimmer it for about 45 minutes."
+        },
+        {
+          "title": "Sunday night: pack it away",
+          "body": "Split it into shallow containers so it cools faster.\nGet it in the fridge within two hours.\nFreeze anything you won't eat by Wednesday."
+        },
+        {
+          "title": "Monday: have it with pasta",
+          "body": "Boil the pasta, heat the sauce, done.\nOnly reheat what you need for tonight.\nMake sure it's steaming hot all the way through."
+        },
+        {
+          "title": "Tuesday and Wednesday: change what's under it",
+          "body": "Tuesday, spoon it over baked potatoes with cheese.\nWednesday, put it in wraps and toast them in a pan.\nSame pot, and it feels like a different dinner."
+        },
+        {
+          "title": "That's your week half sorted",
+          "body": "One pot on Sunday, and we eat it till Wednesday.\nSave this for the weekend shop.\nWhat would you put in your pot?\nTell me below."
+        }
+      ],
+      "caption": "Nobody needs a new dinner idea every single night.\nPick one meal your lot will actually eat and double it this Sunday.\nThe full plan is in the slides, right down to the tins.\nWhat's the one dinner nobody whinges about at your place?\nTell me below 🍝",
+      "media": ["j06", "j04", "j05", "j04", "j05", "j06"],
+      "music": ""
+    }
+  ],
+  "shotList": [
+    "A photo of a closed bathroom door from the hallway, with a toy or two on the floor. Friday's 7am post has no photo yet, so this one comes first.",
+    "A photo of your hand holding your phone on the couch, with the screen turned away.",
+    "A photo of containers of leftovers stacked in the fridge.",
+    "A photo of you sitting on the floor or the back step with a cuppa, not looking at the camera.",
+    "A photo of a plate of leftovers on the table, mess and all."
+  ],
+  "questions": [
+    "What's something a friend said or did when you had your first at 22 that you still remember?",
+    "What do you actually cook on a Sunday, and what's it turned into by Wednesday?",
+    "What's the last thing you said no to, and what words did you use?"
+  ]
+}

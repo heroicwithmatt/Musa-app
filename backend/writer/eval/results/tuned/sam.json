@@ -1,0 +1,70 @@
+{
+  "posts": [
+    {
+      "slot": "0-0",
+      "style": "tweet style",
+      "hook": "10 pages before bed still counts as reading",
+      "slides": [],
+      "caption": "10 pages a night is about 300 pages in a month.\nthat's roughly one novel, read while you're already in bed.\nleave the book on your pillow in the morning so it's there when you get in.\nput your phone on charge across the room.\nstop at 10 pages if you're tired, even in the middle of a chapter.\nwhat's the book you'd put on your pillow tonight?",
+      "media": ["s01"],
+      "music": ""
+    },
+    {
+      "slot": "0-1",
+      "style": "POV",
+      "hook": "pov: you underlined the whole page and remember none of it",
+      "slides": [],
+      "caption": "this happens a lot when you're tired and the reading is due tomorrow.\ntry the next page with the pencil down.\nread it once, look away, and say the main point out loud in one sentence.\nthen go back and underline only the line that backs it up.\nafter 25 minutes, take 5 away from the desk.\nwhat are you trying to get through this week?",
+      "media": ["s12"],
+      "music": "slow, quiet piano with a little tape hiss"
+    },
+    {
+      "slot": "2-0",
+      "style": "photo plus long caption",
+      "hook": "i read 11 books last year and felt behind",
+      "slides": [],
+      "caption": "i felt behind because someone online read 100.\nhonestly, reading is not a competition.\nif a big number has made you feel slow, try keeping a different kind of list.\nwrite the title of each book you finish, and one thing you remember from it.\na line, a character or where you were sitting is plenty.\nwhich book from the last year do you still think about?",
+      "media": ["s02"],
+      "music": ""
+    },
+    {
+      "slot": "2-1",
+      "style": "fill in the blank",
+      "hook": "the book that got you reading again: ______",
+      "slides": [],
+      "caption": "if you're still looking for yours, make the next one easy.\npick something under 200 pages, with short chapters.\nchoose a subject that has nothing to do with your course.\nthen romanticise it a little, with one lamp on and a hot drink next to you.\nread one chapter and see if you want another.\nwhat goes in your blank?",
+      "media": ["s09"],
+      "music": "soft, moody acoustic guitar, no vocals"
+    },
+    {
+      "slot": "4-0",
+      "style": "question post",
+      "hook": "who could you read next to this week?",
+      "slides": [],
+      "caption": "uni can be lonely even when you sit in a full lecture room.\nreading beside someone is an easy way to have company without much talking.\nhere's a text you can copy.\n\"i'm reading in the library thursday at 2, want to bring a book and sit with me for an hour?\"\nsend it to one person from a class you already share.\nwould you pick the library or a cafe?\nif it's feeling heavy, you can call lifeline any time on 13 11 14.",
+      "media": ["s05"],
+      "music": ""
+    },
+    {
+      "slot": "4-1",
+      "style": "rules I live by",
+      "hook": "a reading rule i live by:\ni quit at page 50 if i'm not in it",
+      "slides": [],
+      "caption": "no guilt.\nif you want to borrow the rule, put a bookmark at page 50 before you start.\nwhen you reach it, ask yourself if you want to know what happens next.\nif the answer is no, return it or pass it on to a friend.\nset readings for class don't get the same deal, sorry.\nwhat book are you only finishing because you started it?",
+      "media": ["s08"],
+      "music": "slow ambient strings, warm and low"
+    }
+  ],
+  "shotList": [
+    "video: your hands closing a book halfway through and putting it down on the bed, lamp on",
+    "video: a coffee being set down beside an open book in low light",
+    "photo: two books and two mugs on the same table, no faces",
+    "video: over your shoulder as you write a book title in a notebook",
+    "photo: a book lying on a pillow in a dark room"
+  ],
+  "questions": [
+    "What was the last book you quit, and what page were you on?",
+    "Which of your 11 books do you still think about, and where were you when you read it?",
+    "What's the best thing you've come across in your history degree so far?"
+  ]
+}

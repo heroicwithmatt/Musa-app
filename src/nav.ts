@@ -6,6 +6,7 @@ export type Stack = {
   Feel: undefined;
   Picture: undefined;
   About: undefined;
+  Stories: { edit?: boolean } | undefined;
   Reveal: undefined;
   Connect: undefined;
   Moments: undefined;

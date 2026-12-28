@@ -1,0 +1,133 @@
+{
+  "posts": [
+    {
+      "slot": "0-0",
+      "style": "text on clip",
+      "hook": "Stop your sets two reps early.",
+      "slides": [],
+      "caption": "Grinding every set to failure wrecks your form while you're still learning.\nFinish when you could do two more clean reps.\nBar slowing right down?\nYou're close, so rack it.\nFive reps left?\nAdd 2.5 kilos next set.\nWhich lift do you always push too far?\n\nSave this for your next session.",
+      "media": ["t05"],
+      "music": "Heavy, slow hip hop beat with a deep bass line"
+    },
+    {
+      "slot": "0-1",
+      "style": "scripts to save",
+      "hook": "What to say when someone's on your rack",
+      "slides": [
+        {
+          "title": "You need the rack",
+          "body": "\"Hey mate, how many sets have you got left?\"\nThey'll give you a number.\nDo your warm-up sets somewhere else while you wait."
+        },
+        {
+          "title": "You want to share it",
+          "body": "\"Mind if I jump in between your sets?\"\nLift while they rest.\nHelp change the plates each turn."
+        },
+        {
+          "title": "You need a spot",
+          "body": "\"Can you spot me for five on bench?\"\n\"Only grab it if the bar stops moving.\"\nTell them the reps before you lie down."
+        },
+        {
+          "title": "You can't work a machine out",
+          "body": "Ask the staff.\n\"Can you show me how to set this up for my height?\"\nTake a photo of the seat setting for next time."
+        },
+        {
+          "title": "Pick one for this week",
+          "body": "Use it once, even if the gym's quiet.\nThe second time is easier.\nSave this and read it before you walk in."
+        }
+      ],
+      "caption": "A busy gym is hard when you don't know the etiquette.\nMost people are happy to answer a quick question.\nWait until they finish the set, then ask.\nWhich one feels the most awkward to say?\n\nSave this for your next busy session.",
+      "media": ["t14", "t08", "t10", "t14", "t08", "t10"],
+      "music": ""
+    },
+    {
+      "slot": "2-0",
+      "style": "POV",
+      "hook": "POV: it's 5am and you're still in the car",
+      "slides": [],
+      "caption": "Engine off.\nBag on the seat.\nEveryone inside looks like they know what they're doing.\nGive yourself a ten minute job.\nFive minutes on the bike, then two light sets of goblet squats.\nStill want to leave after that?\nGo home, you still trained.\nWhat gets you out of the car?\n\nSave this for the next early one.",
+      "media": ["t03"],
+      "music": "Low, moody instrumental that builds slowly"
+    },
+    {
+      "slot": "2-1",
+      "style": "myth vs truth",
+      "hook": "\"I'll start lifting once I'm fitter.\"\n4 gym myths that keep beginners at home.",
+      "slides": [
+        {
+          "title": "Myth: get fit first",
+          "body": "Lifting is one of the ways you get fit.\nStart with a weight you can control for 10 reps.\nAn empty bar or a light dumbbell counts."
+        },
+        {
+          "title": "Myth: deadlifts wreck your back",
+          "body": "Bad form with too much weight is the usual problem.\nStart light, keep the bar close and brace before you pull.\nGot a back injury?\nSee a physio first."
+        },
+        {
+          "title": "Myth: no soreness, no progress",
+          "body": "Soreness mostly means the exercise was new.\nTrack your weights and reps.\nOne more rep than last week is progress."
+        },
+        {
+          "title": "Myth: you need six days a week",
+          "body": "Two or three full body sessions is plenty to start.\nEach time, do a squat, a push, a pull and a hinge.\nTake a rest day between them."
+        },
+        {
+          "title": "Your first session",
+          "body": "Goblet squat, dumbbell bench, seated row, Romanian deadlift.\nThree sets of 10 on each.\nWrite down every weight.\nSave this and take it with you."
+        }
+      ],
+      "caption": "Half of what stops people starting is bullshit they heard from someone who doesn't train.\nSwipe for the four I'd bin first.\nThe last slide is a full session you can do this week.\nWhich one did you believe?\n\nSave this for day one.",
+      "media": ["t15", "t11", "t01", "t15", "t11", "t01"],
+      "music": ""
+    },
+    {
+      "slot": "4-0",
+      "style": "would you rather",
+      "hook": "Would you rather train twice a week all year,\nor six days a week until March?",
+      "slides": [],
+      "caption": "Twice a week all year is about 100 sessions.\nSix days a week until March is about 50.\nDay one: squat, bench, row.\nDay two: deadlift, overhead press, lat pulldown.\nThree sets of 8 on everything.\nWhich two days could you deadset stick to?\n\nSave this and put them in your phone.",
+      "media": ["t04"],
+      "music": "Gritty rock riff with a steady drum beat"
+    },
+    {
+      "slot": "4-1",
+      "style": "questions to ask yourself",
+      "hook": "Just knocked off and thinking of skipping the gym?\nAsk yourself these 4 things first.",
+      "slides": [
+        {
+          "title": "Have I eaten?",
+          "body": "Flat after work is often just hungry.\nHave eggs on toast, or a banana and yoghurt.\nGive it half an hour, then decide."
+        },
+        {
+          "title": "Am I tired or wrecked?",
+          "body": "Tired from a long day is fine to train on.\nStruggling to keep your eyes open means go to bed.\nDon't drive to the gym like that."
+        },
+        {
+          "title": "Can I do 20 minutes?",
+          "body": "Pick two lifts.\nDo three sets of 8 on each.\nRest 90 seconds between sets, then go home."
+        },
+        {
+          "title": "When's my next real chance?",
+          "body": "Look at your roster and pick the day.\nPut a time on it before you go to sleep.\nThen skip today without the guilt."
+        },
+        {
+          "title": "Keep it simple",
+          "body": "Eat first.\nCheck how tired you are.\nDo 20 minutes or book the next one.\nSave this for your next long shift."
+        }
+      ],
+      "caption": "Boots still on, lunchbox on the seat, gym bag in the back.\nI work shifts too.\nRun through these before you decide.\nWhich shift is the hardest for you to train around?\n\nSave this for your next knock-off.",
+      "media": ["t12", "t07", "t09", "t12", "t07", "t09"],
+      "music": ""
+    }
+  ],
+  "shotList": [
+    "Photo of a goblet squat from the side, phone propped on a bench",
+    "Clip of you putting your gym bag in the car after a shift, still in work gear",
+    "Photo of a full plate of food on the kitchen bench after training",
+    "Clip of you writing a weight in your training notebook between sets",
+    "Photo of a barbell on the floor with light plates on it"
+  ],
+  "questions": [
+    "What happened the first time you walked into a gym, and how much could you lift?",
+    "What was the first session you did after the breakup, and what do you remember about it?",
+    "What's the worst shift you've ever trained after, and what did you do in that session?"
+  ]
+}

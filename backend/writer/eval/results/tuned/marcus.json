@@ -1,0 +1,133 @@
+{
+  "posts": [
+    {
+      "slot": "0-0",
+      "style": "teaching list",
+      "hook": "4 checks before you buy a blazer",
+      "slides": [
+        {
+          "title": "1. Shoulders",
+          "body": "The seam should end where your shoulder ends.\nIf it hangs past or pulls up, put it back.\nShoulders are the hardest and dearest part to alter."
+        },
+        {
+          "title": "2. The button",
+          "body": "Do up the top button of a two-button blazer.\nLook for an X of creases at your waist.\nAn X means it's too tight, so try the next size."
+        },
+        {
+          "title": "3. The collar",
+          "body": "Wear a collared shirt to try it on.\nThe blazer collar should sit flat against the shirt at the back.\nA gap there is tricky to fix."
+        },
+        {
+          "title": "4. The sleeves",
+          "body": "Aim for about 1cm of shirt cuff showing.\nToo long is usually a simple fix for a tailor.\nAsk what it costs and add that to the price."
+        },
+        {
+          "title": "The short version",
+          "body": "Shoulders, button, collar, sleeves.\nWalk away if the shoulders are wrong.\nPay a tailor if it's only the sleeves.\nSave this for the fitting room."
+        }
+      ],
+      "caption": "These checks work in a department store and in an op shop.\nThey take about two minutes.\nTake a collared shirt with you.\nWhich one does your current blazer fail?\nSave this for your next try-on.",
+      "media": ["o06", "o11", "o10", "o06", "o11", "o10"],
+      "music": ""
+    },
+    {
+      "slot": "0-1",
+      "style": "POV",
+      "hook": "POV: one navy blazer, five office days",
+      "slides": [],
+      "caption": "Monday: white shirt, grey trousers.\nTuesday: white tee, dark jeans.\nWednesday: fine knit, grey trousers.\nThursday: blue shirt, beige chinos.\nFriday: polo, dark jeans.\nWhich day are you wearing first, bro?\nSave this for Sunday night.",
+      "media": ["o03"],
+      "music": "Smooth mid-tempo jazz with a light hip hop beat"
+    },
+    {
+      "slot": "2-0",
+      "style": "questions to ask yourself",
+      "hook": "It's midnight and there are four things in your cart.\nAsk these 4 questions before you pay.",
+      "slides": [
+        {
+          "title": "What would I wear it with?",
+          "body": "Name three outfits using clothes you already own.\nSay the actual pieces.\nIf you can only name one, take it out of the cart."
+        },
+        {
+          "title": "Do I own this already?",
+          "body": "Go and look in the wardrobe.\nA third navy knit counts as a yes.\nPut that money towards the thing you keep having to work around."
+        },
+        {
+          "title": "What does it cost per wear?",
+          "body": "Divide the price by how often you'll wear it this year.\nA $120 shirt worn 40 times is $3 a wear.\nA $60 shirt worn twice is $30."
+        },
+        {
+          "title": "Can I pay for it today?",
+          "body": "That means in full, with rent and bills already covered.\nIf the answer is no, move it to a wish list.\nCheck the list again on payday."
+        },
+        {
+          "title": "Then go to bed",
+          "body": "Leave the cart until lunch tomorrow.\nRead the returns policy before you pay.\nBuy it if it still passes all four.\nSave this for the next late scroll."
+        }
+      ],
+      "caption": "Late night, phone in bed, free shipping if you spend $30 more.\nEverything looks like a good idea at that hour.\nRun the cart through these four first.\nWhat's sitting in yours right now?\nSave this and open it before you check out.",
+      "media": ["o07", "o14", "o10", "o07", "o14", "o10"],
+      "music": ""
+    },
+    {
+      "slot": "2-1",
+      "style": "text on clip",
+      "hook": "Steam your shirt before you replace it",
+      "slides": [],
+      "caption": "A creased shirt looks cheap at any price.\nCheck the care label, then hang it up.\nPull the fabric gently and steam from top to bottom.\nDo the collar and the front twice.\nGive it five minutes to dry before you put it on.\nWhich shirt have you fully given up on?\nSave this for tomorrow morning.",
+      "media": ["o02"],
+      "music": "Warm, unhurried soul instrumental"
+    },
+    {
+      "slot": "4-0",
+      "style": "myth vs truth",
+      "hook": "\"Good clothes have to be expensive.\"\n4 menswear myths to drop before payday.",
+      "slides": [
+        {
+          "title": "Myth: a higher price means better quality",
+          "body": "Truth: part of the price can be the brand name.\nRead the fabric label.\nTug the seams gently and check for loose threads.\nDo that at every price."
+        },
+        {
+          "title": "Myth: tailoring is for rich people",
+          "body": "Truth: a trouser hem is one of the cheaper jobs a tailor does.\nAsk for a quote first.\nStart with the pair you wear most."
+        },
+        {
+          "title": "Myth: you need a big wardrobe",
+          "body": "Truth: two pairs of trousers and five tops make ten outfits.\nKeep the trousers navy and grey.\nChoose tops that work with both."
+        },
+        {
+          "title": "Myth: you need to know the rules first",
+          "body": "Truth: you can start with one.\nWear clothes that fit your shoulders and waist.\nAsk shop staff or a tailor about anything else.\nNo question is too basic."
+        },
+        {
+          "title": "Start with what you own",
+          "body": "Try on your work trousers tonight.\nPick the pair with the worst hem.\nGet a quote on it this week.\nSave this for when a price tag gets in your head."
+        }
+      ],
+      "caption": "Nobody should need a big salary or a secret rulebook to dress well.\nCheck the fabric, the seams and the fit.\nThen look at the price.\nWhich of these did you believe?\nSave this before your next shop.",
+      "media": ["o09", "o08", "o13", "o09", "o08", "o13"],
+      "music": ""
+    },
+    {
+      "slot": "4-1",
+      "style": "would you rather",
+      "hook": "Would you rather be overdressed or underdressed for coffee?",
+      "slides": [],
+      "caption": "The group chat says \"casual\" and nobody explains it.\nGo one step up from a tee and jeans.\nSwap the tee for a knit polo, or add a blazer.\nKeep the shoes simple and clean.\nIf it feels like too much, take the blazer off.\nSo which one are you picking?\nSave this for Saturday.",
+      "media": ["o04"],
+      "music": "Upbeat classic soul with a relaxed groove"
+    }
+  ],
+  "shotList": [
+    "Photo: your shirts and trousers laid flat on the bed as one outfit, taken from above in daylight",
+    "Photo: close-up of a fabric label and an inside seam on something you own",
+    "Photo: you in a fitting room mirror trying on a blazer, phone at chest height",
+    "Photo: your blazer on the back of a cafe chair with a coffee on the table",
+    "Video: the same navy blazer over three different tops, five seconds each, facing the camera"
+  ],
+  "questions": [
+    "What's the worst thing you ever bought online at midnight, and what did it cost?",
+    "What did you wear on the first day of your office job, and what would you change about it now?",
+    "Where did you grow up, and who was the best dressed person you knew there?"
+  ]
+}

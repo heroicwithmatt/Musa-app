@@ -1,0 +1,70 @@
+{
+  "posts": [
+    {
+      "slot": "0-0",
+      "style": "text on clip",
+      "hook": "how to fall off a surfboard properly",
+      "slides": [],
+      "caption": "fall flat, never head first.\nkeep both arms over your head until you're up and know where the board is.\nwhich bit do you always forget?\n\nsend this to the mate who falls off the most.",
+      "media": ["k02"],
+      "music": "scrappy, upbeat surf rock with a loose guitar riff"
+    },
+    {
+      "slot": "0-1",
+      "style": "tweet style",
+      "hook": "one wave still counts as a surf",
+      "slides": [],
+      "caption": "if you're cooked from work, aim for one wave or 20 minutes, whichever comes first.\nwhat's your bare minimum for a good surf?\n\nsend this to a friend who's too hard on themselves.",
+      "media": ["k06"],
+      "music": ""
+    },
+    {
+      "slot": "2-0",
+      "style": "POV",
+      "hook": "pov: you paddled your arse off and the wave left without you",
+      "slides": [],
+      "caption": "next time, do two more hard paddles after you think you've got it.\nhow many waves have ditched you this week?\n\nsend this to a friend who gets left behind too.",
+      "media": ["k01"],
+      "music": "slow, slightly sad acoustic guitar, played for laughs"
+    },
+    {
+      "slot": "2-1",
+      "style": "tweet style",
+      "hook": "check your fins before you blame your surfing",
+      "slides": [],
+      "caption": "wiggle each fin, tighten any loose screws and look for cracks around the base.\nwhen did you last check yours?\n\nsend this to a friend whose fins are lowkey hanging on by one screw.",
+      "media": ["k12"],
+      "music": ""
+    },
+    {
+      "slot": "4-0",
+      "style": "would you rather",
+      "hook": "would you rather perfect waves with 40 people watching,\nor knee-high slop with just your mate?",
+      "slides": [],
+      "caption": "if crowds get in your head, pick a small day, bring a mate and sit wide of the pack.\nso, perfect or slop?\n\nsend this to the friend you'd take.",
+      "media": ["k04"],
+      "music": "warm, mellow surf guitar with a slow beat"
+    },
+    {
+      "slot": "4-1",
+      "style": "question post",
+      "hook": "night shift just finished.\nsurf or bed?",
+      "slides": [],
+      "caption": "if you're nodding off, bed wins, because the drive and the surf both need you awake.\nif you're fully awake, go for 30 minutes.\nwhat are you doing?\n\nsend this to a friend on shift work.",
+      "media": ["k10"],
+      "music": ""
+    }
+  ],
+  "shotList": [
+    "a 10 second clip of whitewater rolling in, filmed from the sand with no people close up",
+    "your hands checking and tightening a fin screw, filmed from above",
+    "your feet walking down to the water with the board under your arm, no face",
+    "your work bag or boots next to the board, before or after a shift",
+    "brekkie after a surf, with sandy hands or a wet towel in frame"
+  ],
+  "questions": [
+    "what was your funniest wipeout, and what did your mates say about it?",
+    "what was the moment you knew you were leaving that job?",
+    "what does a surf around a shift look like for you, from alarm to brekkie?"
+  ]
+}

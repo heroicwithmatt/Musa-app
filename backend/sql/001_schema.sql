@@ -15,6 +15,7 @@ create table profiles (
   feel text[] not null default '{}',
   message text,
   picture jsonb not null default '{}',          -- dream escape, drink, dress, home, car, sunday
+  stories jsonb not null default '{}',          -- three onboarding stories in their own words, both plans
   plan text not null default 'trial' check (plan in ('trial', 'musa', 'musa_year', 'muse', 'lapsed')),
   trial_ends_at timestamptz,
   talks_used int not null default 0,             -- base plan gets 3 Talk to Musa uses in total

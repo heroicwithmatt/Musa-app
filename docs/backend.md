@@ -22,6 +22,12 @@ here locks us in.
 5. **Planner.** Once a week (Saturday night her time), it writes next week: picks formats from the
    trend list for her niche, matches moments, writes hooks and captions in her voice, and picks
    audio from the Instagram Audio API. It respects holiday mode, her rhythm and the ease-in.
+   The writing half is built in `backend/writer/`: `slots.ts` sets the week's slots and focuses, `prompt.ts`
+   holds the prompt, `write.ts` calls Claude, and `checks.ts` tests every post against the playbook and sends
+   a week back once if it breaks a rule. `backend/writer/eval/` is the quality test: 12 made-up creators, the
+   weeks written for them, and a runner. After any prompt change, run it again and read the posts.
+   Not covered yet: the voice builder (the writer reads the raw answers), trend research, and saving slides,
+   style and the questions for the creator to the database.
 6. **Renderer.** Cuts and colour-grades clips, places text away from her face, sets slides for
    carousels. Output goes to `renders/`.
 7. **Publisher** (`backend/publisher/`). Runs every few minutes. Takes approved posts that are due,

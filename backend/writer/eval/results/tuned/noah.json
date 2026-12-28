@@ -1,0 +1,70 @@
+{
+  "posts": [
+    {
+      "slot": "0-0",
+      "style": "line-by-line list",
+      "hook": "3 ways to say no without a big explanation",
+      "slides": [],
+      "caption": "It's easy to say yes on the spot and dread it all week.\nFor a mate: \"I can't this week, but I hope it goes well.\"\nFor work: \"I'm not available for that shift.\"\nFor when you're put on the spot: \"Let me check and tell you tomorrow.\"\nCopy one into your notes now so it's there when you need it.\nWho do you find it hardest to say no to?\nTell me below.\n\nIf you're in crisis, call Lifeline on 13 11 14.",
+      "media": ["n04"],
+      "music": "Soft acoustic guitar, slow and warm"
+    },
+    {
+      "slot": "0-1",
+      "style": "question post",
+      "hook": "Who would you text if today went badly?",
+      "slides": [],
+      "caption": "If no name came to mind, you're not the only one.\nStarting over can leave you with a phone full of contacts and nobody to call.\nPick one person you used to get along with.\nSend them this: \"Hey, it's been a while. Want to get a coffee this week?\"\nIf they can't make it, try a second person.\nWho came to mind first?\nTell me below.\n\nIf you need someone to talk to right now, call Lifeline on 13 11 14.",
+      "media": ["n08"],
+      "music": ""
+    },
+    {
+      "slot": "2-0",
+      "style": "text on clip",
+      "hook": "I sat in the hospital car park for forty minutes.\nI was meant to be inside, working.",
+      "slides": [],
+      "caption": "It was 2024, I was a burnt out nurse, and I could not go in.\nTherapy and my friends got me through it.\nIf you're stuck in the car one morning, text someone you trust.\nSay: \"I'm outside work and I can't go in. Can you call me?\"\nThen book a GP and tell them exactly what happened in the car.\nHave you ever had a morning like that?\nTell me below.\n\nIf you're in crisis, call Lifeline on 13 11 14.",
+      "media": ["n03"],
+      "music": "Sparse, quiet piano with room for the rain"
+    },
+    {
+      "slot": "2-1",
+      "style": "tweet style",
+      "hook": "\"I just need one good sleep.\"\nThree signs it could be burnout.",
+      "slides": [],
+      "caption": "One: you've had days off and you're still exhausted.\nTwo: you've stopped caring about work you used to care about.\nThree: simple jobs take you twice as long.\nOther health problems can look the same, so see a GP if this has been going on for a couple of weeks.\nWrite down your signs tonight and take the list with you.\nWhich one sounds like your week?\nTell me below.\n\nIf you're in crisis, call Lifeline on 13 11 14.",
+      "media": ["n13"],
+      "music": ""
+    },
+    {
+      "slot": "4-0",
+      "style": "POV",
+      "hook": "POV: the dog is the only reason you left the house",
+      "slides": [],
+      "caption": "For a while, walking my kelpie Biscuit was the only reason I went outside.\nHonestly, if that's you at the moment, the walk still counts.\nOn a bad day, make it small: shoes on, end of the street, home.\nNo dog?\nAsk a neighbour if you can walk theirs, or tell a mate you'll ring them on the way round.\nWhat gets you out the door on a bad day?\nTell me below.\n\nIf you're in crisis, call Lifeline on 13 11 14.",
+      "media": ["n01"],
+      "music": "Gentle folk with light fingerpicking, easy walking pace"
+    },
+    {
+      "slot": "4-1",
+      "style": "photo plus long caption",
+      "hook": "I asked twenty people a day about their pain.\nNobody asked me.",
+      "slides": [],
+      "caption": "I'm a nurse on a surgical ward, so \"how's your pain out of ten?\" is a question I know well.\nTry it on yourself tonight, for how you're coping.\nThen send the number to someone: \"I'm about a seven today. Can we talk?\"\nA number is easier to send than a long explanation.\nIf it stays high for a couple of weeks, take it to a GP.\nWhat's your number today, mate?\nTell me below.\n\nIf your number feels like too much right now, call Lifeline on 13 11 14.",
+      "media": ["n09"],
+      "music": ""
+    }
+  ],
+  "shotList": [
+    "Your hands typing a text on your phone at the kitchen table, screen out of view",
+    "Clipping the lead on Biscuit at the front door, filmed from the floor",
+    "Sitting in your parked car with your hands on the wheel, filmed from the passenger seat",
+    "Your work shoes coming off at the door after a shift",
+    "Biscuit asleep near you while you sit on the floor, filmed from across the room"
+  ],
+  "questions": [
+    "What happened at the end of those forty minutes in the car park?",
+    "What is one thing a friend said or did in 2024 that really helped?",
+    "Where did you and Biscuit walk when that was the only time you left the house?"
+  ]
+}
