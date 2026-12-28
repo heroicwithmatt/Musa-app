@@ -7,7 +7,7 @@ import { c, f, palettes } from '../theme';
 import { AddOwn, Button, Chip, Field, Option, Progress, Rise, Scene, Screen, Title, Wordmark, s, tap } from '../ui';
 
 type P<K extends keyof Stack> = NativeStackScreenProps<Stack, K>;
-const TOTAL = 6;
+const TOTAL = 7;
 
 export function Welcome({ navigation }: P<'Welcome'>) {
   return (
@@ -301,10 +301,10 @@ export function About({ navigation }: P<'About'>) {
   const { brand, set } = useBrand();
   return (
     <Screen
-      footer={<Button label="Show me my brand" disabled={!brand.name.trim() || !brand.ageOk} onPress={() => navigation.navigate('Reveal')} />}
+      footer={<Button label="Continue" disabled={!brand.name.trim() || !brand.ageOk} onPress={() => navigation.navigate('Stories')} />}
     >
       <Progress label="Build your brand" step={6} total={TOTAL} onBack={navigation.goBack} />
-      <Title sub="This goes on your covers and your bio.">Last bit, about you</Title>
+      <Title sub="This goes on your covers and your bio.">About you</Title>
       <Field label="Your name" value={brand.name} onChangeText={(name) => set({ name })} placeholder="Sofia Rae" autoCapitalize="words" />
       <View style={{ gap: 10 }}>
         <Text style={s.label}>What do you post about?</Text>

@@ -54,6 +54,12 @@ test('catches the mistakes the playbook lists', () => {
   assert.ok(rules(withPost({ hook: 'Go \u2014 now' })).includes('curly quotes or long dash'));
 });
 
+test('onboarding stories reach the writer with their question', () => {
+  const msg = creatorMessage({ ...zoe, stories: { start: 'My sister gave me her old camera.', lesson: '  ' } });
+  assert.ok(msg.includes('- (How did you get into what you post about?) My sister gave me her old camera.'));
+  assert.ok(!msg.includes('What did you get wrong at first?'));
+});
+
 test('event poster is only offered when there is a real event', () => {
   assert.ok(!creatorMessage(zoe).includes('event poster'));
   assert.ok(creatorMessage({ ...zoe, events: ['Market stall on Saturday'] }).includes('event poster'));

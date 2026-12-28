@@ -25,6 +25,7 @@ import { Edit } from './src/screens/edit';
 import { Guide } from './src/screens/guide';
 import { KnowMe, KnowPack, Talk } from './src/screens/knowme';
 import { Away, FirstPost, Refer, Settings } from './src/screens/more';
+import { Stories } from './src/screens/stories';
 import { Approve, Week } from './src/screens/week';
 import { BrandProvider, useBrand } from './src/state';
 import { c } from './src/theme';
@@ -48,6 +49,7 @@ function Root() {
         <Stack.Screen name="Feel" component={Feel} />
         <Stack.Screen name="Picture" component={Picture} />
         <Stack.Screen name="About" component={About} />
+        <Stack.Screen name="Stories" component={Stories} />
         <Stack.Screen name="Reveal" component={Reveal} options={{ animation: 'fade' }} />
         <Stack.Screen name="Connect" component={Connect} />
         <Stack.Screen name="Moments" component={Moments} />

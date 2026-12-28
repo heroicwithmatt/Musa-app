@@ -1,6 +1,7 @@
 // The prompt behind every post. RULES is the same for every creator, so it can be cached.
 // The creator, their library and the week's slots go in the user message.
 import { packs } from '../../src/questions.ts';
+import { STORIES } from '../../src/stories.ts';
 import { weekSlots } from './slots.ts';
 import type { Kind, WriterBrand } from './types';
 
@@ -90,6 +91,12 @@ function answerLines(b: WriterBrand) {
   return out.join('\n\n');
 }
 
+/** Their stories, with the question so a short answer still makes sense, then anything kept from Talk to Musa. */
+function ownWords(b: WriterBrand) {
+  const told = STORIES.filter((q) => b.stories?.[q.id]?.trim()).map((q) => `- (${q.q}) ${b.stories![q.id].trim()}`);
+  return [...told, ...b.notes.map((n) => `- ${n}`)].join('\n');
+}
+
 export function creatorMessage(b: WriterBrand) {
   const slots = weekSlots(b);
   const kinds = [...new Set(slots.map((s) => s.kind))];
@@ -111,7 +118,7 @@ ${answerLines(b) || 'Nothing answered yet.'}
 </get_to_know_me>`,
     `<own_words>
 Things they told us themselves. The real material.
-${b.notes.map((n) => `- ${n}`).join('\n') || 'Nothing yet.'}
+${ownWords(b) || 'Nothing yet.'}
 </own_words>`,
     `<events>
 Real dates this week. Give each one a post.

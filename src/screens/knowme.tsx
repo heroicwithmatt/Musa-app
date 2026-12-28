@@ -5,6 +5,7 @@ import Svg, { Path, Rect } from 'react-native-svg';
 import type { Stack } from '../nav';
 import { packs, totalQuestions } from '../questions';
 import { useBrand } from '../state';
+import { STORIES } from '../stories';
 import { c, f } from '../theme';
 import { AddOwn, BackIcon, Button, Chip, Field, Progress, Screen, Title, s, tap } from '../ui';
 
@@ -43,6 +44,7 @@ function TopBar({ onBack, label }: { onBack: () => void; label: string }) {
 export function KnowMe({ navigation }: P<'KnowMe'>) {
   const { brand } = useBrand();
   const done = answeredCount(brand.answers);
+  const told = STORIES.filter((q) => brand.stories[q.id]?.trim()).length;
   const pct = Math.round((done / totalQuestions) * 100);
   const muse = brand.plan === 'muse';
   const left = Math.max(0, FREE_TALKS - brand.talksUsed);
@@ -91,6 +93,22 @@ export function KnowMe({ navigation }: P<'KnowMe'>) {
       </Pressable>
 
       <View style={{ gap: 10 }}>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => {
+            tap();
+            navigation.navigate('Stories', { edit: true });
+          }}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderRadius: 18, backgroundColor: c.card }}
+        >
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={{ fontFamily: f.display, fontSize: 18, letterSpacing: -0.4, color: c.ink }}>Your stories</Text>
+            <Text style={s.small}>Three things only you could say</Text>
+          </View>
+          <Text style={{ fontFamily: f.sans, fontSize: 12, color: told === STORIES.length ? c.ink : c.muted }}>
+            {told === STORIES.length ? 'Done' : `${told} / ${STORIES.length}`}
+          </Text>
+        </Pressable>
         {packs.map((p) => {
           const n = p.questions.filter((q) => brand.answers[`${p.id}.${q.id}`]?.length).length;
           const complete = n === p.questions.length;

@@ -27,6 +27,8 @@ export type Brand = {
   plan: 'musa' | 'musaYear' | 'muse';
   onboarded: boolean;
   answers: Record<string, string[]>;
+  /** The three story questions, in their own words. Keys are in stories.ts. */
+  stories: Record<string, string>;
   notes: { text: string; at: string }[];
   talksUsed: number;
   away: { mode: 'off' | 'pause' | 'travel'; place: string };
@@ -58,6 +60,7 @@ export const initialBrand: Brand = {
   plan: 'musa',
   onboarded: false,
   answers: {},
+  stories: {},
   notes: [],
   talksUsed: 0,
   away: { mode: 'off', place: '' },

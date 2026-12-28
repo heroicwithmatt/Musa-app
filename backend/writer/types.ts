@@ -28,6 +28,8 @@ export type WriterBrand = {
   picture: Record<string, string>;
   /** Get to know me, keyed the way the app saves it: 'story.hardest', 'story.hardest.through'. */
   answers: Record<string, string[]>;
+  /** The three story questions from onboarding, keyed as in src/stories.ts. */
+  stories?: Record<string, string>;
   /** Facts kept from Talk to Musa, in the creator's own words. */
   notes: string[];
   /** Launches, events and dates they flagged for this week. */
