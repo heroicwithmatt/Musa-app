@@ -1,0 +1,17 @@
+{
+  "name": "musa-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "tsx --test publisher/publisher.test.ts writer/writer.test.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "~6.0.3"
+  }
+}

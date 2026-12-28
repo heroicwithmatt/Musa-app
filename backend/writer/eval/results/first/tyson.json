@@ -1,0 +1,143 @@
+{
+  "posts": [
+    {
+      "slot": "0-0",
+      "style": "text on clip",
+      "hook": "You add weight every session until your form turns to shit.\nHere's how to know when you've earned the next jump.",
+      "slides": [],
+      "caption": "I'm too competitive, so I get the urge to load more on.\nUse a rule instead of your ego.\n\nPick a rep range, say 3 sets of 6 to 8.\nStay at the same weight until you get 8 on all 3 sets.\nEvery rep has to look clean.\nThen add the smallest plates your gym has.\nDrop back to 6 reps and build up again.\n\nTry it on one lift this week, mate.\nWhich lift do you always rush?\nSave this for your next session.",
+      "media": ["t05"],
+      "music": "Heavy, slow hip hop beat with deep bass"
+    },
+    {
+      "slot": "0-1",
+      "style": "scripts to save",
+      "hook": "You want the squat rack but you'd rather leave than ask for it.\nHere's what to say, word for word.",
+      "slides": [
+        {
+          "title": "Someone's on the rack",
+          "body": "\"Hey mate, how many sets have you got left?\"\nThey'll give you a number.\nWarm up nearby while you wait."
+        },
+        {
+          "title": "You want to share it",
+          "body": "\"Mind if I work in with you?\"\nThat means you lift while they rest.\nChange the plates back for them after your set."
+        },
+        {
+          "title": "You need a spot",
+          "body": "\"Can you spot me for one set? I'm going for 6.\"\nTell them your rep target.\nTell them to only touch the bar if it stops moving."
+        },
+        {
+          "title": "You don't know how something works",
+          "body": "\"Can you show me how to set this up?\"\nAsk the staff first.\nShowing you is part of their job."
+        },
+        {
+          "title": "Someone asks if you're finished",
+          "body": "\"Two sets left, then it's yours.\"\nYou don't have to rush.\nYou're allowed to be there."
+        },
+        {
+          "title": "The scary one might be me",
+          "body": "People think I'm intimidating when they first meet me.\nMy mates would tell you I'm loyal.\nSo ask the serious-looking one.\nSave this for your next gym day."
+        }
+      ],
+      "caption": "People get me wrong at first.\nThey see the face and think I'm intimidating.\nPlenty of people just look like that mid-session.\n\nPick one line from these slides.\nUse it once this week.\n\nWhich one would you find hardest to say?\nSave this and read it in the car park before you walk in.",
+      "media": ["t14", "t14", "t14", "t10", "t10", "t14", "t10"],
+      "music": ""
+    },
+    {
+      "slot": "2-0",
+      "style": "slow-zoom quote",
+      "hook": "You're waiting to feel better before you start moving again.\nThis is why I'd move first.",
+      "slides": [],
+      "caption": "My hardest season was a breakup.\nMoving my body got me through it.\n\nWhen your head's a mess, a session gives you one clear job.\nPick it up.\nPut it down.\nRest.\nGo again.\n\nTry 20 minutes today.\nA walk counts.\nThree easy lifts count.\nLeave the numbers alone and just finish it.\n\nWhat gets you moving on a rough day?\nSave this for when you need it.\n\nIf it's heavier than a bad day, talk to someone.\nLifeline is on 13 11 14, any time.",
+      "media": ["t02"],
+      "music": "Slow, sparse piano with a low hum"
+    },
+    {
+      "slot": "2-1",
+      "style": "myth vs truth",
+      "hook": "You judge a session by how sore you are the next day.\nThat's one of five gym myths to drop.",
+      "slides": [
+        {
+          "title": "Myth: sore means it worked",
+          "body": "Truth: soreness mostly means your body did something new.\nIt fades as you get used to a lift.\nTrack your reps and weight to see progress."
+        },
+        {
+          "title": "Myth: you need all the gear",
+          "body": "Truth: flat, firm shoes will do for your first months.\nChalk and belts can wait.\nSpend the money on food."
+        },
+        {
+          "title": "Myth: more exercises, better session",
+          "body": "Truth: four or five is plenty for a beginner.\nOne squat, one hinge, one push, one pull.\nGet good at those."
+        },
+        {
+          "title": "Myth: short rests build more strength",
+          "body": "Truth: heavy sets need rest.\nTake 2 to 3 minutes on your big lifts.\nYou'll get more good reps out."
+        },
+        {
+          "title": "Myth: you'll remember your numbers",
+          "body": "Truth: you won't.\nWrite down the lift, the weight and the reps.\nNext session you'll know what to beat."
+        },
+        {
+          "title": "How I know",
+          "body": "I've got no fancy title to wave at you.\nI learned lifting by living it.\nSave this and check it before you train."
+        }
+      ],
+      "caption": "Wasted potential fires me up.\nBad gym advice wastes heaps of it.\n\nStart with the last myth.\nTake a cheap notebook to your next session.\nWrite down every working set.\n\nWhich of these did you believe?\nSave this for the next time someone at work gives you gym tips.",
+      "media": ["t08", "t08", "t15", "t11", "t08", "t11", "t15"],
+      "music": ""
+    },
+    {
+      "slot": "4-0",
+      "style": "signs you're",
+      "hook": "You train hard, then get through a whole shift on coffee and a servo pie.\nLet's sort out why the bar feels so heavy.",
+      "slides": [],
+      "caption": "I do shift work too, so I know the days get messy.\nLifting takes fuel.\n\nSigns you're not eating enough to get strong:\nYour lifts have been stuck for weeks.\nYou fade halfway through a session.\nYou're starving by the time you knock off.\nYou're always flat, even after a decent sleep.\n\nTry this on your next shift.\nEat some protein before you leave home.\nEggs are easy.\nPack one proper meal, like rice, meat and veg.\n\nWhat do you normally eat on shift?\nSave this for your next shop.",
+      "media": ["t07"],
+      "music": "Gritty mid-tempo rock guitar riff"
+    },
+    {
+      "slot": "4-1",
+      "style": "story",
+      "hook": "You keep saying you'll start once work settles down.\nI learned this one the hard way.",
+      "slides": [
+        {
+          "title": "Nobody is coming to save you",
+          "body": "That was my hard lesson.\nNobody was going to turn up and do it for me.\nThe same goes for your training.\nYou have to book it in yourself."
+        },
+        {
+          "title": "Work won't settle down",
+          "body": "I do shift work.\nThere's always another roster.\nPlan around the one you've got this week."
+        },
+        {
+          "title": "Pick your days off the roster",
+          "body": "Open it now.\nFind two days with a spare 45 minutes.\nPut them in your phone like a shift."
+        },
+        {
+          "title": "Train before the day gets you",
+          "body": "My mornings are gym first.\nThe day can't take a session you've already done.\nComing off nights?\nSleep first, then train."
+        },
+        {
+          "title": "Have a backup session",
+          "body": "Some days go to crap.\nDo one squat, one push and one pull.\nThree sets of each.\nThen go home."
+        },
+        {
+          "title": "You can do this with a normal job",
+          "body": "I'm from a small town and I work shifts.\nGetting strong is still my whole focus this year.\nSave this and pick your two days tonight."
+        }
+      ],
+      "caption": "Nobody is coming to save you.\nSounds harsh, but it helped me.\nIt means you can start without waiting on anyone.\n\nPick two training days from this week's roster.\nTell someone at home so they can help you protect them.\n\nWhat two days are you going with?\nSave this and check it when your next roster drops.",
+      "media": ["t09", "t09", "t12", "t12", "t09", "t09", "t12"],
+      "music": ""
+    }
+  ],
+  "shotList": [
+    "Photo of a squat rack with someone resting beside it, shot from behind so there's no face.",
+    "Photo of two people sharing a bar, one lifting and one waiting.",
+    "Close-up photo of small plates, 1.25 kg or 2.5 kg, going on a bar.",
+    "Photo of your hand writing a set and weight into the training notebook.",
+    "Photo of your work roster next to your phone calendar, with names and workplace details covered.",
+    "Photo of a packed work meal with the lid off, on the ute seat or lunchroom table.",
+    "10 second clip of you talking to the camera in the car park before a session.",
+    "10 second clip of you tying your lifting shoes, filmed from the floor."
+  ]
+}

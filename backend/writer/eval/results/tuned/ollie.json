@@ -1,0 +1,133 @@
+{
+  "posts": [
+    {
+      "slot": "0-0",
+      "style": "fill in the blank",
+      "hook": "Pasta water should taste like ______.",
+      "slides": [],
+      "caption": "If you said the sea, some recipe has done you dirty.\nThe sea thing is bullshit.\nI salt mine till it tastes like a mild soup.\nStart with 10 grams of salt per litre, which is just under two level teaspoons of table salt.\nStir it, let it cool on a spoon, then taste it before the pasta goes in.\nWhat were you taught to do?\nTell me below.",
+      "media": ["g03"],
+      "music": "Cheeky, bass-heavy funk with a loose groove"
+    },
+    {
+      "slot": "0-1",
+      "style": "teaching list",
+      "hook": "4 dinners for one when the fridge has bugger all in it",
+      "slides": [
+        {
+          "title": "Noodles with an egg",
+          "body": "Cook your two-minute noodles with half the water.\nCrack in an egg for the last two minutes and stir it through.\nThe broth goes thick and silky."
+        },
+        {
+          "title": "Tuna and lemon pasta",
+          "body": "Boil 100 grams of pasta.\nToss it with a small tin of tuna in oil, a squeeze of lemon and a splash of the pasta water.\nPlenty of pepper."
+        },
+        {
+          "title": "Cheesy eggs on toast",
+          "body": "Melt butter on a low heat and add three beaten eggs.\nStir slowly until just set.\nThrow in a handful of cheese and get it on toast straight away."
+        },
+        {
+          "title": "Peanut butter noodles",
+          "body": "Drain the noodles and keep a splash of water.\nStir in a spoon of peanut butter, a spoon of soy and some chilli.\nIt takes about four minutes."
+        },
+        {
+          "title": "Save this for a rough Tuesday",
+          "body": "Keep eggs, pasta, noodles, tinned tuna and peanut butter in the house.\nThat covers all four, give or take a lemon.\nWhich one are you making first?\nTell me below."
+        }
+      ],
+      "caption": "Cooking for one counts as cooking, mate.\nPick one of these and make it tonight.\nWhat's the saddest thing in your fridge right now?\nTell me below.",
+      "media": ["g14", "g11", "g08", "g14", "g11", "g08"],
+      "music": ""
+    },
+    {
+      "slot": "2-0",
+      "style": "text on clip",
+      "hook": "My first chef binned a whole pan of risotto.\nHe was right.",
+      "slides": [],
+      "caption": "He threw it in the bin right in front of me.\nI've been a line cook for six years now and I still say he was right.\nSo here's how to keep yours out of the bin.\nKeep your stock hot in a second pot.\nToast the dry rice in butter for two minutes before any liquid goes in.\nAdd the stock a ladle at a time and stir often.\nStart tasting at 15 minutes.\nYou want it soft with a tiny bit of bite in the middle.\nTake it off the heat, then beat in cold butter and parmesan.\nNow spoon some on a plate and tilt it.\nIt should slowly spread.\nIf it sits there like wet cement, stir in a splash of hot stock.\nWhat's the worst thing you've ever cooked?\nTell me below.",
+      "media": ["g01"],
+      "music": "Gritty garage rock with a fast drum beat"
+    },
+    {
+      "slot": "2-1",
+      "style": "myth vs truth",
+      "hook": "\"Caramelise the onions for 5 minutes.\"\nFour recipe lies that make you think you can't cook.",
+      "slides": [
+        {
+          "title": "\"Caramelise onions for 5 minutes\"",
+          "body": "Truth: it takes 30 to 45 minutes on a low heat.\nFive minutes gets you soft onions.\nIf yours never went brown and sticky, the recipe lied to you."
+        },
+        {
+          "title": "\"Cook on high heat\"",
+          "body": "Truth: medium does most weeknight jobs.\nHigh is for boiling water and quick searing.\nIf the outside is black and the middle is raw, turn it down."
+        },
+        {
+          "title": "\"Prep time: 10 minutes\"",
+          "body": "Truth: that's someone who chops for a living.\nGive yourself 25.\nCut everything before you turn the stove on, and the cooking part gets much calmer."
+        },
+        {
+          "title": "\"Add the onion and garlic together\"",
+          "body": "Truth: garlic burns well before onion is soft.\nCook the onion for 8 to 10 minutes first.\nGive the garlic one minute, then add your sauce."
+        },
+        {
+          "title": "You can cook",
+          "body": "You've been following shit recipes.\nSave this and check the next one against it before you start.\nWhich lie got you?\nTell me below."
+        }
+      ],
+      "caption": "Before you blame yourself for dinner, check the recipe.\nFix the onion time first, because it's deadset the biggest lie in cooking.\nWhich recipe stitched you up?\nTell me below.",
+      "media": ["g13", "g05", "g13", "g09", "g05", "g09"],
+      "music": ""
+    },
+    {
+      "slot": "4-0",
+      "style": "POV",
+      "hook": "POV: it's 9pm and the sink is your dining table",
+      "slides": [],
+      "caption": "Most blokes I live with eat two-minute noodles standing up.\nBoys, we own chairs.\nTry this tonight: put a bowl on the table before you start cooking.\nThen add one fresh thing to whatever you're making, like a fried egg or a handful of spinach.\nWhere do you actually eat dinner?\nTell me below.",
+      "media": ["g04"],
+      "music": "Overly dramatic opera, played for laughs"
+    },
+    {
+      "slot": "4-1",
+      "style": "story",
+      "hook": "The dinner I make for one starts in a cold pan",
+      "slides": [
+        {
+          "title": "Dry it and salt it",
+          "body": "Get one chicken thigh with the skin on.\nPat it properly dry with paper towel, because wet skin won't go crisp.\nSalt both sides."
+        },
+        {
+          "title": "Skin down, cold pan",
+          "body": "Put it in the pan skin down, then turn the heat to medium.\nThe fat melts out slowly as the pan warms up.\nYou barely need any oil."
+        },
+        {
+          "title": "Do not touch it",
+          "body": "I do not touch it.\nLeave yours for 12 to 15 minutes.\nIf the skin sticks when you lift a corner, give it a couple more minutes."
+        },
+        {
+          "title": "Flip it once",
+          "body": "Cook the other side for 6 to 10 minutes.\nThe thickest part should hit 75 degrees.\nNo thermometer? Cut in and check there's no pink and the juices run clear."
+        },
+        {
+          "title": "That's dinner",
+          "body": "Rest it for five minutes and cook some greens in the leftover fat.\nThis is my go-to for one, and it's unreal.\nWhat's yours?\nTell me below."
+        }
+      ],
+      "caption": "One thigh, one pan and one job, which is leaving it the fuck alone.\nCould you go 12 minutes without poking it?\nTell me below.",
+      "media": ["g10", "g02", "g07", "g02", "g10", "g07"],
+      "music": ""
+    }
+  ],
+  "shotList": [
+    "You tasting pasta water off a spoon and reacting to camera.",
+    "A chicken thigh being flipped to show the crispy skin, close up with the sound on.",
+    "Cheesy eggs going onto toast, filmed from above.",
+    "Risotto on a plate being tilted so it slowly spreads.",
+    "One of your housemates eating noodles standing up, if they're happy to be filmed."
+  ],
+  "questions": [
+    "What was actually wrong with the risotto your first chef binned, and what did he say?",
+    "What's one dish your mum makes that you still can't get as good as hers?",
+    "What's the worst recipe instruction you've ever followed, and what happened?"
+  ]
+}

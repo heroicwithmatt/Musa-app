@@ -1,0 +1,133 @@
+{
+  "posts": [
+    {
+      "slot": "0-0",
+      "style": "teaching list",
+      "hook": "People bring fifteen products to my front desk.\nHere's how to sort your own pile.",
+      "slides": [
+        {
+          "title": "1. Find your three basics",
+          "body": "Pull out one gentle cleanser, one moisturiser and one SPF 50.\nPut them at the front of the shelf.\nThose are the ones you use every day."
+        },
+        {
+          "title": "2. Group the doubles",
+          "body": "Line up everything that does the same job.\nThree exfoliating toners count as one job.\nPick one and put the others away."
+        },
+        {
+          "title": "3. Check the little jar symbol",
+          "body": "Look on the back for an open jar with a number.\n12M means use it within 12 months of opening.\nBin anything past that, or anything that smells off."
+        },
+        {
+          "title": "4. Pause what stings",
+          "body": "If a product burns or leaves you red, stop using it.\nGo back to the three basics.\nIf your skin doesn't settle, see a GP or pharmacist."
+        },
+        {
+          "title": "Now look at what's left",
+          "body": "I work the front desk at a skin clinic in Burleigh, and I see that bag of fifteen every single day.\nSave this for your next bathroom clean out."
+        }
+      ],
+      "caption": "Good skin is honestly pretty boring.\nTip everything you own onto a towel and sort it tonight.\nIt takes about ten minutes.\nHow many products did you count? 👀\nSave this so you have the steps in front of you.",
+      "media": ["m11", "m04", "m09", "m11", "m04", "m09"],
+      "music": ""
+    },
+    {
+      "slot": "0-1",
+      "style": "POV",
+      "hook": "POV: you're comparing your bare skin to a filter",
+      "slides": [],
+      "caption": "Babe, step back from the mirror.\nPores, bumps and a bit of redness are normal on real skin.\nFilters and good lighting hide all three.\nTry looking at your face from arm's length, because that's closer to how people see you.\nThen mute one account that always makes you pick yourself apart.\nWhich one are you muting first? 🤍\nSave this for the next bad mirror day.",
+      "media": ["m05"],
+      "music": "Soft, warm indie pop with a light beat"
+    },
+    {
+      "slot": "2-0",
+      "style": "story",
+      "hook": "I used to do my makeup in the car.\nHere's what fixed my cystic acne.",
+      "slides": [
+        {
+          "title": "I was 19",
+          "body": "My cystic acne was really bad, and I'd do my makeup before I'd let someone see me.\nWhat fixed mine was going to a GP, not a serum."
+        },
+        {
+          "title": "When to book in",
+          "body": "Go if your spots are deep, painful or leaving scars.\nGo if pharmacy products haven't helped after two to three months.\nGo if it's getting you down."
+        },
+        {
+          "title": "What to say",
+          "body": "\"I get deep, painful spots and I've had them for this many months.\nI've tried these products.\nWhat are my treatment options, and should I see a dermatologist?\""
+        },
+        {
+          "title": "What to bring",
+          "body": "Take photos of a bad week, in case your skin is calm that day.\nList every product and medication you use.\nTell them if you're pregnant or trying to be."
+        },
+        {
+          "title": "Keep the script handy",
+          "body": "You don't need to cover your skin for the appointment.\nGo in with a bare face so they can see what's going on.\nSave this for when you book."
+        }
+      ],
+      "caption": "This one is for you if you're hiding your skin right now.\nAcne is a medical thing, and you're allowed to ask for medical help.\nScreenshot slide four and read it out if you get nervous.\nWhat's stopping you from booking?\nSave this for your appointment.",
+      "media": ["m08", "m14", "m12", "m08", "m14", "m12"],
+      "music": ""
+    },
+    {
+      "slot": "2-1",
+      "style": "text on clip",
+      "hook": "\"It's cloudy, I don't need sunscreen\"",
+      "slides": [],
+      "caption": "UV gets through cloud, so a grey day can still burn you.\nCheck the UV index on your weather app each morning.\nIf it's going to hit 3 or above, put SPF on.\nUse about a teaspoon for your face, neck and ears.\nPut it on 20 minutes before you go out, then again every two hours outside.\nWhat's the UV where you are today? ☀️\nSave this for the next cloudy morning.",
+      "media": ["m03"],
+      "music": "Breezy, upbeat summer pop"
+    },
+    {
+      "slot": "4-0",
+      "style": "questions to ask yourself",
+      "hook": "Read this before you buy another serum",
+      "slides": [
+        {
+          "title": "1. Who made me want it?",
+          "body": "Think about where you saw it.\nIf it was someone with perfect skin in perfect light, wait a day.\nYou might want their face more than their serum."
+        },
+        {
+          "title": "2. Do I wear SPF every day?",
+          "body": "If the answer is no, start there.\nDaily sunscreen helps prevent dark marks and early lines.\nA serum can't make up for skipping it."
+        },
+        {
+          "title": "3. Will I finish it in time?",
+          "body": "Vitamin C can turn brown once air and light get to it.\nMine went brown in my bathroom.\nBuy the small size and keep it somewhere cool and dark."
+        },
+        {
+          "title": "4. Do I still want it tomorrow?",
+          "body": "Leave it in the cart overnight.\nLook again with your morning coffee.\nIf you can't say what it's for in one sentence, close the tab."
+        },
+        {
+          "title": "Got four good answers?",
+          "body": "Then go for it, and add one new product at a time.\nPatch test it on your inner arm for a week first.\nSave this for your next full cart."
+        }
+      ],
+      "caption": "Someone else's shelf can make yours feel like it's missing something.\nIt probably isn't.\nRun your cart through these four questions tonight.\nWhat's sitting in there right now? 🛒\nSave this for the next late night scroll.",
+      "media": ["m15", "m02", "m10", "m15", "m02", "m10"],
+      "music": ""
+    },
+    {
+      "slot": "4-1",
+      "style": "line-by-line list",
+      "hook": "My whole routine:\nCleanser.\nMoisturiser.\nSPF.",
+      "slides": [],
+      "caption": "That's literally it, and I work at a skin clinic.\nAt night I add a retinoid three nights a week.\nMy doctor gave me that one, so ask yours before you copy it.\nIf you're starting from nothing, wash and moisturise at night, then moisturise and wear SPF in the morning.\nGive it six weeks before you change anything.\nWhich of the three do you skip most? 🫧\nSave this for when your routine gets too long.",
+      "media": ["m01"],
+      "music": "Gentle, playful acoustic with a slow beat"
+    }
+  ],
+  "shotList": [
+    "Your cleanser, moisturiser and SPF on the bathroom bench, filmed from above in morning light.",
+    "Squeezing a teaspoon of sunscreen into your hand, then putting it on your face and neck.",
+    "Tipping a bag of skincare onto a towel and sorting it into piles.",
+    "Sitting in the parked car with no makeup on, looking out the window or at the camera.",
+    "A close up of your finger pointing to the open jar symbol on the back of a bottle."
+  ],
+  "questions": [
+    "What did the GP say or do at that first appointment that made you feel better?",
+    "What's the funniest or strangest thing someone has pulled out of their bag at the front desk?",
+    "How long did it take before you left the house with no makeup on, and where did you go?"
+  ]
+}
